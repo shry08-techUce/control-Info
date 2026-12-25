@@ -1,0 +1,7 @@
+token,context,label,source
+open,open chrome browser,Action,manual
+chrome,open chrome browser,Browser,manual
+browser,open chrome browser,Browser,manual
+report.pdf,open report.pdf,File,manual
+C:\Users\OG\Documents,open this folder,FilePath,manual
+example@gmail.com,send email to example@gmail.com,EmailAddress,manual

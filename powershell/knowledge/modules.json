@@ -1,0 +1,639 @@
+﻿[
+    {
+        "Name":  "Microsoft.PowerShell.Operation.Validation",
+        "Version":  "1.0.1",
+        "Path":  "C:\\Program Files\\WindowsPowerShell\\Modules\\Microsoft.PowerShell.Operation.Validation\\1.0.1\\Microsoft.PowerShell.Operation.Validation.psd1",
+        "Description":  "",
+        "Author":  "Microsoft"
+    },
+    {
+        "Name":  "PackageManagement",
+        "Version":  "1.0.0.1",
+        "Path":  "C:\\Program Files\\WindowsPowerShell\\Modules\\PackageManagement\\1.0.0.1\\PackageManagement.psd1",
+        "Description":  "PackageManagement (a.k.a. OneGet) is a new way to discover and install software packages from around the web. \r\n It is a manager or multiplexor of existing package managers (also called package providers) that unifies Windows package management with a single Windows PowerShell interface. With PackageManagement, you can do the following. \r\n  - Manage a list of software repositories in which packages can be searched, acquired and installed \r\n  - Discover software packages \r\n  - Seamlessly install, uninstall, and inventory packages from one or more software repositories",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Pester",
+        "Version":  "3.4.0",
+        "Path":  "C:\\Program Files\\WindowsPowerShell\\Modules\\Pester\\3.4.0\\Pester.psd1",
+        "Description":  "Pester provides a framework for running BDD style Tests to execute and validate PowerShell commands inside of PowerShell and offers a powerful set of Mocking Functions that allow tests to mimic and mock the functionality of any command inside of a piece of powershell code being tested. Pester tests can execute any command or script that is accesible to a pester test file. This can include functions, Cmdlets, Modules and scripts. Pester can be run in ad hoc style in a console or it can be integrated into the Build scripts of a Continuous Integration system.",
+        "Author":  "Pester Team"
+    },
+    {
+        "Name":  "PowerShellGet",
+        "Version":  "1.0.0.1",
+        "Path":  "C:\\Program Files\\WindowsPowerShell\\Modules\\PowerShellGet\\1.0.0.1\\PowerShellGet.psd1",
+        "Description":  "PowerShell module with commands for discovering, installing, updating and publishing the PowerShell artifacts like Modules, DSC Resources, Role Capabilities and Scripts.",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSReadLine",
+        "Version":  "2.0.0",
+        "Path":  "C:\\Program Files\\WindowsPowerShell\\Modules\\PSReadLine\\2.0.0\\PSReadLine.psd1",
+        "Description":  "Great command line editing in the PowerShell console host",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "AppBackgroundTask",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\AppBackgroundTask\\AppBackgroundTask.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "AppLocker",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\AppLocker\\AppLocker.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "AppvClient",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\AppvClient\\AppvClient.psd1",
+        "Description":  "Microsoft Application Virtualization Client Module",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Appx",
+        "Version":  "2.0.1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Appx\\Appx.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "AssignedAccess",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\AssignedAccess\\AssignedAccess.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "BitLocker",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BitLocker\\BitLocker.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "BitsTransfer",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BitsTransfer\\BitsTransfer.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "BranchCache",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\BranchCache\\BranchCache.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "CimCmdlets",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\CimCmdlets\\CimCmdlets.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ConfigCI",
+        "Version":  "3.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ConfigCI\\ConfigCI.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ConfigDefender",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ConfigDefender\\ConfigDefender.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ConfigDefenderPerformance",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ConfigDefenderPerformance\\ConfigDefenderPerformance.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Defender",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Defender\\Defender.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "DefenderPerformance",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\DefenderPerformance\\DefenderPerformance.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "DeliveryOptimization",
+        "Version":  "1.0.3.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\DeliveryOptimization\\DeliveryOptimization.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "DirectAccessClientComponents",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\DirectAccessClientComponents\\DirectAccessClientComponents.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Dism",
+        "Version":  "3.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Dism\\Dism.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "DnsClient",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\DnsClient\\DnsClient.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "EventTracingManagement",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\EventTracingManagement\\EventTracingManagement.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Get-NetView",
+        "Version":  "2023.2.7.226",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Get-NetView\\Get-NetView.psd1",
+        "Description":  "Get-NetView is a tool used to simplify the collection of network configuration information for diagnosis of networking issues on Windows",
+        "Author":  "Dan Cuomo"
+    },
+    {
+        "Name":  "International",
+        "Version":  "2.1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\International\\International.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "iSCSI",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\iSCSI\\iSCSI.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ISE",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ISE\\ISE.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Kds",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Kds\\Kds.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "LanguagePackManagement",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\LanguagePackManagement\\LanguagePackManagement.psd1",
+        "Description":  "This module allows for programmatic management of a device\u0027s languages. Users can install and uninstall language packs and features, as well as manage and query the language settings on the device.",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "LAPS",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\LAPS\\LAPS.psd1",
+        "Description":  "Provides cmdlets for configuration and usage of Windows LAPS (Local Administrator Password Solution)",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Archive",
+        "Version":  "1.0.1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Archive\\Microsoft.PowerShell.Archive.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Diagnostics",
+        "Version":  "3.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Diagnostics\\Microsoft.PowerShell.Diagnostics.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Host",
+        "Version":  "3.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Host\\Microsoft.PowerShell.Host.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.LocalAccounts",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.LocalAccounts\\1.0.0.0\\Microsoft.PowerShell.LocalAccounts.psd1",
+        "Description":  "Provides cmdlets to work with local users and local groups",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Management",
+        "Version":  "3.1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Management\\Microsoft.PowerShell.Management.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.ODataUtils",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.ODataUtils\\Microsoft.PowerShell.ODataUtils.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Security",
+        "Version":  "3.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Security\\Microsoft.PowerShell.Security.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.PowerShell.Utility",
+        "Version":  "3.1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.ReFsDedup.Commands",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.ReFsDedup.Commands\\Microsoft.ReFsDedup.Commands.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.Windows.Bcd.Cmdlets",
+        "Version":  "1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.Windows.Bcd.Cmdlets\\Microsoft.Windows.Bcd.Cmdlets.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Microsoft.WSMan.Management",
+        "Version":  "3.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.WSMan.Management\\Microsoft.WSMan.Management.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "MMAgent",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\MMAgent\\MMAgent.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "MsDtc",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\MsDtc\\MsDtc.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetAdapter",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetAdapter\\NetAdapter.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetConnection",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetConnection\\NetConnection.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetEventPacketCapture",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetEventPacketCapture\\NetEventPacketCapture.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetLbfo",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetLbfo\\NetLbfo.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetNat",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetNat\\NetNat.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetQos",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetQos\\NetQos.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetSecurity",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetSecurity\\NetSecurity.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetSwitchTeam",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetSwitchTeam\\NetSwitchTeam.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetTCPIP",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetTCPIP\\NetTCPIP.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetworkConnectivityStatus",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetworkConnectivityStatus\\NetworkConnectivityStatus.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetworkSwitchManager",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetworkSwitchManager\\NetworkSwitchManager.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "NetworkTransition",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\NetworkTransition\\NetworkTransition.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "OsConfiguration",
+        "Version":  "1.2.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\OsConfiguration\\OsConfiguration.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "OSLicense",
+        "Version":  "1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\OSLicense\\OSLicense.psd1",
+        "Description":  "Windows OS License Management Module",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PcsvDevice",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PcsvDevice\\PcsvDevice.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PersistentMemory",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PersistentMemory\\PersistentMemory.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PKI",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PKI\\PKI.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PnpDevice",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PnpDevice\\PnpDevice.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PrintManagement",
+        "Version":  "1.1",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PrintManagement\\PrintManagement.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ProcessMitigations",
+        "Version":  "1.0.12",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ProcessMitigations\\ProcessMitigations.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Provisioning",
+        "Version":  "3.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Provisioning\\Provisioning.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSDesiredStateConfiguration",
+        "Version":  "1.1",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSDesiredStateConfiguration\\PSDesiredStateConfiguration.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSDiagnostics",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSDiagnostics\\PSDiagnostics.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSScheduledJob",
+        "Version":  "1.1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSScheduledJob\\PSScheduledJob.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSWorkflow",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSWorkflow\\PSWorkflow.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "PSWorkflowUtility",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSWorkflowUtility\\PSWorkflowUtility.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "ScheduledTasks",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\ScheduledTasks\\ScheduledTasks.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "SecureBoot",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\SecureBoot\\SecureBoot.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "SmbShare",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\SmbShare\\SmbShare.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "SmbWitness",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\SmbWitness\\SmbWitness.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "StartLayout",
+        "Version":  "1.0.0.1",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\StartLayout\\StartLayout.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Storage",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Storage\\Storage.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "StorageBusCache",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\StorageBusCache\\StorageBusCache.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "TLS",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\TLS\\TLS.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "TroubleshootingPack",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\TroubleshootingPack\\TroubleshootingPack.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "TrustedPlatformModule",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\TrustedPlatformModule\\TrustedPlatformModule.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "UEV",
+        "Version":  "2.1.639.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\UEV\\UEV.psd1",
+        "Description":  "User Experience Virtualization management commands.",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "UOPProviders",
+        "Version":  "1.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\UOPProviders\\UOPProviders.psd1",
+        "Description":  "Read-only collection of registered native UOP provider diagnostics.",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "VMDirectStorage",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\VMDirectStorage\\VMDirectStorage.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "VpnClient",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\VpnClient\\VpnClient.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Wdac",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Wdac\\Wdac.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "Whea",
+        "Version":  "2.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\Whea\\Whea.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "WindowsDeveloperLicense",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\WindowsDeveloperLicense\\WindowsDeveloperLicense.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "WindowsErrorReporting",
+        "Version":  "1.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\WindowsErrorReporting\\WindowsErrorReporting.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "WindowsSearch",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\WindowsSearch\\WindowsSearch.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "WindowsUpdate",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\WindowsUpdate\\WindowsUpdate.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    },
+    {
+        "Name":  "WinHttpProxy",
+        "Version":  "1.0.0.0",
+        "Path":  "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules\\WinHttpProxy\\WinHttpProxy.psd1",
+        "Description":  "",
+        "Author":  "Microsoft Corporation"
+    }
+]

@@ -1,0 +1,47 @@
+{
+    "model_name": "OG Token Classifier",
+    "model_version": 1,
+    "algorithm": "TF-IDF + Logistic Regression",
+    "created_at": "2026-12-25T13:32:13.344636+00:00",
+    "model_file": "models\\og_token_model.joblib",
+    "sklearn_version": "1.9.1",
+    "training_examples": 6,
+    "active_labels": [
+        "Action",
+        "Application",
+        "Browser",
+        "Connector",
+        "DateTime",
+        "Domain",
+        "EmailAddress",
+        "File",
+        "FilePath",
+        "Folder",
+        "Location",
+        "Number",
+        "Person",
+        "Process",
+        "ProgrammingLanguage",
+        "SystemResource",
+        "WebsiteLink"
+    ],
+    "trained_labels": [
+        "Action",
+        "Browser",
+        "EmailAddress",
+        "File",
+        "FilePath"
+    ],
+    "label_mapping": {
+        "Action": 0,
+        "Browser": 1,
+        "EmailAddress": 2,
+        "File": 3,
+        "FilePath": 4
+    },
+    "evaluation": {
+        "evaluation_method": "not_available",
+        "accuracy": null,
+        "classification_report": null
+    }
+}

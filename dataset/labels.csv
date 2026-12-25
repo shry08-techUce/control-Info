@@ -1,0 +1,18 @@
+label_id,label_name,description,status
+1,Action,An operation requested by the user,active
+2,Application,An installed software application,active
+3,Browser,A web browsing application,active
+4,WebsiteLink,A complete website URL,active
+5,Domain,A website domain name,active
+6,File,A file name,active
+7,Folder,A folder name,active
+8,FilePath,A filesystem path,active
+9,SystemResource,A computer hardware or system resource,active
+10,Location,A geographical or physical location,active
+11,DateTime,A date or time expression,active
+12,Number,A numeric value,active
+13,Person,A person's name,active
+14,Connector,A connecting word,active
+15,ProgrammingLanguage,A programming language,active
+16,EmailAddress,An email address,active
+17,Process,A running operating system process,active

@@ -1,0 +1,68 @@
+﻿[
+    {
+        "Name":  "Alias",
+        "Provider":  "Alias",
+        "Root":  "",
+        "Description":  "Drive that contains a view of the aliases stored in a session state"
+    },
+    {
+        "Name":  "C",
+        "Provider":  "FileSystem",
+        "Root":  "C:\\",
+        "Description":  "OS"
+    },
+    {
+        "Name":  "Cert",
+        "Provider":  "Certificate",
+        "Root":  "\\",
+        "Description":  "X509 Certificate Provider"
+    },
+    {
+        "Name":  "D",
+        "Provider":  "FileSystem",
+        "Root":  "D:\\",
+        "Description":  "VolumeX"
+    },
+    {
+        "Name":  "Env",
+        "Provider":  "Environment",
+        "Root":  "",
+        "Description":  "Drive that contains a view of the environment variables for the process"
+    },
+    {
+        "Name":  "Function",
+        "Provider":  "Function",
+        "Root":  "",
+        "Description":  "Drive that contains a view of the functions stored in a session state"
+    },
+    {
+        "Name":  "H",
+        "Provider":  "FileSystem",
+        "Root":  "H:\\",
+        "Description":  ""
+    },
+    {
+        "Name":  "HKCU",
+        "Provider":  "Registry",
+        "Root":  "HKEY_CURRENT_USER",
+        "Description":  "The software settings for the current user"
+    },
+    {
+        "Name":  "HKLM",
+        "Provider":  "Registry",
+        "Root":  "HKEY_LOCAL_MACHINE",
+        "Description":  "The configuration settings for the local computer"
+    },
+    {
+        "Name":  "Variable",
+        "Provider":  "Variable",
+        "Root":  "",
+        "Description":  "Drive that contains a view of those variables stored in a session state"
+    },
+    {
+        "Name":  "WSMan",
+        "Provider":  "WSMan",
+        "Root":  "",
+        "Description":  "Root of WsMan Config Storage."
+    }
+]

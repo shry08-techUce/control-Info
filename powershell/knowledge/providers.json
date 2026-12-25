@@ -1,0 +1,42 @@
+﻿[
+    {
+        "Name":  "Registry",
+        "Capabilities":  "ShouldProcess, Transactions",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "Alias",
+        "Capabilities":  "ShouldProcess",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "Environment",
+        "Capabilities":  "ShouldProcess",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "FileSystem",
+        "Capabilities":  "Filter, ShouldProcess, Credentials",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "Function",
+        "Capabilities":  "ShouldProcess",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "Variable",
+        "Capabilities":  "ShouldProcess",
+        "ModuleName":  "Microsoft.PowerShell.Core"
+    },
+    {
+        "Name":  "WSMan",
+        "Capabilities":  "Credentials",
+        "ModuleName":  "Microsoft.WSMan.Management"
+    },
+    {
+        "Name":  "Certificate",
+        "Capabilities":  "ShouldProcess",
+        "ModuleName":  "Microsoft.PowerShell.Security"
+    }
+]

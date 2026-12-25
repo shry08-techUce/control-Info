@@ -1,0 +1,2096 @@
+﻿[
+    {
+        "Alias":  "%",
+        "Definition":  "ForEach-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "?",
+        "Definition":  "Where-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ac",
+        "Definition":  "Add-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Add-AppPackage",
+        "Definition":  "Add-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Add-AppPackageVolume",
+        "Definition":  "Add-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Add-AppProvisionedPackage",
+        "Definition":  "Add-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Add-MsixPackage",
+        "Definition":  "Add-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Add-MsixPackageVolume",
+        "Definition":  "Add-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Add-MsixVolume",
+        "Definition":  "Add-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Add-ProvisionedAppPackage",
+        "Definition":  "Add-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Add-ProvisionedAppSharedPackageContainer",
+        "Definition":  "Add-AppProvisionedSharedPackageContainer",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Add-ProvisionedAppxPackage",
+        "Definition":  "Add-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Add-ProvisioningPackage",
+        "Definition":  "Install-ProvisioningPackage",
+        "Description":  "",
+        "ModuleName":  "Provisioning"
+    },
+    {
+        "Alias":  "Add-TrustedProvisioningCertificate",
+        "Definition":  "Install-TrustedProvisioningCertificate",
+        "Description":  "",
+        "ModuleName":  "Provisioning"
+    },
+    {
+        "Alias":  "algm",
+        "Definition":  "Add-LocalGroupMember",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "Apply-WindowsUnattend",
+        "Definition":  "Use-WindowsUnattend",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "asnp",
+        "Definition":  "Add-PSSnapIn",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "blsmba",
+        "Definition":  "Block-SmbShareAccess",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "blsmbclas",
+        "Definition":  "Block-SmbClientAccessToServer",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "cat",
+        "Definition":  "Get-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cd",
+        "Definition":  "Set-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "CFS",
+        "Definition":  "ConvertFrom-String",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Utility"
+    },
+    {
+        "Alias":  "chdir",
+        "Definition":  "Set-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "clc",
+        "Definition":  "Clear-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "clear",
+        "Definition":  "Clear-Host",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "clhy",
+        "Definition":  "Clear-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cli",
+        "Definition":  "Clear-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "clp",
+        "Definition":  "Clear-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cls",
+        "Definition":  "Clear-Host",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "clv",
+        "Definition":  "Clear-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cnsn",
+        "Definition":  "Connect-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "compare",
+        "Definition":  "Compare-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "copy",
+        "Definition":  "Copy-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cp",
+        "Definition":  "Copy-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cpi",
+        "Definition":  "Copy-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cpp",
+        "Definition":  "Copy-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cssmbo",
+        "Definition":  "Close-SmbOpenFile",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "cssmbse",
+        "Definition":  "Close-SmbSession",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "curl",
+        "Definition":  "Invoke-WebRequest",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "cvpa",
+        "Definition":  "Convert-Path",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "dbp",
+        "Definition":  "Disable-PSBreakpoint",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "del",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "diff",
+        "Definition":  "Compare-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "dir",
+        "Definition":  "Get-ChildItem",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Disable-PhysicalDiskIndication",
+        "Definition":  "Disable-PhysicalDiskIdentification",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Disable-StorageDiagnosticLog",
+        "Definition":  "Stop-StorageDiagnosticLog",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Dismount-AppPackageVolume",
+        "Definition":  "Dismount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Dismount-MsixPackageVolume",
+        "Definition":  "Dismount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Dismount-MsixVolume",
+        "Definition":  "Dismount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "dlu",
+        "Definition":  "Disable-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "dnsn",
+        "Definition":  "Disconnect-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "dsmbd",
+        "Definition":  "Disable-SmbDelegation",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ebp",
+        "Definition":  "Enable-PSBreakpoint",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "echo",
+        "Definition":  "Write-Output",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "elu",
+        "Definition":  "Enable-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "Enable-PhysicalDiskIndication",
+        "Definition":  "Enable-PhysicalDiskIdentification",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Enable-StorageDiagnosticLog",
+        "Definition":  "Start-StorageDiagnosticLog",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "epal",
+        "Definition":  "Export-Alias",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "epcsv",
+        "Definition":  "Export-Csv",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "epsn",
+        "Definition":  "Export-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "erase",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "esmbd",
+        "Definition":  "Enable-SmbDelegation",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "etsn",
+        "Definition":  "Enter-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "exsn",
+        "Definition":  "Exit-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "fc",
+        "Definition":  "Format-Custom",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "fhx",
+        "Definition":  "Format-Hex",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Utility"
+    },
+    {
+        "Alias":  "fimo",
+        "Definition":  "Find-Module",
+        "Description":  "",
+        "ModuleName":  "PowerShellGet"
+    },
+    {
+        "Alias":  "fl",
+        "Definition":  "Format-List",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Flush-Volume",
+        "Definition":  "Write-VolumeCache",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "foreach",
+        "Definition":  "ForEach-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ft",
+        "Definition":  "Format-Table",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "fw",
+        "Definition":  "Format-Wide",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gal",
+        "Definition":  "Get-Alias",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gbp",
+        "Definition":  "Get-PSBreakpoint",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gc",
+        "Definition":  "Get-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcai",
+        "Definition":  "Get-CimAssociatedInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcb",
+        "Definition":  "Get-Clipboard",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Management"
+    },
+    {
+        "Alias":  "gcfg",
+        "Definition":  "Get-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "gcfgs",
+        "Definition":  "Get-DscConfigurationStatus",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "gci",
+        "Definition":  "Get-ChildItem",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcim",
+        "Definition":  "Get-CimInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcls",
+        "Definition":  "Get-CimClass",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcm",
+        "Definition":  "Get-Command",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcms",
+        "Definition":  "Get-CimSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gcs",
+        "Definition":  "Get-PSCallStack",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gdr",
+        "Definition":  "Get-PSDrive",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Get-AppPackage",
+        "Definition":  "Get-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageAutoUpdateSettings",
+        "Definition":  "Get-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageDefaultVolume",
+        "Definition":  "Get-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageLastError",
+        "Definition":  "Get-AppxLastError",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageLog",
+        "Definition":  "Get-AppxLog",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageManifest",
+        "Definition":  "Get-AppxPackageManifest",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppPackageVolume",
+        "Definition":  "Get-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-AppProvisionedPackage",
+        "Definition":  "Get-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Get-DiskSNV",
+        "Definition":  "Get-DiskStorageNodeView",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Get-Language",
+        "Definition":  "Get-InstalledLanguage",
+        "Description":  "",
+        "ModuleName":  "LanguagePackManagement"
+    },
+    {
+        "Alias":  "Get-MsixDefaultVolume",
+        "Definition":  "Get-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixLastError",
+        "Definition":  "Get-AppxLastError",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixLog",
+        "Definition":  "Get-AppxLog",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackage",
+        "Definition":  "Get-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageAutoUpdateSettings",
+        "Definition":  "Get-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageDefaultVolume",
+        "Definition":  "Get-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageLastError",
+        "Definition":  "Get-AppxLastError",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageLog",
+        "Definition":  "Get-AppxLog",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageManifest",
+        "Definition":  "Get-AppxPackageManifest",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixPackageVolume",
+        "Definition":  "Get-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-MsixVolume",
+        "Definition":  "Get-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Get-PhysicalDiskSNV",
+        "Definition":  "Get-PhysicalDiskStorageNodeView",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Get-PreferredLanguage",
+        "Definition":  "Get-SystemPreferredUILanguage",
+        "Description":  "",
+        "ModuleName":  "LanguagePackManagement"
+    },
+    {
+        "Alias":  "Get-ProvisionedAppPackage",
+        "Definition":  "Get-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Get-ProvisionedAppSharedPackageContainer",
+        "Definition":  "Get-AppProvisionedSharedPackageContainer",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Get-ProvisionedAppxPackage",
+        "Definition":  "Get-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Get-StorageEnclosureSNV",
+        "Definition":  "Get-StorageEnclosureStorageNodeView",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "Get-SystemLanguage",
+        "Definition":  "Get-SystemPreferredUILanguage",
+        "Description":  "",
+        "ModuleName":  "LanguagePackManagement"
+    },
+    {
+        "Alias":  "ghy",
+        "Definition":  "Get-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gi",
+        "Definition":  "Get-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gin",
+        "Definition":  "Get-ComputerInfo",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Management"
+    },
+    {
+        "Alias":  "gip",
+        "Definition":  "Get-NetIPConfiguration",
+        "Description":  "",
+        "ModuleName":  "NetTCPIP"
+    },
+    {
+        "Alias":  "gjb",
+        "Definition":  "Get-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gl",
+        "Definition":  "Get-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "glcm",
+        "Definition":  "Get-DSCLocalConfigurationManager",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "glg",
+        "Definition":  "Get-LocalGroup",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "glgm",
+        "Definition":  "Get-LocalGroupMember",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "glu",
+        "Definition":  "Get-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "gm",
+        "Definition":  "Get-Member",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gmo",
+        "Definition":  "Get-Module",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gp",
+        "Definition":  "Get-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gps",
+        "Definition":  "Get-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gpv",
+        "Definition":  "Get-ItemPropertyValue",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "group",
+        "Definition":  "Group-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "grsmba",
+        "Definition":  "Grant-SmbShareAccess",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "grsmbclas",
+        "Definition":  "Grant-SmbClientAccessToServer",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmba",
+        "Definition":  "Get-SmbShareAccess",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbb",
+        "Definition":  "Get-SmbBandwidthLimit",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbc",
+        "Definition":  "Get-SmbConnection",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbcc",
+        "Definition":  "Get-SmbClientConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbccm",
+        "Definition":  "Get-SmbClientCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbclas",
+        "Definition":  "Get-SmbClientAccessToServer",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbcn",
+        "Definition":  "Get-SmbClientNetworkInterface",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbd",
+        "Definition":  "Get-SmbDelegation",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbgm",
+        "Definition":  "Get-SmbGlobalMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbm",
+        "Definition":  "Get-SmbMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbmc",
+        "Definition":  "Get-SmbMultichannelConnection",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbo",
+        "Definition":  "Get-SmbOpenFile",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbs",
+        "Definition":  "Get-SmbShare",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbsap",
+        "Definition":  "Get-SmbServerAlternativePort",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbsc",
+        "Definition":  "Get-SmbServerConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbscm",
+        "Definition":  "Get-SmbServerCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbscp",
+        "Definition":  "Get-SmbServerCertProps",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbse",
+        "Definition":  "Get-SmbSession",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbsn",
+        "Definition":  "Get-SmbServerNetworkInterface",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbt",
+        "Definition":  "Get-SmbMultichannelConstraint",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "gsmbw",
+        "Definition":  "Get-SmbWitnessClient",
+        "Description":  "",
+        "ModuleName":  "SmbWitness"
+    },
+    {
+        "Alias":  "gsn",
+        "Definition":  "Get-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gsnp",
+        "Definition":  "Get-PSSnapIn",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gsv",
+        "Definition":  "Get-Service",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gtz",
+        "Definition":  "Get-TimeZone",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Management"
+    },
+    {
+        "Alias":  "gu",
+        "Definition":  "Get-Unique",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gv",
+        "Definition":  "Get-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "gwmi",
+        "Definition":  "Get-WmiObject",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "h",
+        "Definition":  "Get-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "history",
+        "Definition":  "Get-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "icim",
+        "Definition":  "Invoke-CimMethod",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "icm",
+        "Definition":  "Invoke-Command",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "iex",
+        "Definition":  "Invoke-Expression",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ihy",
+        "Definition":  "Invoke-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ii",
+        "Definition":  "Invoke-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Initialize-Volume",
+        "Definition":  "Format-Volume",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    },
+    {
+        "Alias":  "inmo",
+        "Definition":  "Install-Module",
+        "Description":  "",
+        "ModuleName":  "PowerShellGet"
+    },
+    {
+        "Alias":  "ipal",
+        "Definition":  "Import-Alias",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ipcsv",
+        "Definition":  "Import-Csv",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ipmo",
+        "Definition":  "Import-Module",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ipsn",
+        "Definition":  "Import-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "irm",
+        "Definition":  "Invoke-RestMethod",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ise",
+        "Definition":  "powershell_ise.exe",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "iwmi",
+        "Definition":  "Invoke-WMIMethod",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "iwr",
+        "Definition":  "Invoke-WebRequest",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "kill",
+        "Definition":  "Stop-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "lp",
+        "Definition":  "Out-Printer",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ls",
+        "Definition":  "Get-ChildItem",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "man",
+        "Definition":  "help",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "md",
+        "Definition":  "mkdir",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "measure",
+        "Definition":  "Measure-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "mi",
+        "Definition":  "Move-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "mount",
+        "Definition":  "New-PSDrive",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Mount-AppPackageVolume",
+        "Definition":  "Mount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Mount-MsixPackageVolume",
+        "Definition":  "Mount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Mount-MsixVolume",
+        "Definition":  "Mount-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "move",
+        "Definition":  "Move-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Move-AppPackage",
+        "Definition":  "Move-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Move-MsixPackage",
+        "Definition":  "Move-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Move-SmbClient",
+        "Definition":  "Move-SmbWitnessClient",
+        "Description":  "",
+        "ModuleName":  "SmbWitness"
+    },
+    {
+        "Alias":  "mp",
+        "Definition":  "Move-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "msmbw",
+        "Definition":  "Move-SmbWitnessClient",
+        "Description":  "",
+        "ModuleName":  "SmbWitness"
+    },
+    {
+        "Alias":  "mv",
+        "Definition":  "Move-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "nal",
+        "Definition":  "New-Alias",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ncim",
+        "Definition":  "New-CimInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ncms",
+        "Definition":  "New-CimSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ncso",
+        "Definition":  "New-CimSessionOption",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ndr",
+        "Definition":  "New-PSDrive",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ni",
+        "Definition":  "New-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "nlg",
+        "Definition":  "New-LocalGroup",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "nlu",
+        "Definition":  "New-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "nmo",
+        "Definition":  "New-Module",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "npssc",
+        "Definition":  "New-PSSessionConfigurationFile",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "nsmbccm",
+        "Definition":  "New-SmbClientCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbgm",
+        "Definition":  "New-SmbGlobalMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbm",
+        "Definition":  "New-SmbMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbs",
+        "Definition":  "New-SmbShare",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbsap",
+        "Definition":  "New-SmbServerAlternativePort",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbscm",
+        "Definition":  "New-SmbServerCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsmbt",
+        "Definition":  "New-SmbMultichannelConstraint",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "nsn",
+        "Definition":  "New-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "nv",
+        "Definition":  "New-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "nwsn",
+        "Definition":  "New-PSWorkflowSession",
+        "Description":  "",
+        "ModuleName":  "PSWorkflow"
+    },
+    {
+        "Alias":  "ogv",
+        "Definition":  "Out-GridView",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "oh",
+        "Definition":  "Out-Host",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Optimize-AppProvisionedPackages",
+        "Definition":  "Optimize-AppxProvisionedPackages",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Optimize-ProvisionedAppPackages",
+        "Definition":  "Optimize-AppxProvisionedPackages",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Optimize-ProvisionedAppxPackages",
+        "Definition":  "Optimize-AppxProvisionedPackages",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "pbcfg",
+        "Definition":  "Publish-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "popd",
+        "Definition":  "Pop-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ps",
+        "Definition":  "Get-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "pumo",
+        "Definition":  "Publish-Module",
+        "Description":  "",
+        "ModuleName":  "PowerShellGet"
+    },
+    {
+        "Alias":  "pushd",
+        "Definition":  "Push-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "pwd",
+        "Definition":  "Get-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "r",
+        "Definition":  "Invoke-History",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rbp",
+        "Definition":  "Remove-PSBreakpoint",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rcie",
+        "Definition":  "Register-CimIndicationEvent",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rcim",
+        "Definition":  "Remove-cimInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rcjb",
+        "Definition":  "Receive-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rcms",
+        "Definition":  "Remove-cimSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rcsn",
+        "Definition":  "Receive-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rd",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rdr",
+        "Definition":  "Remove-PSDrive",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Remove-AppPackage",
+        "Definition":  "Remove-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-AppPackageAutoUpdateSettings",
+        "Definition":  "Remove-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-AppPackageVolume",
+        "Definition":  "Remove-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-AppProvisionedPackage",
+        "Definition":  "Remove-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Remove-EtwTraceSession",
+        "Definition":  "Stop-EtwTraceSession",
+        "Description":  "",
+        "ModuleName":  "EventTracingManagement"
+    },
+    {
+        "Alias":  "Remove-MsixPackage",
+        "Definition":  "Remove-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-MsixPackageAutoUpdateSettings",
+        "Definition":  "Remove-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-MsixPackageVolume",
+        "Definition":  "Remove-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-MsixVolume",
+        "Definition":  "Remove-AppxVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Remove-ProvisionedAppPackage",
+        "Definition":  "Remove-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Remove-ProvisionedAppSharedPackageContainer",
+        "Definition":  "Remove-AppProvisionedSharedPackageContainer",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Remove-ProvisionedAppxPackage",
+        "Definition":  "Remove-AppxProvisionedPackage",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Remove-ProvisioningPackage",
+        "Definition":  "Uninstall-ProvisioningPackage",
+        "Description":  "",
+        "ModuleName":  "Provisioning"
+    },
+    {
+        "Alias":  "Remove-TrustedProvisioningCertificate",
+        "Definition":  "Uninstall-TrustedProvisioningCertificate",
+        "Description":  "",
+        "ModuleName":  "Provisioning"
+    },
+    {
+        "Alias":  "ren",
+        "Definition":  "Rename-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Reset-AppPackage",
+        "Definition":  "Reset-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Reset-MsixPackage",
+        "Definition":  "Reset-AppxPackage",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "ri",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rjb",
+        "Definition":  "Remove-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rksmba",
+        "Definition":  "Revoke-SmbShareAccess",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rksmbclas",
+        "Definition":  "Revoke-SmbClientAccessToServer",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rlg",
+        "Definition":  "Remove-LocalGroup",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "rlgm",
+        "Definition":  "Remove-LocalGroupMember",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "rlu",
+        "Definition":  "Remove-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "rm",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rmdir",
+        "Definition":  "Remove-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rmo",
+        "Definition":  "Remove-Module",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rni",
+        "Definition":  "Rename-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rnlg",
+        "Definition":  "Rename-LocalGroup",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "rnlu",
+        "Definition":  "Rename-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "rnp",
+        "Definition":  "Rename-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rp",
+        "Definition":  "Remove-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rsmbb",
+        "Definition":  "Remove-SmbBandwidthLimit",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbc",
+        "Definition":  "Remove-SmbComponent",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbcc",
+        "Definition":  "Reset-SmbClientConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbccm",
+        "Definition":  "Remove-SmbClientCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbgm",
+        "Definition":  "Remove-SmbGlobalMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbm",
+        "Definition":  "Remove-SmbMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbs",
+        "Definition":  "Remove-SmbShare",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbsap",
+        "Definition":  "Remove-SmbServerAlternativePort",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbsc",
+        "Definition":  "Reset-SmbServerConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbscm",
+        "Definition":  "Remove-SmbServerCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsmbt",
+        "Definition":  "Remove-SmbMultichannelConstraint",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "rsn",
+        "Definition":  "Remove-PSSession",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rsnp",
+        "Definition":  "Remove-PSSnapin",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rtcfg",
+        "Definition":  "Restore-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "rujb",
+        "Definition":  "Resume-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rv",
+        "Definition":  "Remove-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rvpa",
+        "Definition":  "Resolve-Path",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "rwmi",
+        "Definition":  "Remove-WMIObject",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sacfg",
+        "Definition":  "Start-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "sajb",
+        "Definition":  "Start-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sal",
+        "Definition":  "Set-Alias",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "saps",
+        "Definition":  "Start-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sasv",
+        "Definition":  "Start-Service",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sbp",
+        "Definition":  "Set-PSBreakpoint",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sc",
+        "Definition":  "Set-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "scb",
+        "Definition":  "Set-Clipboard",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Management"
+    },
+    {
+        "Alias":  "scim",
+        "Definition":  "Set-CimInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "select",
+        "Definition":  "Select-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "set",
+        "Definition":  "Set-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Set-AppPackageAutoUpdateSettings",
+        "Definition":  "Set-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Set-AppPackageDefaultVolume",
+        "Definition":  "Set-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Set-AppPackageProvisionedDataFile",
+        "Definition":  "Set-AppXProvisionedDataFile",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Set-AutologgerConfig",
+        "Definition":  "Update-AutologgerConfig",
+        "Description":  "",
+        "ModuleName":  "EventTracingManagement"
+    },
+    {
+        "Alias":  "Set-EtwTraceSession",
+        "Definition":  "Update-EtwTraceSession",
+        "Description":  "",
+        "ModuleName":  "EventTracingManagement"
+    },
+    {
+        "Alias":  "Set-MsixDefaultVolume",
+        "Definition":  "Set-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Set-MsixPackageAutoUpdateSettings",
+        "Definition":  "Set-AppxPackageAutoUpdateSettings",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Set-MsixPackageDefaultVolume",
+        "Definition":  "Set-AppxDefaultVolume",
+        "Description":  "",
+        "ModuleName":  "Appx"
+    },
+    {
+        "Alias":  "Set-PreferredLanguage",
+        "Definition":  "Set-SystemPreferredUILanguage",
+        "Description":  "",
+        "ModuleName":  "LanguagePackManagement"
+    },
+    {
+        "Alias":  "Set-ProvisionedAppPackageDataFile",
+        "Definition":  "Set-AppXProvisionedDataFile",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Set-ProvisionedAppXDataFile",
+        "Definition":  "Set-AppXProvisionedDataFile",
+        "Description":  "",
+        "ModuleName":  "Dism"
+    },
+    {
+        "Alias":  "Set-SystemLanguage",
+        "Definition":  "Set-SystemPreferredUILanguage",
+        "Description":  "",
+        "ModuleName":  "LanguagePackManagement"
+    },
+    {
+        "Alias":  "shcm",
+        "Definition":  "Show-Command",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "si",
+        "Definition":  "Set-Item",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sl",
+        "Definition":  "Set-Location",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "slcm",
+        "Definition":  "Set-DSCLocalConfigurationManager",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "sleep",
+        "Definition":  "Start-Sleep",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "slg",
+        "Definition":  "Set-LocalGroup",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "sls",
+        "Definition":  "Select-String",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "slu",
+        "Definition":  "Set-LocalUser",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.LocalAccounts"
+    },
+    {
+        "Alias":  "sort",
+        "Definition":  "Sort-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sp",
+        "Definition":  "Set-ItemProperty",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "spjb",
+        "Definition":  "Stop-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "spps",
+        "Definition":  "Stop-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "spsv",
+        "Definition":  "Stop-Service",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "ssmbb",
+        "Definition":  "Set-SmbBandwidthLimit",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbcc",
+        "Definition":  "Set-SmbClientConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbccm",
+        "Definition":  "Set-SmbClientCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbp",
+        "Definition":  "Set-SmbPathAcl",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbs",
+        "Definition":  "Set-SmbShare",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbsap",
+        "Definition":  "Set-SmbServerAlternativePort",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbsc",
+        "Definition":  "Set-SmbServerConfiguration",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ssmbscm",
+        "Definition":  "Set-SmbServerCertificateMapping",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "start",
+        "Definition":  "Start-Process",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "stz",
+        "Definition":  "Set-TimeZone",
+        "Description":  "",
+        "ModuleName":  "Microsoft.PowerShell.Management"
+    },
+    {
+        "Alias":  "sujb",
+        "Definition":  "Suspend-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "sv",
+        "Definition":  "Set-Variable",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "swmi",
+        "Definition":  "Set-WMIInstance",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "tcfg",
+        "Definition":  "Test-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "tee",
+        "Definition":  "Tee-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "TNC",
+        "Definition":  "Test-NetConnection",
+        "Description":  "",
+        "ModuleName":  "NetTCPIP"
+    },
+    {
+        "Alias":  "trcm",
+        "Definition":  "Trace-Command",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "type",
+        "Definition":  "Get-Content",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "udsmbmc",
+        "Definition":  "Update-SmbMultichannelConnection",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ulsmba",
+        "Definition":  "Unblock-SmbShareAccess",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "ulsmbclas",
+        "Definition":  "Unblock-SmbClientAccessToServer",
+        "Description":  "",
+        "ModuleName":  "SmbShare"
+    },
+    {
+        "Alias":  "upcfg",
+        "Definition":  "Update-DSCConfiguration",
+        "Description":  "",
+        "ModuleName":  "PSDesiredStateConfiguration"
+    },
+    {
+        "Alias":  "upmo",
+        "Definition":  "Update-Module",
+        "Description":  "",
+        "ModuleName":  "PowerShellGet"
+    },
+    {
+        "Alias":  "wget",
+        "Definition":  "Invoke-WebRequest",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "where",
+        "Definition":  "Where-Object",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "wjb",
+        "Definition":  "Wait-Job",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "write",
+        "Definition":  "Write-Output",
+        "Description":  "",
+        "ModuleName":  ""
+    },
+    {
+        "Alias":  "Write-FileSystemCache",
+        "Definition":  "Write-VolumeCache",
+        "Description":  "",
+        "ModuleName":  "VMDirectStorage"
+    }
+]
