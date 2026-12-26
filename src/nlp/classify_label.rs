@@ -15,6 +15,7 @@ pub enum TokenLabel {
     Person,
     Connector,
     ProgrammingLanguage,
+    EmailAddress,
     Unknown,
 }
 pub fn classify_token(token: &str) -> TokenLabel {
@@ -28,6 +29,8 @@ pub fn classify_token(token: &str) -> TokenLabel {
         TokenLabel::Browser
     } else if is_website_link(&token_lower) {
         TokenLabel::WebsiteLink
+    } else if is_email_address(&token_lower) {
+        TokenLabel::EmailAddress
     } else if is_domain(&token_lower) {
         TokenLabel::Domain
     } else if is_file(&token_lower) {
@@ -54,6 +57,18 @@ pub fn classify_token(token: &str) -> TokenLabel {
         TokenLabel::Unknown
     }
 }
+
+fn is_email_address(token: &str) -> bool {
+    let Some((local, domain)) = token.split_once('@') else {
+        return false;
+    };
+    !local.is_empty()
+        && !domain.is_empty()
+        && domain.contains('.')
+        && !domain.starts_with('.')
+        && !domain.ends_with('.')
+        && !token.chars().any(char::is_whitespace)
+}
 pub fn is_action(token: &str) -> bool {
     let actions = vec!["run", "open", "execute", "start", "launch"];
     actions.contains(&token)
@@ -67,7 +82,7 @@ pub fn is_browser(token: &str) -> bool {
     browsers.contains(&token)
 }
 pub fn is_website_link(token: &str) -> bool {
-    token.starts_with("http://") || token.starts_with("https://")
+    token.starts_with("http://") || token.starts_with("https://") || token.starts_with("www.")
 }
 pub fn is_domain(token: &str) -> bool {
     token.contains(".com") || token.contains(".org") || token.contains(".net")
@@ -90,7 +105,7 @@ pub fn is_location(token: &str) -> bool {
     locations.contains(&token)
 }
 pub fn is_date_time(token: &str) -> bool {
-    const PATTERNS: [&[u8]; 3] = [b"####-##-##", b"##/##/####", b"##:##:##"];
+    const PATTERNS: [&[u8]; 4] = [b"####-##-##", b"##/##/####", b"##:##", b"##:##:##"];
     let bytes = token.as_bytes();
 
     PATTERNS.iter().any(|pattern| {
@@ -118,4 +133,4 @@ pub fn is_connector(token: &str) -> bool {
 pub fn is_programming_language(token: &str) -> bool {
     let programming_languages = vec!["rust", "python", "java", "javascript"];
     programming_languages.contains(&token)
-}   
+}

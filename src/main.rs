@@ -1,27 +1,18 @@
-mod token;
 mod nlp;
-mod powershell;
-use std::io;
-use powershell::command_generator::generate_command;
-use powershell::command_validator::validate_command;
-use powershell::permission_checker::check_permission;
-use powershell::executor::execute_command;
-use powershell::intent_mapper::understand_task;
-fn main() {
-    let _tokens = token::token(print_text());
-    nlp::label_tokens(_tokens);
-    let task = powershell::models::Task::GetSystemProcesses;
-    let script = generate_command(&task);
-    println!("\nGenerated command: {}", script);
-}
+mod token;
 
-fn print_text() -> String {
-    let mut text = String::new();
-    println!("Please enter some text: ");
-    io::stdin()
-        .read_line(&mut text)
-        .expect("Failed to read line");
+use std::io::{self, Write};
 
-    println!("You entered: {}", text);
-    text
+fn main() -> io::Result<()> {
+    print!("Please enter some text: ");
+    io::stdout().flush()?;
+
+    let mut input = String::new();
+    io::stdin().read_line(&mut input)?;
+
+    let mut tokens = token::token(input);
+    nlp::label_tokens(&mut tokens);
+
+    println!("Structured tokens: {tokens:#?}");
+    Ok(())
 }
