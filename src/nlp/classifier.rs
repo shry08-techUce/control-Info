@@ -2,8 +2,9 @@ use crate::nlp::features::{FEATURE_SIZE, extract_features, extract_token_feature
 
 use crate::nlp::classify_label::TokenLabel;
 use crate::token::Token;
+use serde::{Deserialize, Serialize};
 
-const CLASS_COUNT: usize = 17;
+const CLASS_COUNT: usize = 18;
 
 #[derive(Debug, Clone)]
 pub struct DerivedToken {
@@ -18,11 +19,49 @@ pub struct TrainingExample {
     pub label: TokenLabel,
 }
 
-#[derive(Debug, Clone)]
-pub struct ClassificationResult {
-    pub token: String,
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct AlternativePrediction {
     pub label: TokenLabel,
     pub confidence: f32,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ClassificationSource {
+    PythonMl,
+    RuleBasedFallback,
+    LegacyRust,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ClassificationStatus {
+    Classified,
+    Unknown,
+    Fallback,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ClassificationError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ClassificationResult {
+    pub token: String,
+    pub original: String,
+    pub position: Option<usize>,
+    pub start_index: Option<usize>,
+    pub end_index: Option<usize>,
+    pub start_char: Option<usize>,
+    pub end_char: Option<usize>,
+    pub label: TokenLabel,
+    pub confidence: f32,
+    pub alternatives: Vec<AlternativePrediction>,
+    pub source: ClassificationSource,
+    pub status: ClassificationStatus,
+    pub error: Option<ClassificationError>,
 }
 
 pub struct MLClassifier {
@@ -81,7 +120,7 @@ impl MLClassifier {
 
                 let probabilities = self.predict_probabilities(&features);
 
-                let correct_class = example.label.clone() as usize;
+                let correct_class = example.label.legacy_class_index();
                 self.labels[correct_class] = example.label.clone();
 
                 total_loss -= probabilities[correct_class].max(1e-9).ln();
@@ -125,7 +164,7 @@ impl MLClassifier {
     }
 
     fn classify_with_features(&self, token_text: &str, features: &[f32]) -> ClassificationResult {
-        let probabilities = self.predict_probabilities(&features);
+        let probabilities = self.predict_probabilities(features);
 
         let (best_index, confidence) = probabilities
             .iter()
@@ -139,16 +178,37 @@ impl MLClassifier {
         } else {
             self.labels[best_index].clone()
         };
+        let status = if label == TokenLabel::Unknown {
+            ClassificationStatus::Unknown
+        } else {
+            ClassificationStatus::Classified
+        };
 
         ClassificationResult {
             token: token_text.to_string(),
+            original: token_text.to_string(),
+            position: None,
+            start_index: None,
+            end_index: None,
+            start_char: None,
+            end_char: None,
             label,
             confidence,
+            alternatives: Vec::new(),
+            source: ClassificationSource::LegacyRust,
+            status,
+            error: None,
         }
     }
 
     // Classify an array of derived tokens
     pub fn classify_tokens(&self, tokens: &[DerivedToken]) -> Vec<ClassificationResult> {
         tokens.iter().map(|token| self.classify(token)).collect()
+    }
+}
+
+impl Default for MLClassifier {
+    fn default() -> Self {
+        Self::new()
     }
 }

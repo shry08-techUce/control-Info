@@ -86,10 +86,7 @@ fn scan_until_delimiter(text: &str, start: usize) -> usize {
 }
 
 fn trim_entity_punctuation(text: &str, start: usize, mut end: usize) -> usize {
-    loop {
-        let Some(ch) = text[start..end].chars().next_back() else {
-            break;
-        };
+    while let Some(ch) = text[start..end].chars().next_back() {
         let should_trim = match ch {
             '.' | ',' | '!' | '?' | ';' | ':' => true,
             ')' => text[start..end].matches(')').count() > text[start..end].matches('(').count(),
@@ -128,11 +125,7 @@ fn scan_quoted(text: &str, start: usize) -> Option<usize> {
         if ch == quote && !escaped {
             return Some(start + quote.len_utf8() + offset + ch.len_utf8());
         }
-        if ch == '\\' && !escaped {
-            escaped = true;
-        } else {
-            escaped = false;
-        }
+        escaped = ch == '\\' && !escaped;
     }
     Some(text.len())
 }
@@ -209,17 +202,16 @@ pub fn detect_domains(text: &str) -> Vec<TokenSpan> {
             .unwrap_or(start);
         let end = trim_entity_punctuation(text, start, scanned_end);
         let domain = &text[start..end];
-        if let Some((name, suffix)) = domain.rsplit_once('.') {
-            if !name.is_empty()
-                && suffix.len() >= 2
-                && suffix.bytes().all(|byte| byte.is_ascii_alphabetic())
-            {
-                spans.push(TokenSpan {
-                    start_index: start,
-                    end_index: end,
-                    token_type: TokenType::Domain,
-                });
-            }
+        if let Some((name, suffix)) = domain.rsplit_once('.')
+            && !name.is_empty()
+            && suffix.len() >= 2
+            && suffix.bytes().all(|byte| byte.is_ascii_alphabetic())
+        {
+            spans.push(TokenSpan {
+                start_index: start,
+                end_index: end,
+                token_type: TokenType::Domain,
+            });
         }
     }
     spans
@@ -295,25 +287,27 @@ pub fn detect_windows_paths(text: &str) -> Vec<TokenSpan> {
 
 fn parse_date_or_time(value: &str) -> bool {
     let date_parts: Vec<&str> = value.split('-').collect();
-    if date_parts.len() == 3 && date_parts[0].len() == 4 {
-        if let (Ok(year), Ok(month), Ok(day)) = (
+    if date_parts.len() == 3
+        && date_parts[0].len() == 4
+        && let (Ok(year), Ok(month), Ok(day)) = (
             date_parts[0].parse::<u32>(),
             date_parts[1].parse::<u32>(),
             date_parts[2].parse::<u32>(),
-        ) {
-            return (1..=12).contains(&month) && (1..=31).contains(&day) && year > 0;
-        }
+        )
+    {
+        return (1..=12).contains(&month) && (1..=31).contains(&day) && year > 0;
     }
 
     let slash_parts: Vec<&str> = value.split('/').collect();
-    if slash_parts.len() == 3 && slash_parts[2].len() == 4 {
-        if let (Ok(month), Ok(day), Ok(year)) = (
+    if slash_parts.len() == 3
+        && slash_parts[2].len() == 4
+        && let (Ok(month), Ok(day), Ok(year)) = (
             slash_parts[0].parse::<u32>(),
             slash_parts[1].parse::<u32>(),
             slash_parts[2].parse::<u32>(),
-        ) {
-            return (1..=12).contains(&month) && (1..=31).contains(&day) && year > 0;
-        }
+        )
+    {
+        return (1..=12).contains(&month) && (1..=31).contains(&day) && year > 0;
     }
 
     let lower = value.to_ascii_lowercase();
@@ -323,23 +317,21 @@ fn parse_date_or_time(value: &str) -> bool {
         && time_parts
             .iter()
             .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
+        && let (Ok(hour), Ok(minute)) = (time_parts[0].parse::<u32>(), time_parts[1].parse::<u32>())
     {
-        if let (Ok(hour), Ok(minute)) = (time_parts[0].parse::<u32>(), time_parts[1].parse::<u32>())
-        {
-            let seconds_valid = time_parts.len() == 2
-                || time_parts[2]
-                    .parse::<u32>()
-                    .map(|second| second <= 59)
-                    .unwrap_or(false);
-            let twelve_hour = lower.ends_with("am") || lower.ends_with("pm");
-            return minute <= 59
-                && seconds_valid
-                && if twelve_hour {
-                    (1..=12).contains(&hour)
-                } else {
-                    hour <= 23
-                };
-        }
+        let seconds_valid = time_parts.len() == 2
+            || time_parts[2]
+                .parse::<u32>()
+                .map(|second| second <= 59)
+                .unwrap_or(false);
+        let twelve_hour = lower.ends_with("am") || lower.ends_with("pm");
+        return minute <= 59
+            && seconds_valid
+            && if twelve_hour {
+                (1..=12).contains(&hour)
+            } else {
+                hour <= 23
+            };
     }
     false
 }
@@ -457,18 +449,17 @@ fn detect_filenames(text: &str) -> Vec<TokenSpan> {
             .map(|(offset, current)| start + offset + current.len_utf8())
             .unwrap_or(start);
         let value = &text[start..end];
-        if let Some((name, extension)) = value.rsplit_once('.') {
-            if !name.is_empty()
-                && EXTENSIONS
-                    .iter()
-                    .any(|known| extension.eq_ignore_ascii_case(known))
-            {
-                spans.push(TokenSpan {
-                    start_index: start,
-                    end_index: end,
-                    token_type: TokenType::FileName,
-                });
-            }
+        if let Some((name, extension)) = value.rsplit_once('.')
+            && !name.is_empty()
+            && EXTENSIONS
+                .iter()
+                .any(|known| extension.eq_ignore_ascii_case(known))
+        {
+            spans.push(TokenSpan {
+                start_index: start,
+                end_index: end,
+                token_type: TokenType::FileName,
+            });
         }
     }
     spans

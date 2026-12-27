@@ -1,11 +1,9 @@
-
 use crate::powershell::models::{Application, Task};
 
 pub fn understand_task(input: &str) -> Result<Task, String> {
     let text = input.to_lowercase();
 
     if text.contains("open") || text.contains("launch") || text.contains("start") {
-
         if text.contains("notepad") {
             return Ok(Task::LaunchApplication(Application::Notepad));
         }
@@ -19,13 +17,10 @@ pub fn understand_task(input: &str) -> Result<Task, String> {
         }
     }
 
-    if text.contains("process") {
-        if text.contains("show")
-            || text.contains("list")
-            || text.contains("running")
-        {
-            return Ok(Task::GetSystemProcesses);
-        }
+    if text.contains("process")
+        && (text.contains("show") || text.contains("list") || text.contains("running"))
+    {
+        return Ok(Task::GetSystemProcesses);
     }
 
     Err("OG could not understand this task.".to_string())

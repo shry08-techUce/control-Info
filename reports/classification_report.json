@@ -1,0 +1,126 @@
+{
+  "status": "not_evaluated",
+  "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+  "candidate": {
+    "status": "not_evaluated",
+    "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+    "test_examples": 0,
+    "accuracy": null,
+    "macro_average": null,
+    "weighted_average": null,
+    "per_label": {
+      "Action": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Application": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Browser": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "WebsiteLink": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Domain": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "File": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Folder": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "FilePath": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "SystemResource": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Location": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "DateTime": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Number": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Person": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Connector": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "ProgrammingLanguage": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "EmailAddress": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Process": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      },
+      "Unknown": {
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "support": 0
+      }
+    },
+    "frequent_confusions": [],
+    "weak_labels": [],
+    "confidence": null
+  },
+  "approved": null
+}

@@ -1,9 +1,7 @@
-
 use crate::powershell::models::{Application, Task};
 
 pub fn generate_command(task: &Task) -> String {
     match task {
-
         Task::LaunchApplication(app) => {
             let executable = match app {
                 Application::Notepad => "notepad.exe",
@@ -11,10 +9,7 @@ pub fn generate_command(task: &Task) -> String {
                 Application::Paint => "mspaint.exe",
             };
 
-            format!(
-                "Start-Process -FilePath '{}'",
-                executable
-            )
+            format!("Start-Process -FilePath '{}'", executable)
         }
 
         Task::GetSystemProcesses => {

@@ -1,26 +1,76 @@
-mod token;
-mod nlp;
-mod powershell;
-use std::io;
-use powershell::command_generator::generate_command;
-use powershell::command_validator::validate_command;
-use powershell::permission_checker::check_permission;
-use powershell::executor::execute_command;
-use powershell::intent_mapper::understand_task;
-fn process() {
-    let _tokens = token::token(print_text());
-    nlp::label_tokens(_tokens);
-    let task = powershell::models::Task::GetSystemProcesses;
-    let script = generate_command(&task);
-    println!("\nGenerated command: {}", script);
-}
-fn print_text() -> String {
-    let mut text = String::new();
-    println!("Please enter some text: ");
-    io::stdin()
-        .read_line(&mut text)
-        .expect("Failed to read line");
+use crate::nlp;
+use crate::token::{Token, tokenize_text};
+use std::io::{self, Write};
 
-    println!("You entered: {}", text);
-    text
+#[derive(Debug, Clone, PartialEq)]
+pub struct ProcessingResult {
+    pub tokens: Vec<Token>,
+    pub classifications: Vec<nlp::ClassificationResult>,
+    pub ml_error: Option<nlp::PythonPredictionError>,
+}
+
+pub fn process_input(input: &str) -> io::Result<ProcessingResult> {
+    let mut tokens = tokenize_text(input);
+    let classification_batch = nlp::classify_tokens_with_ml(&mut tokens, input);
+    writeln!(io::stdout().lock(), "Processed tokens: {tokens:#?}")?;
+    writeln!(
+        io::stdout().lock(),
+        "Classification results: {:#?}",
+        classification_batch.results
+    )?;
+    Ok(ProcessingResult {
+        tokens,
+        classifications: classification_batch.results,
+        ml_error: classification_batch.ml_error,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::nlp::TokenLabel;
+    use crate::token::TokenType;
+
+    #[test]
+    fn processes_empty_and_plain_text_input() {
+        assert!(
+            process_input("")
+                .expect("writing processed tokens should succeed")
+                .tokens
+                .is_empty()
+        );
+
+        let result =
+            process_input("Open Calculator").expect("writing processed tokens should succeed");
+        assert_eq!(result.tokens[0].label, TokenLabel::Action);
+        assert_eq!(result.tokens[1].label, TokenLabel::Application);
+    }
+
+    #[test]
+    fn classifies_structured_tokens_and_preserves_mixed_case() {
+        let result = process_input(
+            "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\",
+        )
+        .expect("writing processed tokens should succeed");
+
+        let find = |original: &str| {
+            result
+                .tokens
+                .iter()
+                .find(|token| token.original == original)
+                .expect("expected token should be present")
+        };
+        assert_eq!(find("HTTPS://Example.com").token_type, TokenType::Url);
+        assert_eq!(find("HTTPS://Example.com").label, TokenLabel::WebsiteLink);
+        assert_eq!(find("User@example.com").label, TokenLabel::EmailAddress);
+        assert_eq!(find(r"D:\Work\Report.pdf").label, TokenLabel::FilePath);
+        assert!(
+            result
+                .tokens
+                .iter()
+                .any(|token| token.original == "D:\\Work\\" && token.label == TokenLabel::FilePath)
+        );
+        assert_eq!(find("café").normalized, "café");
+        assert_eq!(find("Visit").normalized, "visit");
+    }
 }

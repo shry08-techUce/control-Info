@@ -1,0 +1,659 @@
+{
+  "report_schema_version": 1,
+  "created_at": "2026-12-26T13:33:15.246925+00:00",
+  "dataset": {
+    "path": "D:\\assistent\\contrl\\dataset\\og_token_dataset.csv",
+    "sha256": "dc1951884ac5f26afd3dbe4f62515dc0fe44db923c47dc87aee83e75785d53f3",
+    "validated": true,
+    "validation_errors": [],
+    "validation_warnings": [
+      "Action: only 1 training examples (recommended minimum 10)",
+      "Application: only 0 training examples (recommended minimum 10)",
+      "Browser: only 2 training examples (recommended minimum 10)",
+      "WebsiteLink: only 0 training examples (recommended minimum 10)",
+      "Domain: only 0 training examples (recommended minimum 10)",
+      "File: only 1 training examples (recommended minimum 10)",
+      "Folder: only 0 training examples (recommended minimum 10)",
+      "FilePath: only 1 training examples (recommended minimum 10)",
+      "SystemResource: only 0 training examples (recommended minimum 10)",
+      "Location: only 0 training examples (recommended minimum 10)",
+      "DateTime: only 0 training examples (recommended minimum 10)",
+      "Number: only 0 training examples (recommended minimum 10)",
+      "Person: only 0 training examples (recommended minimum 10)",
+      "Connector: only 0 training examples (recommended minimum 10)",
+      "ProgrammingLanguage: only 0 training examples (recommended minimum 10)",
+      "EmailAddress: only 1 training examples (recommended minimum 10)",
+      "Process: only 0 training examples (recommended minimum 10)"
+    ],
+    "validated_rows": 6,
+    "duplicate_count": 0,
+    "class_distribution": {
+      "Action": 1,
+      "Application": 0,
+      "Browser": 2,
+      "WebsiteLink": 0,
+      "Domain": 0,
+      "File": 1,
+      "Folder": 0,
+      "FilePath": 1,
+      "SystemResource": 0,
+      "Location": 0,
+      "DateTime": 0,
+      "Number": 0,
+      "Person": 0,
+      "Connector": 0,
+      "ProgrammingLanguage": 0,
+      "EmailAddress": 1,
+      "Process": 0
+    }
+  },
+  "split": {
+    "status": "blocked",
+    "method": "automatic_group_stratified",
+    "random_state": 42,
+    "reasons": [
+      "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.",
+      "Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)"
+    ],
+    "splits": {
+      "train": {
+        "examples": 0,
+        "class_distribution": {
+          "Action": 0,
+          "Application": 0,
+          "Browser": 0,
+          "WebsiteLink": 0,
+          "Domain": 0,
+          "File": 0,
+          "Folder": 0,
+          "FilePath": 0,
+          "SystemResource": 0,
+          "Location": 0,
+          "DateTime": 0,
+          "Number": 0,
+          "Person": 0,
+          "Connector": 0,
+          "ProgrammingLanguage": 0,
+          "EmailAddress": 0,
+          "Process": 0
+        },
+        "example_fingerprints": []
+      },
+      "validation": {
+        "examples": 0,
+        "class_distribution": {
+          "Action": 0,
+          "Application": 0,
+          "Browser": 0,
+          "WebsiteLink": 0,
+          "Domain": 0,
+          "File": 0,
+          "Folder": 0,
+          "FilePath": 0,
+          "SystemResource": 0,
+          "Location": 0,
+          "DateTime": 0,
+          "Number": 0,
+          "Person": 0,
+          "Connector": 0,
+          "ProgrammingLanguage": 0,
+          "EmailAddress": 0,
+          "Process": 0
+        },
+        "example_fingerprints": []
+      },
+      "test": {
+        "examples": 0,
+        "class_distribution": {
+          "Action": 0,
+          "Application": 0,
+          "Browser": 0,
+          "WebsiteLink": 0,
+          "Domain": 0,
+          "File": 0,
+          "Folder": 0,
+          "FilePath": 0,
+          "SystemResource": 0,
+          "Location": 0,
+          "DateTime": 0,
+          "Number": 0,
+          "Person": 0,
+          "Connector": 0,
+          "ProgrammingLanguage": 0,
+          "EmailAddress": 0,
+          "Process": 0
+        },
+        "example_fingerprints": []
+      }
+    },
+    "cross_split_group_conflicts": 0
+  },
+  "models": {
+    "candidate": {
+      "status": "loaded",
+      "model_version": 2,
+      "algorithm": "logistic_regression",
+      "integrity_status": "sha256_verified",
+      "error": null,
+      "data_independence": {
+        "status": "leak_detected",
+        "reason": "Model training dataset hash matches the evaluation dataset; the test rows cannot be considered independent.",
+        "test_overlap_count": 6,
+        "validation_overlap_count": 0
+      }
+    },
+    "approved": {
+      "status": "loaded",
+      "model_version": 1,
+      "algorithm": "TF-IDF + Logistic Regression",
+      "integrity_status": "legacy_approved_without_hash",
+      "error": null,
+      "data_independence": {
+        "status": "unverified",
+        "reason": "Model metadata lacks training-example/token/context fingerprints; independence from validation and test data cannot be verified.",
+        "test_overlap_count": null,
+        "validation_overlap_count": null
+      }
+    }
+  },
+  "evaluation": {
+    "candidate": {
+      "status": "not_evaluated",
+      "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+      "metrics": null,
+      "threshold_selection": {
+        "status": "not_tuned",
+        "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+        "selected_threshold": 0.55
+      },
+      "confidence": null
+    },
+    "approved": {
+      "status": "not_evaluated",
+      "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+      "metrics": null,
+      "threshold_selection": {
+        "status": "not_tuned",
+        "reason": "Five independent examples/groups per represented label are required for reproducible train/validation/test stratification.; Insufficient labels: Action (1 examples, 1 independent groups), Browser (2 examples, 1 independent groups), EmailAddress (1 examples, 1 independent groups), File (1 examples, 1 independent groups), FilePath (1 examples, 1 independent groups)",
+        "selected_threshold": 0.55
+      },
+      "confidence": null
+    }
+  },
+  "unknown_rejection": {
+    "dataset": {
+      "status": "not_available",
+      "reason": "Unknown-input dataset not found: D:\\assistent\\contrl\\dataset\\unknown_evaluation.csv",
+      "examples": 0
+    },
+    "models": {
+      "candidate": {
+        "status": "not_available",
+        "reason": "Unknown-input dataset not found: D:\\assistent\\contrl\\dataset\\unknown_evaluation.csv",
+        "examples": 0,
+        "rejected": 0,
+        "rejection_rate": null,
+        "threshold_curve": [],
+        "by_category": {
+          "unsupported_word": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "ambiguous_word": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unknown_application": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unknown_domain": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "invalid_path": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unrecognized_phrase": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          }
+        },
+        "false_accepts": []
+      },
+      "approved": {
+        "status": "not_available",
+        "reason": "Unknown-input dataset not found: D:\\assistent\\contrl\\dataset\\unknown_evaluation.csv",
+        "examples": 0,
+        "rejected": 0,
+        "rejection_rate": null,
+        "threshold_curve": [],
+        "by_category": {
+          "unsupported_word": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "ambiguous_word": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unknown_application": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unknown_domain": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "invalid_path": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          },
+          "unrecognized_phrase": {
+            "examples": 0,
+            "rejected": 0,
+            "rejection_rate": null
+          }
+        },
+        "false_accepts": []
+      }
+    }
+  },
+  "comparison": {
+    "status": "not_evaluated",
+    "test_examples": null,
+    "reason": "Regression comparison requires both models to have verified training-data independence and predictions on the same test rows.",
+    "unavailable_models": [
+      "candidate",
+      "approved"
+    ],
+    "overall_metric_changes": {
+      "accuracy": null,
+      "macro_f1": null,
+      "weighted_f1": null
+    },
+    "per_label": {
+      "Action": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Application": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Browser": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "WebsiteLink": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Domain": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "File": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Folder": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "FilePath": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "SystemResource": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Location": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "DateTime": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Number": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Person": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Connector": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "ProgrammingLanguage": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "EmailAddress": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      },
+      "Process": {
+        "approved_f1": null,
+        "candidate_f1": null,
+        "change": null,
+        "status": "not_compared"
+      }
+    },
+    "newly_introduced_errors": null,
+    "corrected_errors": null,
+    "newly_introduced_error_examples": [],
+    "corrected_error_examples": [],
+    "unknown_rejection": {
+      "status": "not_evaluated",
+      "reason": "Both models need independent unknown-input predictions to compare rejection performance.",
+      "approved_rejection_rate": null,
+      "candidate_rejection_rate": null,
+      "change": null,
+      "by_category": {
+        "unsupported_word": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        },
+        "ambiguous_word": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        },
+        "unknown_application": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        },
+        "unknown_domain": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        },
+        "invalid_path": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        },
+        "unrecognized_phrase": {
+          "approved_rejection_rate": null,
+          "candidate_rejection_rate": null,
+          "change": null
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "status": "not_accepted",
+    "automatic_deployment": false,
+    "gates": [
+      {
+        "name": "dataset_validation",
+        "passed": true,
+        "actual": true,
+        "required": true
+      },
+      {
+        "name": "supported_label_registry_alignment",
+        "passed": true,
+        "actual": true,
+        "required": true
+      },
+      {
+        "name": "independent_train_validation_test_splits",
+        "passed": false,
+        "actual": "blocked",
+        "required": "ready"
+      },
+      {
+        "name": "candidate_metadata_valid",
+        "passed": true,
+        "actual": "loaded",
+        "required": "loaded"
+      },
+      {
+        "name": "no_candidate_test_or_validation_leakage",
+        "passed": false,
+        "actual": "leak_detected",
+        "required": "verified"
+      },
+      {
+        "name": "minimum_validation_examples",
+        "passed": false,
+        "actual": 0,
+        "required": 30
+      },
+      {
+        "name": "minimum_validation_per_label_support",
+        "passed": false,
+        "actual": {
+          "Action": 0,
+          "Application": 0,
+          "Browser": 0,
+          "WebsiteLink": 0,
+          "Domain": 0,
+          "File": 0,
+          "Folder": 0,
+          "FilePath": 0,
+          "SystemResource": 0,
+          "Location": 0,
+          "DateTime": 0,
+          "Number": 0,
+          "Person": 0,
+          "Connector": 0,
+          "ProgrammingLanguage": 0,
+          "EmailAddress": 0,
+          "Process": 0
+        },
+        "required": 3
+      },
+      {
+        "name": "supported_label_coverage",
+        "passed": false,
+        "actual": [
+          "Action",
+          "Browser",
+          "EmailAddress",
+          "File",
+          "FilePath"
+        ],
+        "required": [
+          "Action",
+          "Application",
+          "Browser",
+          "WebsiteLink",
+          "Domain",
+          "File",
+          "Folder",
+          "FilePath",
+          "SystemResource",
+          "Location",
+          "DateTime",
+          "Number",
+          "Person",
+          "Connector",
+          "ProgrammingLanguage",
+          "EmailAddress",
+          "Process"
+        ]
+      },
+      {
+        "name": "minimum_test_examples",
+        "passed": false,
+        "actual": null,
+        "required": 50
+      },
+      {
+        "name": "minimum_accuracy",
+        "passed": false,
+        "actual": null,
+        "required": 0.85
+      },
+      {
+        "name": "minimum_macro_f1",
+        "passed": false,
+        "actual": null,
+        "required": 0.8
+      },
+      {
+        "name": "minimum_per_label_f1_and_support",
+        "passed": false,
+        "actual": {},
+        "required": {
+          "minimum_f1": 0.7,
+          "minimum_support": 5
+        }
+      },
+      {
+        "name": "maximum_expected_calibration_error",
+        "passed": false,
+        "actual": null,
+        "required": 0.1
+      },
+      {
+        "name": "unknown_rejection_coverage",
+        "passed": false,
+        "actual": {
+          "status": "not_available",
+          "examples": 0,
+          "by_category": {
+            "unsupported_word": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            },
+            "ambiguous_word": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            },
+            "unknown_application": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            },
+            "unknown_domain": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            },
+            "invalid_path": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            },
+            "unrecognized_phrase": {
+              "examples": 0,
+              "rejected": 0,
+              "rejection_rate": null
+            }
+          }
+        },
+        "required": {
+          "minimum_examples": 30,
+          "minimum_per_category": 5
+        }
+      },
+      {
+        "name": "minimum_unknown_rejection_rate",
+        "passed": false,
+        "actual": null,
+        "required": 0.9
+      },
+      {
+        "name": "approved_model_regression_comparison",
+        "passed": false,
+        "actual": "not_evaluated",
+        "required": "evaluated on identical test rows"
+      }
+    ],
+    "failed_gates": [
+      "independent_train_validation_test_splits",
+      "no_candidate_test_or_validation_leakage",
+      "minimum_validation_examples",
+      "minimum_validation_per_label_support",
+      "supported_label_coverage",
+      "minimum_test_examples",
+      "minimum_accuracy",
+      "minimum_macro_f1",
+      "minimum_per_label_f1_and_support",
+      "maximum_expected_calibration_error",
+      "unknown_rejection_coverage",
+      "minimum_unknown_rejection_rate",
+      "approved_model_regression_comparison"
+    ]
+  },
+  "acceptance_criteria": {
+    "minimum_validation_examples": 30,
+    "minimum_validation_per_label_support": 3,
+    "minimum_test_examples": 50,
+    "minimum_per_label_support": 5,
+    "minimum_accuracy": 0.85,
+    "minimum_macro_f1": 0.8,
+    "minimum_per_label_f1": 0.7,
+    "minimum_unknown_examples": 30,
+    "minimum_unknown_examples_per_category": 5,
+    "minimum_unknown_rejection_rate": 0.9,
+    "maximum_expected_calibration_error": 0.1,
+    "confidence_thresholds": [
+      0.3,
+      0.4,
+      0.5,
+      0.55,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  },
+  "deployment_action": "none"
+}

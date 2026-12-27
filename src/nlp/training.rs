@@ -2,7 +2,6 @@ use crate::nlp::classifier::TrainingExample;
 use crate::nlp::classify_label::TokenLabel;
 
 pub fn load_training_data() -> Vec<TrainingExample> {
-
     vec![
         // Action
         TrainingExample {
@@ -15,7 +14,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "launch calculator application".into(),
             label: TokenLabel::Action,
         },
-
         // Application
         TrainingExample {
             token: "notepad".into(),
@@ -27,7 +25,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "start calculator application".into(),
             label: TokenLabel::Application,
         },
-
         // Browser
         TrainingExample {
             token: "chrome".into(),
@@ -39,7 +36,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "open firefox browser".into(),
             label: TokenLabel::Browser,
         },
-
         // WebsiteLink
         TrainingExample {
             token: "https://google.com".into(),
@@ -51,7 +47,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "visit https://github.com".into(),
             label: TokenLabel::WebsiteLink,
         },
-
         // Domain
         TrainingExample {
             token: "youtube.com".into(),
@@ -63,7 +58,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "visit github.com domain".into(),
             label: TokenLabel::Domain,
         },
-
         // File
         TrainingExample {
             token: "report.pdf".into(),
@@ -75,7 +69,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "read notes.txt file".into(),
             label: TokenLabel::File,
         },
-
         // Folder
         TrainingExample {
             token: "documents".into(),
@@ -87,7 +80,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "open downloads folder".into(),
             label: TokenLabel::Folder,
         },
-
         // FilePath
         TrainingExample {
             token: "D:\\projects\\main.rs".into(),
@@ -99,7 +91,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "access project directory path".into(),
             label: TokenLabel::FilePath,
         },
-
         // SystemResource
         TrainingExample {
             token: "cpu".into(),
@@ -111,7 +102,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "monitor system memory".into(),
             label: TokenLabel::SystemResource,
         },
-
         // Location
         TrainingExample {
             token: "office".into(),
@@ -123,7 +113,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "find my home location".into(),
             label: TokenLabel::Location,
         },
-
         // DateTime
         TrainingExample {
             token: "2026-12-25".into(),
@@ -135,7 +124,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "execute task at 10:30:00".into(),
             label: TokenLabel::DateTime,
         },
-
         // Number
         TrainingExample {
             token: "500".into(),
@@ -147,7 +135,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "set volume to 100".into(),
             label: TokenLabel::Number,
         },
-
         // Person
         TrainingExample {
             token: "alice".into(),
@@ -159,7 +146,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "contact david".into(),
             label: TokenLabel::Person,
         },
-
         // Connector
         TrainingExample {
             token: "and".into(),
@@ -171,7 +157,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "open chrome or firefox".into(),
             label: TokenLabel::Connector,
         },
-
         // ProgrammingLanguage
         TrainingExample {
             token: "rust".into(),
@@ -183,7 +168,6 @@ pub fn load_training_data() -> Vec<TrainingExample> {
             context: "execute python script".into(),
             label: TokenLabel::ProgrammingLanguage,
         },
-
         // Unknown
         TrainingExample {
             token: "xyzabc".into(),

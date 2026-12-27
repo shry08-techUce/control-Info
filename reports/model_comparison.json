@@ -1,0 +1,161 @@
+{
+  "status": "not_evaluated",
+  "test_examples": null,
+  "reason": "Regression comparison requires both models to have verified training-data independence and predictions on the same test rows.",
+  "unavailable_models": [
+    "candidate",
+    "approved"
+  ],
+  "overall_metric_changes": {
+    "accuracy": null,
+    "macro_f1": null,
+    "weighted_f1": null
+  },
+  "per_label": {
+    "Action": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Application": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Browser": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "WebsiteLink": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Domain": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "File": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Folder": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "FilePath": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "SystemResource": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Location": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "DateTime": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Number": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Person": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Connector": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "ProgrammingLanguage": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "EmailAddress": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    },
+    "Process": {
+      "approved_f1": null,
+      "candidate_f1": null,
+      "change": null,
+      "status": "not_compared"
+    }
+  },
+  "newly_introduced_errors": null,
+  "corrected_errors": null,
+  "newly_introduced_error_examples": [],
+  "corrected_error_examples": [],
+  "unknown_rejection": {
+    "status": "not_evaluated",
+    "reason": "Both models need independent unknown-input predictions to compare rejection performance.",
+    "approved_rejection_rate": null,
+    "candidate_rejection_rate": null,
+    "change": null,
+    "by_category": {
+      "unsupported_word": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      },
+      "ambiguous_word": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      },
+      "unknown_application": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      },
+      "unknown_domain": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      },
+      "invalid_path": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      },
+      "unrecognized_phrase": {
+        "approved_rejection_rate": null,
+        "candidate_rejection_rate": null,
+        "change": null
+      }
+    }
+  }
+}
