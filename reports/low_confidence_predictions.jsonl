@@ -157,3 +157,5 @@
 {"timestamp": "2026-12-28T12:44:45.856688+00:00", "model_version": 1, "token": "D:\\Work\\", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
 {"timestamp": "2026-12-28T12:44:45.984035+00:00", "model_version": 1, "token": "Open", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
 {"timestamp": "2026-12-28T12:44:45.986719+00:00", "model_version": 1, "token": "Calculator", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2026-12-28T14:22:55.011932+00:00", "model_version": 1, "token": "launch", "context": "launch calculator\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2026-12-28T14:22:55.014836+00:00", "model_version": 1, "token": "calculator", "context": "launch calculator\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}

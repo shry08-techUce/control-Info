@@ -112,6 +112,7 @@ impl Orchestrator {
                 continue;
             }
 
+            let _ = task.transition_to(TaskStatus::Validated);
             let _ = task.transition_to(TaskStatus::Approved);
             let _ = task.transition_to(TaskStatus::Executing);
             self.record_event(

@@ -117,4 +117,24 @@ mod tests {
         assert_eq!(find("café").normalized, "café");
         assert_eq!(find("Visit").normalized, "visit");
     }
+
+    #[test]
+    fn natepad_flow_creates_normalized_notepad_launch_plan() {
+        let result =
+            process_input("open natepad").expect("writing processed tokens should succeed");
+        assert_eq!(
+            result.nlu.intents[0].action,
+            crate::nlp::nlu::IntentAction::LaunchApplication
+        );
+        assert_eq!(
+            result.nlu.intents[0].arguments[0].value.as_deref(),
+            Some("notepad")
+        );
+        let plan = result.plan.expect("launch plan should be created");
+        assert_eq!(
+            plan.tasks[0].target,
+            crate::task::TaskTarget::Application("notepad".into())
+        );
+        assert!(!plan.requires_approval);
+    }
 }

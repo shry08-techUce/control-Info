@@ -63,6 +63,7 @@ pub enum TaskStatus {
     Received,
     Understood,
     Planned,
+    Validated,
     AwaitingApproval,
     Approved,
     Executing,
@@ -120,8 +121,10 @@ impl Task {
                 | (TaskStatus::Understood, TaskStatus::AwaitingApproval)
                 | (TaskStatus::Understood, TaskStatus::Blocked)
                 | (TaskStatus::Planned, TaskStatus::AwaitingApproval)
-                | (TaskStatus::Planned, TaskStatus::Approved)
+                | (TaskStatus::Planned, TaskStatus::Validated)
                 | (TaskStatus::Planned, TaskStatus::Blocked)
+                | (TaskStatus::Validated, TaskStatus::Approved)
+                | (TaskStatus::Validated, TaskStatus::Blocked)
                 | (TaskStatus::AwaitingApproval, TaskStatus::Approved)
                 | (TaskStatus::AwaitingApproval, TaskStatus::Cancelled)
                 | (TaskStatus::AwaitingApproval, TaskStatus::Blocked)
@@ -182,6 +185,7 @@ mod tests {
     #[test]
     fn valid_state_transitions_succeed() {
         let mut task = task(TaskStatus::Planned);
+        task.transition_to(TaskStatus::Validated).unwrap();
         task.transition_to(TaskStatus::Approved).unwrap();
         task.transition_to(TaskStatus::Executing).unwrap();
         task.transition_to(TaskStatus::Completed).unwrap();

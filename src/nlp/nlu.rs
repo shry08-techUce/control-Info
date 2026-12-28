@@ -1,4 +1,7 @@
 use crate::nlp::TokenLabel;
+use crate::powershell::application_registry::{
+    ApplicationMatchKind, recognize_application, recognize_applications_in_text,
+};
 use crate::token::{Token, tokenize_text};
 use serde::{Deserialize, Serialize};
 
@@ -552,6 +555,10 @@ fn refine_open_action(text: &str, action: IntentAction) -> IntentAction {
     if action != IntentAction::OpenFile {
         return action;
     }
+    let applications = recognize_applications_in_text(text);
+    if !applications.is_empty() {
+        return IntentAction::LaunchApplication;
+    }
     let lower = text.to_lowercase();
     if lower.contains("http")
         || lower.contains(".com")
@@ -566,15 +573,6 @@ fn refine_open_action(text: &str, action: IntentAction) -> IntentAction {
         || lower.contains("projects")
     {
         IntentAction::OpenFolder
-    } else if lower.contains("chrome")
-        || lower.contains("firefox")
-        || lower.contains("edge")
-        || lower.contains("safari")
-        || lower.contains("notepad")
-        || lower.contains("calculator")
-        || lower.contains("paint")
-    {
-        IntentAction::OpenApplication
     } else {
         IntentAction::OpenFile
     }
@@ -691,7 +689,14 @@ pub fn extract_entities(tokens: &[Token]) -> Vec<Entity> {
             TokenLabel::Unknown | TokenLabel::Custom(_) => EntityType::Unknown,
         };
         let refined = if matches!(entity_type, EntityType::Unknown) {
-            if ["it", "this", "that", "same", "previous", "opened", "the"].contains(&lower.as_str())
+            let application_match = recognize_application(&token.original);
+            if matches!(
+                application_match.kind,
+                ApplicationMatchKind::Exact | ApplicationMatchKind::ConservativeCorrection
+            ) {
+                EntityType::Application
+            } else if ["it", "this", "that", "same", "previous", "opened", "the"]
+                .contains(&lower.as_str())
             {
                 EntityType::Reference
             } else if [
@@ -743,11 +748,19 @@ pub fn extract_entities(tokens: &[Token]) -> Vec<Entity> {
         if matches!(refined, EntityType::Unknown | EntityType::Connector) {
             continue;
         }
+        let normalized = if refined == EntityType::Application {
+            recognize_application(&token.original)
+                .entry
+                .map(|entry| entry.id.to_string())
+                .unwrap_or_else(|| token.normalized.clone())
+        } else {
+            token.normalized.clone()
+        };
         entities.push(Entity {
             id: format!("E{}", entities.len() + 1),
             entity_type: refined,
             value: token.original.clone(),
-            normalized: token.normalized.clone(),
+            normalized,
             start_char: token.start_char,
             end_char: token.end_char,
             confidence: entity_confidence(token),
@@ -836,6 +849,24 @@ fn detect_intents(
     if action == IntentAction::Unknown {
         return Vec::new();
     }
+    let application_matches = recognize_applications_in_text(&clause.text);
+    if matches!(
+        action,
+        IntentAction::OpenApplication
+            | IntentAction::LaunchApplication
+            | IntentAction::SwitchApplication
+    ) && application_matches.is_empty()
+    {
+        // A launch/open verb without a recognized application remains incomplete.
+        let lower = clause.text.to_lowercase();
+        if matches!(action, IntentAction::LaunchApplication)
+            || lower.starts_with("open ")
+            || lower.starts_with("launch ")
+            || lower.starts_with("start ")
+        {
+            action = IntentAction::LaunchApplication;
+        }
+    }
     let lower = clause.text.to_lowercase();
     let relevant: Vec<String> = entities
         .iter()
@@ -849,14 +880,20 @@ fn detect_intents(
         IntentAction::OpenApplication
         | IntentAction::LaunchApplication
         | IntentAction::CloseApplication
-        | IntentAction::SwitchApplication => arguments.push(argument(
-            "application",
-            entities
-                .iter()
-                .find(|e| matches!(e.entity_type, EntityType::Application))
-                .map(|e| e.value.clone())
-                .or_else(|| resolve_reference(&clause.text, context)),
-        )),
+        | IntentAction::SwitchApplication => {
+            let application = application_matches
+                .first()
+                .and_then(|matched| matched.entry.as_ref())
+                .map(|entry| entry.id.to_string())
+                .or_else(|| {
+                    entities
+                        .iter()
+                        .find(|entity| matches!(entity.entity_type, EntityType::Application))
+                        .map(|entity| entity.normalized.clone())
+                })
+                .or_else(|| resolve_reference(&clause.text, context));
+            arguments.push(argument("application", application));
+        }
         IntentAction::OpenWebsite | IntentAction::NavigateWebsite | IntentAction::SearchWeb => {
             arguments.push(argument(
                 "website",
@@ -899,12 +936,13 @@ fn detect_intents(
         }
         _ => {}
     }
-    let ambiguous = matches!(action, IntentAction::OpenApplication)
-        && entities
+    let ambiguous = (matches!(
+        action,
+        IntentAction::OpenApplication | IntentAction::LaunchApplication
+    ) && application_matches.len() > 1)
+        || application_matches
             .iter()
-            .filter(|e| matches!(e.entity_type, EntityType::Application))
-            .count()
-            > 1;
+            .any(|matched| matches!(matched.kind, ApplicationMatchKind::Ambiguous));
     let missing_target = arguments.iter().any(|arg| arg.value.is_none());
     let negated = is_negated(&clause.text);
     let status = if ambiguous {
@@ -1046,6 +1084,14 @@ pub fn process_nlu(input: &str, mut tokens: Vec<Token>, context: &NLUContext) ->
     for token in &mut tokens {
         if matches!(token.label, TokenLabel::Unknown) {
             let lower = token.normalized.to_lowercase();
+            let application_match = recognize_application(&token.original);
+            if matches!(
+                application_match.kind,
+                ApplicationMatchKind::Exact | ApplicationMatchKind::ConservativeCorrection
+            ) {
+                token.label = TokenLabel::Application;
+                token.confidence = application_match.confidence;
+            }
             if [
                 "open", "launch", "start", "close", "switch", "visit", "navigate", "search",
                 "find", "refresh", "copy", "move", "rename", "delete", "create", "show", "check",
@@ -1125,7 +1171,7 @@ mod tests {
     fn open_chrome_and_visit_github_produce_two_intents() {
         let result = process("Open Chrome and visit GitHub.");
         assert_eq!(result.intents.len(), 2);
-        assert_eq!(result.intents[0].action, IntentAction::OpenApplication);
+        assert_eq!(result.intents[0].action, IntentAction::LaunchApplication);
         assert_eq!(result.intents[1].action, IntentAction::NavigateWebsite);
         assert!(
             result
@@ -1230,5 +1276,55 @@ mod tests {
             location.and_then(|argument| argument.value.as_deref()),
             Some(r"D:\Documents")
         );
+    }
+
+    #[test]
+    fn natepad_is_launch_application_with_normalized_target() {
+        let result = process("open natepad");
+        assert_eq!(result.intents.len(), 1);
+        assert_eq!(result.intents[0].action, IntentAction::LaunchApplication);
+        let application = result.intents[0]
+            .arguments
+            .iter()
+            .find(|argument| argument.name == "application")
+            .and_then(|argument| argument.value.as_deref());
+        assert_eq!(application, Some("notepad"));
+        let entity = result
+            .entities
+            .iter()
+            .find(|entity| entity.entity_type == EntityType::Application);
+        assert_eq!(entity.map(|entity| entity.value.as_str()), Some("natepad"));
+        assert_eq!(
+            entity.map(|entity| entity.normalized.as_str()),
+            Some("notepad")
+        );
+    }
+
+    #[test]
+    fn launch_calculator_is_application_not_file() {
+        let result = process("launch calculator");
+        assert_eq!(result.intents[0].action, IntentAction::LaunchApplication);
+        assert_eq!(
+            result.intents[0].arguments[0].value.as_deref(),
+            Some("calculator")
+        );
+    }
+
+    #[test]
+    fn open_pdf_remains_open_file() {
+        let result = process("open report.pdf");
+        assert_eq!(result.intents[0].action, IntentAction::OpenFile);
+        assert!(
+            result
+                .entities
+                .iter()
+                .any(|entity| entity.entity_type == EntityType::File)
+        );
+    }
+
+    #[test]
+    fn unknown_application_does_not_get_corrected() {
+        let matched = recognize_application("totallyunknownapp");
+        assert_eq!(matched.kind, ApplicationMatchKind::Unknown);
     }
 }

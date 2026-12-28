@@ -137,3 +137,18 @@ pub fn execute_command_with_timeout(script: &str, timeout: Duration) -> Executio
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_process_launch_reports_failure_without_success() {
+        let result = execute_command_with_timeout(
+            "Start-Process -FilePath 'OG_MISSING_EXECUTABLE_9B7C.exe'",
+            Duration::from_secs(5),
+        );
+        assert!(!result.success);
+        assert!(result.timed_out || result.exit_code.is_some() || !result.stderr.is_empty());
+    }
+}

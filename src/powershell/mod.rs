@@ -1,3 +1,4 @@
+pub mod application_registry;
 pub mod command_generator;
 pub mod command_validator;
 pub mod executor;
@@ -33,27 +34,32 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
 
     let powershell_task = match &task.target {
         TaskTarget::Application(application) => {
-            let application = application.to_lowercase();
-            let application = if application.contains("notepad") {
-                models::Application::Notepad
-            } else if application.contains("calculator") || application.contains("calc") {
-                models::Application::Calculator
-            } else if application.contains("paint") {
-                models::Application::Paint
-            } else if application.contains("chrome") {
-                models::Application::Chrome
-            } else if application.contains("firefox") {
-                models::Application::Firefox
-            } else if application.contains("edge") {
-                models::Application::Edge
-            } else {
+            let application = match application_registry::application_from_id(application) {
+                Some(application) => application,
+                None => {
+                    return ApprovedExecutionResult {
+                        accepted: false,
+                        code: "application_not_allowlisted".into(),
+                        message: "This application is not in the allowlist.".into(),
+                        execution: None,
+                    };
+                }
+            };
+            let launch_arguments = task
+                .parameters
+                .get("arguments")
+                .map(|arguments| arguments.split_whitespace().collect::<Vec<_>>())
+                .unwrap_or_default();
+            if let Err(error) =
+                application_registry::validate_launch_arguments(application.id(), &launch_arguments)
+            {
                 return ApprovedExecutionResult {
                     accepted: false,
-                    code: "application_not_allowlisted".into(),
-                    message: "This application is not in the allowlist.".into(),
+                    code: "invalid_launch_argument".into(),
+                    message: error,
                     execution: None,
                 };
-            };
+            }
             models::Task::LaunchApplication(application)
         }
         TaskTarget::Process => models::Task::GetSystemProcesses,
@@ -84,7 +90,17 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
         };
     }
 
-    let script = command_generator::generate_command(&powershell_task);
+    let script = match &powershell_task {
+        models::Task::LaunchApplication(application) => {
+            let launch_arguments = task
+                .parameters
+                .get("arguments")
+                .map(|arguments| arguments.split_whitespace().collect::<Vec<_>>())
+                .unwrap_or_default();
+            command_generator::generate_launch_command(application, &launch_arguments)
+        }
+        _ => command_generator::generate_command(&powershell_task),
+    };
     let knowledge_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("powershell")
         .join("knowledge");
@@ -127,5 +143,49 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
             execution.stderr.clone()
         },
         execution: Some(execution),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::task::models::{PermissionLevel, TaskIntent, TaskState, TaskStatus};
+    use std::collections::BTreeMap;
+
+    fn application_task(application: &str) -> OgTask {
+        OgTask {
+            task_id: "T0001".into(),
+            intent: TaskIntent::Launch,
+            action: "LaunchApplication".into(),
+            target: TaskTarget::Application(application.into()),
+            entities: Vec::new(),
+            parameters: BTreeMap::new(),
+            dependencies: Vec::new(),
+            confidence: 1.0,
+            permission_level: PermissionLevel::LowRisk,
+            confirmation_required: false,
+            state: TaskState {
+                status: TaskStatus::Validated,
+                error: None,
+                execution_result: None,
+            },
+            order: 0,
+        }
+    }
+
+    #[test]
+    fn unsupported_executable_is_rejected_before_execution() {
+        let task = application_task("malicious.exe");
+        let result = execute_approved_task(&task, true);
+        assert!(!result.accepted);
+        assert_eq!(result.code, "application_not_allowlisted");
+        assert!(result.execution.is_none());
+    }
+
+    #[test]
+    fn launch_command_is_built_from_allowlisted_executable() {
+        let command =
+            command_generator::generate_launch_command(&models::Application::Notepad, &[]);
+        assert_eq!(command, "Start-Process -FilePath 'notepad.exe'");
     }
 }

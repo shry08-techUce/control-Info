@@ -12,6 +12,9 @@ Recorded commit: `3ef0bc9 v0.7.9`
 - `cargo test`: 44 passed, 0 failed, 1 manually ignored
 - Python unittest suite: 51 passed, 0 failed
 - PowerShell knowledge JSON loads successfully with BOM-safe parsing
+- Application registry recognizes exact names and aliases.
+- Conservative fuzzy matching maps `natepad` to `notepad`.
+- Unknown and ambiguous application names are not auto-corrected.
 - Task state transitions pass valid and invalid transition tests
 - Security tests pass for destructive, privileged, broad-target, and invalid-path boundaries
 - NLU, context, planner, response, and orchestrator modules compile together
