@@ -7,6 +7,7 @@ pub struct ProcessingResult {
     pub tokens: Vec<Token>,
     pub classifications: Vec<nlp::ClassificationResult>,
     pub ml_error: Option<nlp::PythonPredictionError>,
+    pub nlu: nlp::nlu::NLUResult,
 }
 
 pub fn process_input(input: &str) -> io::Result<ProcessingResult> {
@@ -18,10 +19,13 @@ pub fn process_input(input: &str) -> io::Result<ProcessingResult> {
         "Classification results: {:#?}",
         classification_batch.results
     )?;
+    let nlu = nlp::nlu::process_nlu(input, tokens.clone(), &nlp::nlu::NLUContext::default());
+    writeln!(io::stdout().lock(), "NLU result: {}", serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string()))?;
     Ok(ProcessingResult {
         tokens,
         classifications: classification_batch.results,
         ml_error: classification_batch.ml_error,
+        nlu,
     })
 }
 

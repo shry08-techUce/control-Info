@@ -4,6 +4,7 @@ pub mod features;
 pub mod label_manager;
 pub mod model_loader;
 pub mod training;
+pub mod nlu;
 pub use self::classifier::{
     AlternativePrediction, ClassificationError, ClassificationResult, ClassificationSource,
     ClassificationStatus,

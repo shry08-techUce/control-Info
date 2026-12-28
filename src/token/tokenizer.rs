@@ -1,6 +1,7 @@
 use crate::nlp::TokenLabel;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TokenType {
     Word,
     QuotedPhrase,
@@ -22,7 +23,7 @@ pub struct TokenSpan {
     pub token_type: TokenType,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Token {
     pub original: String,
     pub normalized: String,
