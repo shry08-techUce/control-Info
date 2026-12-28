@@ -15,6 +15,15 @@ pub fn understand_task(input: &str) -> Result<Task, String> {
         if text.contains("paint") {
             return Ok(Task::LaunchApplication(Application::Paint));
         }
+        if text.contains("chrome") {
+            return Ok(Task::LaunchApplication(Application::Chrome));
+        }
+        if text.contains("firefox") {
+            return Ok(Task::LaunchApplication(Application::Firefox));
+        }
+        if text.contains("edge") {
+            return Ok(Task::LaunchApplication(Application::Edge));
+        }
     }
 
     if text.contains("process")

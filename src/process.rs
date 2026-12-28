@@ -1,5 +1,6 @@
 use crate::nlp;
 use crate::token::{Token, tokenize_text};
+use crate::task::{ExecutionPlan, PlanError, create_plan};
 use std::io::{self, Write};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -8,9 +9,19 @@ pub struct ProcessingResult {
     pub classifications: Vec<nlp::ClassificationResult>,
     pub ml_error: Option<nlp::PythonPredictionError>,
     pub nlu: nlp::nlu::NLUResult,
+    pub plan: Option<ExecutionPlan>,
+    pub plan_error: Option<PlanError>,
+    pub response: crate::core::UserResponse,
 }
 
 pub fn process_input(input: &str) -> io::Result<ProcessingResult> {
+    process_input_with_context(input, &nlp::nlu::NLUContext::default())
+}
+
+pub fn process_input_with_context(
+    input: &str,
+    nlu_context: &nlp::nlu::NLUContext,
+) -> io::Result<ProcessingResult> {
     let mut tokens = tokenize_text(input);
     let classification_batch = nlp::classify_tokens_with_ml(&mut tokens, input);
     writeln!(io::stdout().lock(), "Processed tokens: {tokens:#?}")?;
@@ -19,14 +30,31 @@ pub fn process_input(input: &str) -> io::Result<ProcessingResult> {
         "Classification results: {:#?}",
         classification_batch.results
     )?;
-    let nlu = nlp::nlu::process_nlu(input, tokens.clone(), &nlp::nlu::NLUContext::default());
+    let nlu = nlp::nlu::process_nlu(input, tokens.clone(), nlu_context);
     writeln!(io::stdout().lock(), "NLU result: {}", serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string()))?;
-    Ok(ProcessingResult {
+    let (plan, plan_error) = match create_plan(input, &nlu.intents) {
+        Ok(plan) => (Some(plan), None),
+        Err(error) => (None, Some(error)),
+    };
+    if let Some(error) = &plan_error {
+        writeln!(io::stdout().lock(), "Task plan issue [{}]: {}", error.code, error.message)?;
+    }
+    let partial = ProcessingResult {
         tokens,
         classifications: classification_batch.results,
         ml_error: classification_batch.ml_error,
         nlu,
-    })
+        plan,
+        plan_error,
+        response: crate::core::UserResponse {
+            status: crate::core::ResponseStatus::TaskFailed,
+            message: "Not initialized".into(),
+            plan_id: None,
+            task_count: 0,
+        },
+    };
+    let response = crate::core::ResponseEngine::from_result(&partial);
+    Ok(ProcessingResult { response, ..partial })
 }
 
 #[cfg(test)]

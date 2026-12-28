@@ -7,6 +7,9 @@ pub fn generate_command(task: &Task) -> String {
                 Application::Notepad => "notepad.exe",
                 Application::Calculator => "calc.exe",
                 Application::Paint => "mspaint.exe",
+                Application::Chrome => "chrome.exe",
+                Application::Firefox => "firefox.exe",
+                Application::Edge => "msedge.exe",
             };
 
             format!("Start-Process -FilePath '{}'", executable)

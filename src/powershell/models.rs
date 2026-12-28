@@ -3,6 +3,9 @@ pub enum Application {
     Notepad,
     Calculator,
     Paint,
+    Chrome,
+    Firefox,
+    Edge,
 }
 
 #[derive(Debug, Clone)]

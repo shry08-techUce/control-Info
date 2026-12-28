@@ -532,6 +532,36 @@ fn resolve_reference(text: &str, context: &NLUContext) -> Option<String> {
     context.resolved_entities.first().map(|entity| entity.value.clone())
 }
 
+fn extract_between(text: &str, markers: &[&str]) -> Option<String> {
+    let lower = text.to_lowercase();
+    for marker in markers {
+        if let Some(position) = lower.find(marker) {
+            let start = position + marker.len();
+            let rest = text.get(start..)?.trim().trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
+            let end = rest.find(" in ").or_else(|| rest.find(" at ")).unwrap_or(rest.len());
+            let value = rest.get(..end)?.trim();
+            if !value.is_empty() {
+                return Some(value.to_string());
+            }
+        }
+    }
+    None
+}
+
+fn extract_after(text: &str, markers: &[&str]) -> Option<String> {
+    let lower = text.to_lowercase();
+    for marker in markers {
+        if let Some(position) = lower.find(marker) {
+            let start = position + marker.len();
+            let value = text.get(start..)?.trim().trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
+            if !value.is_empty() {
+                return Some(value.to_string());
+            }
+        }
+    }
+    None
+}
+
 fn detect_intents(clause: &Clause, sentence_index: usize, entities: &[Entity], context: &NLUContext) -> Vec<IntentResult> {
     let mut action = find_action(&clause.text);
     action = refine_open_action(&clause.text, action);
@@ -552,6 +582,12 @@ fn detect_intents(clause: &Clause, sentence_index: usize, entities: &[Entity], c
         IntentAction::MoveFile | IntentAction::CopyFile =>
             { arguments.push(argument("source", entities.iter().find(|e| matches!(e.entity_type, EntityType::File | EntityType::FilePath)).map(|e| e.value.clone())));
               arguments.push(argument("destination", entities.iter().find(|e| matches!(e.entity_type, EntityType::Folder)).map(|e| e.value.clone()))); }
+        IntentAction::CreateFolder => {
+            let name = extract_between(&clause.text, &["named ", "called "]);
+            let location = extract_after(&clause.text, &[" in ", " at "]);
+            arguments.push(argument("folder_name", name));
+            arguments.push(argument("location", location));
+        }
         _ => {}
     }
     let ambiguous = matches!(action, IntentAction::OpenApplication) && entities.iter().filter(|e| matches!(e.entity_type, EntityType::Application)).count() > 1;
@@ -743,5 +779,16 @@ mod tests {
         let _batch = classify_tokens_with_ml(&mut tokens, "Close it.");
         let result = process_nlu("Close it.", tokens, &context);
         assert!(result.intents.iter().all(|intent| intent.status == IntentStatus::Incomplete));
+    }
+
+    #[test]
+    fn create_folder_extracts_name_and_location() {
+        let result = process("Create a folder named AI Projects in D:\\Documents");
+        assert_eq!(result.intents.len(), 1);
+        assert_eq!(result.intents[0].action, IntentAction::CreateFolder);
+        let name = result.intents[0].arguments.iter().find(|argument| argument.name == "folder_name");
+        let location = result.intents[0].arguments.iter().find(|argument| argument.name == "location");
+        assert_eq!(name.and_then(|argument| argument.value.as_deref()), Some("AI Projects"));
+        assert_eq!(location.and_then(|argument| argument.value.as_deref()), Some(r"D:\Documents"));
     }
 }
