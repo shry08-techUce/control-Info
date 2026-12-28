@@ -23,14 +23,20 @@ pub struct ContextManager {
 impl ContextManager {
     pub fn new(timeout: Duration) -> Self {
         Self {
-            context: ConversationContext { turns: Vec::new(), active_entities: Vec::new() },
+            context: ConversationContext {
+                turns: Vec::new(),
+                active_entities: Vec::new(),
+            },
             timeout,
             last_update: None,
         }
     }
 
     pub fn expire_if_needed(&mut self) {
-        if self.last_update.is_some_and(|last| last.elapsed() >= self.timeout) {
+        if self
+            .last_update
+            .is_some_and(|last| last.elapsed() >= self.timeout)
+        {
             self.context.turns.clear();
             self.context.active_entities.clear();
             self.last_update = None;
@@ -43,8 +49,15 @@ impl ContextManager {
             text: nlu.original_text.clone(),
             entities: nlu.entities.clone(),
         });
-        self.context.active_entities = nlu.entities.iter()
-            .filter(|entity| !matches!(entity.entity_type, crate::nlp::nlu::EntityType::Unknown | crate::nlp::nlu::EntityType::Connector))
+        self.context.active_entities = nlu
+            .entities
+            .iter()
+            .filter(|entity| {
+                !matches!(
+                    entity.entity_type,
+                    crate::nlp::nlu::EntityType::Unknown | crate::nlp::nlu::EntityType::Connector
+                )
+            })
             .cloned()
             .collect();
         self.last_update = Some(Instant::now());
@@ -57,13 +70,42 @@ impl ContextManager {
         self.expire_if_needed();
         let lower = reference.to_lowercase();
         if lower.contains("previous") || lower.contains("folder") {
-            return self.context.active_entities.iter().rev().find(|entity| matches!(entity.entity_type, crate::nlp::nlu::EntityType::Folder)).cloned();
+            return self
+                .context
+                .active_entities
+                .iter()
+                .rev()
+                .find(|entity| matches!(entity.entity_type, crate::nlp::nlu::EntityType::Folder))
+                .cloned();
         }
         if lower.contains("browser") || lower.contains("opened") {
-            return self.context.active_entities.iter().rev().find(|entity| matches!(entity.entity_type, crate::nlp::nlu::EntityType::Application | crate::nlp::nlu::EntityType::Browser)).cloned();
+            return self
+                .context
+                .active_entities
+                .iter()
+                .rev()
+                .find(|entity| {
+                    matches!(
+                        entity.entity_type,
+                        crate::nlp::nlu::EntityType::Application
+                            | crate::nlp::nlu::EntityType::Browser
+                    )
+                })
+                .cloned();
         }
         if lower.contains("file") {
-            return self.context.active_entities.iter().rev().find(|entity| matches!(entity.entity_type, crate::nlp::nlu::EntityType::File | crate::nlp::nlu::EntityType::FilePath)).cloned();
+            return self
+                .context
+                .active_entities
+                .iter()
+                .rev()
+                .find(|entity| {
+                    matches!(
+                        entity.entity_type,
+                        crate::nlp::nlu::EntityType::File | crate::nlp::nlu::EntityType::FilePath
+                    )
+                })
+                .cloned();
         }
         self.context.active_entities.iter().rev().next().cloned()
     }

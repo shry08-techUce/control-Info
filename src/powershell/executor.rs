@@ -66,7 +66,7 @@ pub fn execute_command_with_timeout(script: &str, timeout: Duration) -> Executio
                 stderr: format!("Could not start PowerShell: {error}"),
                 timed_out: false,
                 exit_code: None,
-            }
+            };
         }
     };
 
@@ -96,7 +96,7 @@ pub fn execute_command_with_timeout(script: &str, timeout: Duration) -> Executio
                             stderr: format!("Execution failed: {error}"),
                             timed_out: false,
                             exit_code: status.code(),
-                        }
+                        };
                     }
                 };
                 let stdout = String::from_utf8_lossy(&output.stdout).to_string();
@@ -115,7 +115,10 @@ pub fn execute_command_with_timeout(script: &str, timeout: Duration) -> Executio
                 return ExecutionResult {
                     success: false,
                     stdout: String::new(),
-                    stderr: format!("PowerShell execution timed out after {} ms", timeout.as_millis()),
+                    stderr: format!(
+                        "PowerShell execution timed out after {} ms",
+                        timeout.as_millis()
+                    ),
                     timed_out: true,
                     exit_code: None,
                 };

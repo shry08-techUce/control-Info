@@ -45,14 +45,18 @@ impl ResponseEngine {
             if plan.requires_approval {
                 return UserResponse {
                     status: ResponseStatus::ApprovalRequested,
-                    message: "This plan contains an operation that requires explicit approval.".into(),
+                    message: "This plan contains an operation that requires explicit approval."
+                        .into(),
                     plan_id: Some(plan.plan_id.clone()),
                     task_count: plan.tasks.len(),
                 };
             }
             return UserResponse {
                 status: ResponseStatus::TaskPlanned,
-                message: format!("OG understood the request and created a {}-step plan.", plan.steps.len()),
+                message: format!(
+                    "OG understood the request and created a {}-step plan.",
+                    plan.steps.len()
+                ),
                 plan_id: Some(plan.plan_id.clone()),
                 task_count: plan.tasks.len(),
             };

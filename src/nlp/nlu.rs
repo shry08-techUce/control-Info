@@ -59,13 +59,39 @@ pub enum IntentAction {
 impl IntentAction {
     pub fn intent_type(&self) -> IntentType {
         match self {
-            Self::OpenApplication | Self::CloseApplication | Self::LaunchApplication | Self::SwitchApplication => IntentType::Application,
-            Self::OpenWebsite | Self::SearchWeb | Self::NavigateWebsite | Self::RefreshPage | Self::CloseTab => IntentType::Browser,
-            Self::OpenFile | Self::CreateFile | Self::ReadFile | Self::CopyFile | Self::MoveFile | Self::RenameFile | Self::DeleteFile | Self::SearchFile => IntentType::File,
-            Self::OpenFolder | Self::CreateFolder | Self::SearchFolder | Self::DeleteFolder => IntentType::Folder,
-            Self::GetSystemInformation | Self::GetSystemProcesses | Self::GetCPUUsage | Self::GetMemoryUsage | Self::GetDiskUsage | Self::GetNetworkInformation => IntentType::System,
-            Self::AskQuestion | Self::ExplainTopic | Self::SummarizeContent | Self::CompareItems => IntentType::Information,
-            Self::CancelAction | Self::StopTask | Self::ConfirmAction | Self::RejectAction => IntentType::Control,
+            Self::OpenApplication
+            | Self::CloseApplication
+            | Self::LaunchApplication
+            | Self::SwitchApplication => IntentType::Application,
+            Self::OpenWebsite
+            | Self::SearchWeb
+            | Self::NavigateWebsite
+            | Self::RefreshPage
+            | Self::CloseTab => IntentType::Browser,
+            Self::OpenFile
+            | Self::CreateFile
+            | Self::ReadFile
+            | Self::CopyFile
+            | Self::MoveFile
+            | Self::RenameFile
+            | Self::DeleteFile
+            | Self::SearchFile => IntentType::File,
+            Self::OpenFolder | Self::CreateFolder | Self::SearchFolder | Self::DeleteFolder => {
+                IntentType::Folder
+            }
+            Self::GetSystemInformation
+            | Self::GetSystemProcesses
+            | Self::GetCPUUsage
+            | Self::GetMemoryUsage
+            | Self::GetDiskUsage
+            | Self::GetNetworkInformation => IntentType::System,
+            Self::AskQuestion
+            | Self::ExplainTopic
+            | Self::SummarizeContent
+            | Self::CompareItems => IntentType::Information,
+            Self::CancelAction | Self::StopTask | Self::ConfirmAction | Self::RejectAction => {
+                IntentType::Control
+            }
             Self::Unknown => IntentType::Unknown,
         }
     }
@@ -278,7 +304,35 @@ pub struct NLUContext {
 }
 
 fn action_words() -> [&'static str; 27] {
-    ["open", "launch", "start", "close", "switch", "visit", "navigate", "search", "find", "refresh", "read", "copy", "move", "rename", "delete", "create", "show", "check", "get", "cancel", "stop", "confirm", "reject", "explain", "summarize", "compare", "avoid"]
+    [
+        "open",
+        "launch",
+        "start",
+        "close",
+        "switch",
+        "visit",
+        "navigate",
+        "search",
+        "find",
+        "refresh",
+        "read",
+        "copy",
+        "move",
+        "rename",
+        "delete",
+        "create",
+        "show",
+        "check",
+        "get",
+        "cancel",
+        "stop",
+        "confirm",
+        "reject",
+        "explain",
+        "summarize",
+        "compare",
+        "avoid",
+    ]
 }
 
 fn split_sentences(text: &str) -> Vec<(usize, usize, String)> {
@@ -287,14 +341,20 @@ fn split_sentences(text: &str) -> Vec<(usize, usize, String)> {
     for (offset, ch) in text.char_indices() {
         if matches!(ch, '.' | '!' | '?') {
             if ch == '.'
-                && text[offset + ch.len_utf8()..].chars().next().is_some_and(|next| next.is_ascii_alphanumeric())
+                && text[offset + ch.len_utf8()..]
+                    .chars()
+                    .next()
+                    .is_some_and(|next| next.is_ascii_alphanumeric())
             {
                 continue;
             }
             let end = offset + ch.len_utf8();
             let piece = text[start..end].trim();
             if !piece.is_empty() {
-                let piece_start = text[start..].find(piece).map(|n| start + n).unwrap_or(start);
+                let piece_start = text[start..]
+                    .find(piece)
+                    .map(|n| start + n)
+                    .unwrap_or(start);
                 out.push((piece_start, end, piece.to_string()));
             }
             start = end;
@@ -303,7 +363,10 @@ fn split_sentences(text: &str) -> Vec<(usize, usize, String)> {
     if start < text.len() {
         let piece = text[start..].trim();
         if !piece.is_empty() {
-            let piece_start = text[start..].find(piece).map(|n| start + n).unwrap_or(start);
+            let piece_start = text[start..]
+                .find(piece)
+                .map(|n| start + n)
+                .unwrap_or(start);
             out.push((piece_start, text.len(), piece.to_string()));
         }
     }
@@ -330,7 +393,9 @@ fn split_clauses(text: &str, sentence_start: usize) -> Vec<Clause> {
         while let Some(rel) = lower[from..].find(needle) {
             let pos = from + rel;
             let suffix = lower[pos + needle.len()..].trim_start();
-            if suffix.split_whitespace().next().is_some_and(|word| action_words().contains(&word.trim_matches(|c: char| c == ',' || c == '.'))) {
+            if suffix.split_whitespace().next().is_some_and(|word| {
+                action_words().contains(&word.trim_matches(|c: char| c == ',' || c == '.'))
+            }) {
                 cuts.push((pos, pos + needle.len()));
             }
             from = pos + needle.len();
@@ -347,7 +412,12 @@ fn split_clauses(text: &str, sentence_start: usize) -> Vec<Clause> {
             if !raw.is_empty() {
                 let offset = text[start..].find(raw).unwrap_or(0);
                 let abs_start = sentence_start + start + offset;
-                clauses.push(Clause { text: raw.to_string(), start_char: abs_start, end_char: abs_start + raw.len(), index: clauses.len() });
+                clauses.push(Clause {
+                    text: raw.to_string(),
+                    start_char: abs_start,
+                    end_char: abs_start + raw.len(),
+                    index: clauses.len(),
+                });
             }
         }
         start = cut_end;
@@ -357,18 +427,32 @@ fn split_clauses(text: &str, sentence_start: usize) -> Vec<Clause> {
         if !raw.is_empty() {
             let offset = text[start..].find(raw).unwrap_or(0);
             let abs_start = sentence_start + start + offset;
-            clauses.push(Clause { text: raw.to_string(), start_char: abs_start, end_char: abs_start + raw.len(), index: clauses.len() });
+            clauses.push(Clause {
+                text: raw.to_string(),
+                start_char: abs_start,
+                end_char: abs_start + raw.len(),
+                index: clauses.len(),
+            });
         }
     }
     if clauses.is_empty() {
-        clauses.push(Clause { text: text.to_string(), start_char: sentence_start, end_char: sentence_start + text.len(), index: 0 });
+        clauses.push(Clause {
+            text: text.to_string(),
+            start_char: sentence_start,
+            end_char: sentence_start + text.len(),
+            index: 0,
+        });
     }
     clauses
 }
 
 fn is_negated(clause: &str) -> bool {
     let lower = clause.to_lowercase();
-    ["do not", "don't", "never", "avoid", "cancel", "stop", "without"].iter().any(|word| lower.contains(word))
+    [
+        "do not", "don't", "never", "avoid", "cancel", "stop", "without",
+    ]
+    .iter()
+    .any(|word| lower.contains(word))
 }
 
 fn find_action(text: &str) -> IntentAction {
@@ -378,43 +462,122 @@ fn find_action(text: &str) -> IntentAction {
         .map(|word| word.trim_matches(|ch: char| ch.is_ascii_punctuation()))
         .find(|word| action_words().contains(word))
         .unwrap_or("");
-    if lower.contains("cpu usage") { return IntentAction::GetCPUUsage; }
-    if lower.contains("memory usage") { return IntentAction::GetMemoryUsage; }
-    if lower.contains("disk usage") { return IntentAction::GetDiskUsage; }
-    if lower.contains("network") { return IntentAction::GetNetworkInformation; }
-    if lower.contains("running process") || lower.contains("running processes") { return IntentAction::GetSystemProcesses; }
-    if matches!(first, "cancel" | "reject") { return if first == "cancel" { IntentAction::CancelAction } else { IntentAction::RejectAction }; }
-    if matches!(first, "stop") { return IntentAction::StopTask; }
-    if matches!(first, "confirm") { return IntentAction::ConfirmAction; }
+    if lower.contains("cpu usage") {
+        return IntentAction::GetCPUUsage;
+    }
+    if lower.contains("memory usage") {
+        return IntentAction::GetMemoryUsage;
+    }
+    if lower.contains("disk usage") {
+        return IntentAction::GetDiskUsage;
+    }
+    if lower.contains("network") {
+        return IntentAction::GetNetworkInformation;
+    }
+    if lower.contains("running process") || lower.contains("running processes") {
+        return IntentAction::GetSystemProcesses;
+    }
+    if matches!(first, "cancel" | "reject") {
+        return if first == "cancel" {
+            IntentAction::CancelAction
+        } else {
+            IntentAction::RejectAction
+        };
+    }
+    if matches!(first, "stop") {
+        return IntentAction::StopTask;
+    }
+    if matches!(first, "confirm") {
+        return IntentAction::ConfirmAction;
+    }
     if matches!(first, "open") {
         return IntentAction::OpenFile;
     }
-    if matches!(first, "launch" | "start") { return IntentAction::LaunchApplication; }
-    if matches!(first, "close") { return IntentAction::CloseApplication; }
-    if matches!(first, "switch") { return IntentAction::SwitchApplication; }
-    if matches!(first, "visit" | "navigate") { return IntentAction::NavigateWebsite; }
-    if matches!(first, "search" | "find") { return IntentAction::SearchFile; }
-    if matches!(first, "refresh") { return IntentAction::RefreshPage; }
-    if matches!(first, "copy") { return IntentAction::CopyFile; }
-    if matches!(first, "move") { return IntentAction::MoveFile; }
-    if matches!(first, "rename") { return IntentAction::RenameFile; }
-    if matches!(first, "delete") { return IntentAction::DeleteFile; }
-    if matches!(first, "create") { return if lower.contains("folder") { IntentAction::CreateFolder } else { IntentAction::CreateFile }; }
-    if matches!(first, "show" | "check" | "get") { return IntentAction::GetSystemInformation; }
-    if matches!(first, "read") { return IntentAction::ReadFile; }
-    if matches!(first, "explain") { return IntentAction::ExplainTopic; }
-    if matches!(first, "summarize") { return IntentAction::SummarizeContent; }
-    if matches!(first, "compare") { return IntentAction::CompareItems; }
+    if matches!(first, "launch" | "start") {
+        return IntentAction::LaunchApplication;
+    }
+    if matches!(first, "close") {
+        return IntentAction::CloseApplication;
+    }
+    if matches!(first, "switch") {
+        return IntentAction::SwitchApplication;
+    }
+    if matches!(first, "visit" | "navigate") {
+        return IntentAction::NavigateWebsite;
+    }
+    if matches!(first, "search" | "find") {
+        return IntentAction::SearchFile;
+    }
+    if matches!(first, "refresh") {
+        return IntentAction::RefreshPage;
+    }
+    if matches!(first, "copy") {
+        return IntentAction::CopyFile;
+    }
+    if matches!(first, "move") {
+        return IntentAction::MoveFile;
+    }
+    if matches!(first, "rename") {
+        return IntentAction::RenameFile;
+    }
+    if matches!(first, "delete") {
+        return IntentAction::DeleteFile;
+    }
+    if matches!(first, "create") {
+        return if lower.contains("folder") {
+            IntentAction::CreateFolder
+        } else {
+            IntentAction::CreateFile
+        };
+    }
+    if matches!(first, "show" | "check" | "get") {
+        return IntentAction::GetSystemInformation;
+    }
+    if matches!(first, "read") {
+        return IntentAction::ReadFile;
+    }
+    if matches!(first, "explain") {
+        return IntentAction::ExplainTopic;
+    }
+    if matches!(first, "summarize") {
+        return IntentAction::SummarizeContent;
+    }
+    if matches!(first, "compare") {
+        return IntentAction::CompareItems;
+    }
     IntentAction::Unknown
 }
 
 fn refine_open_action(text: &str, action: IntentAction) -> IntentAction {
-    if action != IntentAction::OpenFile { return action; }
+    if action != IntentAction::OpenFile {
+        return action;
+    }
     let lower = text.to_lowercase();
-    if lower.contains("http") || lower.contains(".com") || lower.contains(".org") || lower.contains(".net") || lower.contains("github") { IntentAction::OpenWebsite }
-    else if lower.contains("folder") || lower.contains("documents") || lower.contains("pictures") || lower.contains("projects") { IntentAction::OpenFolder }
-    else if lower.contains("chrome") || lower.contains("firefox") || lower.contains("edge") || lower.contains("safari") || lower.contains("notepad") || lower.contains("calculator") || lower.contains("paint") { IntentAction::OpenApplication }
-    else { IntentAction::OpenFile }
+    if lower.contains("http")
+        || lower.contains(".com")
+        || lower.contains(".org")
+        || lower.contains(".net")
+        || lower.contains("github")
+    {
+        IntentAction::OpenWebsite
+    } else if lower.contains("folder")
+        || lower.contains("documents")
+        || lower.contains("pictures")
+        || lower.contains("projects")
+    {
+        IntentAction::OpenFolder
+    } else if lower.contains("chrome")
+        || lower.contains("firefox")
+        || lower.contains("edge")
+        || lower.contains("safari")
+        || lower.contains("notepad")
+        || lower.contains("calculator")
+        || lower.contains("paint")
+    {
+        IntentAction::OpenApplication
+    } else {
+        IntentAction::OpenFile
+    }
 }
 
 pub fn analyze_context(text: &str, previous_text: Option<&str>) -> ContextAnalysis {
@@ -425,25 +588,49 @@ pub fn analyze_context(text: &str, previous_text: Option<&str>) -> ContextAnalys
     let mut targets = Vec::new();
     let mut connectors = Vec::new();
     let mut negations = Vec::new();
-    let temporal = vec!["today", "tomorrow", "now", "previous", "next"].iter()
+    let temporal = vec!["today", "tomorrow", "now", "previous", "next"]
+        .iter()
         .filter(|word| lower.contains(**word))
-        .map(|word| (*word).to_string()).collect();
+        .map(|word| (*word).to_string())
+        .collect();
 
     for token in &tokens {
         let normalized = token.normalized.as_str();
-        if action_words().contains(&normalized) { actions.push(token.original.clone()); }
-        if ["and", "or", "but", "so", "with", "to", "from"].contains(&normalized) { connectors.push(token.original.clone()); }
-        if ["do not", "don't", "never", "avoid", "without"].iter().any(|word| lower.contains(word)) && normalized == "not" || normalized == "never" || normalized == "avoid" { negations.push(token.original.clone()); }
-        if !matches!(token.label, TokenLabel::Unknown | TokenLabel::Connector) { targets.push(token.original.clone()); }
-        if !matches!(token.token_type, crate::token::TokenType::Punctuation | crate::token::TokenType::SpecialCharacter) {
+        if action_words().contains(&normalized) {
+            actions.push(token.original.clone());
+        }
+        if ["and", "or", "but", "so", "with", "to", "from"].contains(&normalized) {
+            connectors.push(token.original.clone());
+        }
+        if ["do not", "don't", "never", "avoid", "without"]
+            .iter()
+            .any(|word| lower.contains(word))
+            && normalized == "not"
+            || normalized == "never"
+            || normalized == "avoid"
+        {
+            negations.push(token.original.clone());
+        }
+        if !matches!(token.label, TokenLabel::Unknown | TokenLabel::Connector) {
+            targets.push(token.original.clone());
+        }
+        if !matches!(
+            token.token_type,
+            crate::token::TokenType::Punctuation | crate::token::TokenType::SpecialCharacter
+        ) {
             keywords.push(token.original.clone());
         }
     }
-    keywords.sort(); keywords.dedup();
-    actions.sort(); actions.dedup();
-    targets.sort(); targets.dedup();
-    connectors.sort(); connectors.dedup();
-    negations.sort(); negations.dedup();
+    keywords.sort();
+    keywords.dedup();
+    actions.sort();
+    actions.dedup();
+    targets.sort();
+    targets.dedup();
+    connectors.sort();
+    connectors.dedup();
+    negations.sort();
+    negations.dedup();
 
     ContextAnalysis {
         current_sentence: text.to_string(),
@@ -458,13 +645,25 @@ pub fn analyze_context(text: &str, previous_text: Option<&str>) -> ContextAnalys
 }
 
 pub fn analyze_sentences(text: &str) -> Vec<Sentence> {
-    split_sentences(text).into_iter().enumerate().map(|(sentence_index, (start, end, sentence_text))| {
-        Sentence { text: sentence_text.clone(), start_char: start, end_char: end, index: sentence_index, clauses: split_clauses(&sentence_text, start) }
-    }).collect()
+    split_sentences(text)
+        .into_iter()
+        .enumerate()
+        .map(|(sentence_index, (start, end, sentence_text))| Sentence {
+            text: sentence_text.clone(),
+            start_char: start,
+            end_char: end,
+            index: sentence_index,
+            clauses: split_clauses(&sentence_text, start),
+        })
+        .collect()
 }
 
 fn entity_confidence(token: &Token) -> f32 {
-    if token.confidence > 0.0 { token.confidence } else { 0.85 }
+    if token.confidence > 0.0 {
+        token.confidence
+    } else {
+        0.85
+    }
 }
 
 pub fn extract_entities(tokens: &[Token]) -> Vec<Entity> {
@@ -492,21 +691,58 @@ pub fn extract_entities(tokens: &[Token]) -> Vec<Entity> {
             TokenLabel::Unknown | TokenLabel::Custom(_) => EntityType::Unknown,
         };
         let refined = if matches!(entity_type, EntityType::Unknown) {
-            if ["it", "this", "that", "same", "previous", "opened", "the"].contains(&lower.as_str()) {
+            if ["it", "this", "that", "same", "previous", "opened", "the"].contains(&lower.as_str())
+            {
                 EntityType::Reference
-            } else if ["chrome", "firefox", "edge", "safari", "notepad", "calculator", "paint"].contains(&lower.as_str()) {
+            } else if [
+                "chrome",
+                "firefox",
+                "edge",
+                "safari",
+                "notepad",
+                "calculator",
+                "paint",
+            ]
+            .contains(&lower.as_str())
+            {
                 EntityType::Application
-            } else if lower.ends_with(".pdf") || lower.ends_with(".txt") || lower.ends_with(".docx") || lower.ends_with(".png") || lower.ends_with(".jpg") {
+            } else if lower.ends_with(".pdf")
+                || lower.ends_with(".txt")
+                || lower.ends_with(".docx")
+                || lower.ends_with(".png")
+                || lower.ends_with(".jpg")
+            {
                 EntityType::File
-            } else if ["github", "youtube", "google", "documents", "pictures", "projects"].contains(&lower.as_str()) {
-                if ["github", "youtube", "google"].contains(&lower.as_str()) { EntityType::WebsiteLink } else { EntityType::Folder }
-            } else if lower == "rust" || lower == "python" || lower == "java" || lower == "javascript" {
+            } else if [
+                "github",
+                "youtube",
+                "google",
+                "documents",
+                "pictures",
+                "projects",
+            ]
+            .contains(&lower.as_str())
+            {
+                if ["github", "youtube", "google"].contains(&lower.as_str()) {
+                    EntityType::WebsiteLink
+                } else {
+                    EntityType::Folder
+                }
+            } else if lower == "rust"
+                || lower == "python"
+                || lower == "java"
+                || lower == "javascript"
+            {
                 EntityType::ProgrammingLanguage
             } else {
                 EntityType::Unknown
             }
-        } else { entity_type };
-        if matches!(refined, EntityType::Unknown | EntityType::Connector) { continue; }
+        } else {
+            entity_type
+        };
+        if matches!(refined, EntityType::Unknown | EntityType::Connector) {
+            continue;
+        }
         entities.push(Entity {
             id: format!("E{}", entities.len() + 1),
             entity_type: refined,
@@ -522,14 +758,32 @@ pub fn extract_entities(tokens: &[Token]) -> Vec<Entity> {
 }
 
 fn argument(name: &str, value: Option<String>) -> IntentArgument {
-    IntentArgument { name: name.to_string(), value: value.clone(), supplied: value.is_some(), inferred: false }
+    IntentArgument {
+        name: name.to_string(),
+        value: value.clone(),
+        supplied: value.is_some(),
+        inferred: false,
+    }
 }
 
 fn resolve_reference(text: &str, context: &NLUContext) -> Option<String> {
-    if !["it", "this", "that", "the previous file", "the opened browser", "the same application"].iter().any(|r| text.to_lowercase().contains(r)) {
+    if ![
+        "it",
+        "this",
+        "that",
+        "the previous file",
+        "the opened browser",
+        "the same application",
+    ]
+    .iter()
+    .any(|r| text.to_lowercase().contains(r))
+    {
         return None;
     }
-    context.resolved_entities.first().map(|entity| entity.value.clone())
+    context
+        .resolved_entities
+        .first()
+        .map(|entity| entity.value.clone())
 }
 
 fn extract_between(text: &str, markers: &[&str]) -> Option<String> {
@@ -537,8 +791,14 @@ fn extract_between(text: &str, markers: &[&str]) -> Option<String> {
     for marker in markers {
         if let Some(position) = lower.find(marker) {
             let start = position + marker.len();
-            let rest = text.get(start..)?.trim().trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
-            let end = rest.find(" in ").or_else(|| rest.find(" at ")).unwrap_or(rest.len());
+            let rest = text
+                .get(start..)?
+                .trim()
+                .trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
+            let end = rest
+                .find(" in ")
+                .or_else(|| rest.find(" at "))
+                .unwrap_or(rest.len());
             let value = rest.get(..end)?.trim();
             if !value.is_empty() {
                 return Some(value.to_string());
@@ -553,7 +813,10 @@ fn extract_after(text: &str, markers: &[&str]) -> Option<String> {
     for marker in markers {
         if let Some(position) = lower.find(marker) {
             let start = position + marker.len();
-            let value = text.get(start..)?.trim().trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
+            let value = text
+                .get(start..)?
+                .trim()
+                .trim_end_matches(|ch: char| ch == '.' || ch == '!' || ch == '?');
             if !value.is_empty() {
                 return Some(value.to_string());
             }
@@ -562,26 +825,72 @@ fn extract_after(text: &str, markers: &[&str]) -> Option<String> {
     None
 }
 
-fn detect_intents(clause: &Clause, sentence_index: usize, entities: &[Entity], context: &NLUContext) -> Vec<IntentResult> {
+fn detect_intents(
+    clause: &Clause,
+    sentence_index: usize,
+    entities: &[Entity],
+    context: &NLUContext,
+) -> Vec<IntentResult> {
     let mut action = find_action(&clause.text);
     action = refine_open_action(&clause.text, action);
-    if action == IntentAction::Unknown { return Vec::new(); }
+    if action == IntentAction::Unknown {
+        return Vec::new();
+    }
     let lower = clause.text.to_lowercase();
-    let relevant: Vec<String> = entities.iter()
-        .filter(|entity| entity.start_char >= clause.start_char && entity.end_char <= clause.end_char)
+    let relevant: Vec<String> = entities
+        .iter()
+        .filter(|entity| {
+            entity.start_char >= clause.start_char && entity.end_char <= clause.end_char
+        })
         .map(|entity| entity.id.clone())
         .collect();
     let mut arguments = Vec::new();
     match action {
-        IntentAction::OpenApplication | IntentAction::LaunchApplication | IntentAction::CloseApplication | IntentAction::SwitchApplication =>
-            arguments.push(argument("application", entities.iter().find(|e| matches!(e.entity_type, EntityType::Application)).map(|e| e.value.clone()).or_else(|| resolve_reference(&clause.text, context)))),
-        IntentAction::OpenWebsite | IntentAction::NavigateWebsite | IntentAction::SearchWeb =>
-            arguments.push(argument("website", entities.iter().find(|e| matches!(e.entity_type, EntityType::WebsiteLink | EntityType::Domain)).map(|e| e.value.clone()))),
-        IntentAction::SearchFile =>
-            arguments.push(argument("search_query", lower.split_whitespace().skip_while(|word| matches!(*word, "search" | "find" | "for")).collect::<Vec<_>>().join(" ").into())),
-        IntentAction::MoveFile | IntentAction::CopyFile =>
-            { arguments.push(argument("source", entities.iter().find(|e| matches!(e.entity_type, EntityType::File | EntityType::FilePath)).map(|e| e.value.clone())));
-              arguments.push(argument("destination", entities.iter().find(|e| matches!(e.entity_type, EntityType::Folder)).map(|e| e.value.clone()))); }
+        IntentAction::OpenApplication
+        | IntentAction::LaunchApplication
+        | IntentAction::CloseApplication
+        | IntentAction::SwitchApplication => arguments.push(argument(
+            "application",
+            entities
+                .iter()
+                .find(|e| matches!(e.entity_type, EntityType::Application))
+                .map(|e| e.value.clone())
+                .or_else(|| resolve_reference(&clause.text, context)),
+        )),
+        IntentAction::OpenWebsite | IntentAction::NavigateWebsite | IntentAction::SearchWeb => {
+            arguments.push(argument(
+                "website",
+                entities
+                    .iter()
+                    .find(|e| matches!(e.entity_type, EntityType::WebsiteLink | EntityType::Domain))
+                    .map(|e| e.value.clone()),
+            ))
+        }
+        IntentAction::SearchFile => arguments.push(argument(
+            "search_query",
+            lower
+                .split_whitespace()
+                .skip_while(|word| matches!(*word, "search" | "find" | "for"))
+                .collect::<Vec<_>>()
+                .join(" ")
+                .into(),
+        )),
+        IntentAction::MoveFile | IntentAction::CopyFile => {
+            arguments.push(argument(
+                "source",
+                entities
+                    .iter()
+                    .find(|e| matches!(e.entity_type, EntityType::File | EntityType::FilePath))
+                    .map(|e| e.value.clone()),
+            ));
+            arguments.push(argument(
+                "destination",
+                entities
+                    .iter()
+                    .find(|e| matches!(e.entity_type, EntityType::Folder))
+                    .map(|e| e.value.clone()),
+            ));
+        }
         IntentAction::CreateFolder => {
             let name = extract_between(&clause.text, &["named ", "called "]);
             let location = extract_after(&clause.text, &[" in ", " at "]);
@@ -590,15 +899,32 @@ fn detect_intents(clause: &Clause, sentence_index: usize, entities: &[Entity], c
         }
         _ => {}
     }
-    let ambiguous = matches!(action, IntentAction::OpenApplication) && entities.iter().filter(|e| matches!(e.entity_type, EntityType::Application)).count() > 1;
+    let ambiguous = matches!(action, IntentAction::OpenApplication)
+        && entities
+            .iter()
+            .filter(|e| matches!(e.entity_type, EntityType::Application))
+            .count()
+            > 1;
     let missing_target = arguments.iter().any(|arg| arg.value.is_none());
     let negated = is_negated(&clause.text);
-    let status = if ambiguous { IntentStatus::Ambiguous } else if missing_target { IntentStatus::Incomplete } else { IntentStatus::Identified };
+    let status = if ambiguous {
+        IntentStatus::Ambiguous
+    } else if missing_target {
+        IntentStatus::Incomplete
+    } else {
+        IntentStatus::Identified
+    };
     vec![IntentResult {
         intent_id: format!("I{}-{}", sentence_index + 1, clause.index + 1),
         intent_type: action.intent_type(),
         action,
-        confidence: if negated { 0.95 } else if status == IntentStatus::Identified { 0.9 } else { 0.6 },
+        confidence: if negated {
+            0.95
+        } else if status == IntentStatus::Identified {
+            0.9
+        } else {
+            0.6
+        },
         original_text: clause.text.clone(),
         sentence_index,
         clause_index: clause.index,
@@ -611,32 +937,73 @@ fn detect_intents(clause: &Clause, sentence_index: usize, entities: &[Entity], c
 
 fn relation_for(action: IntentAction, source: &Entity, target: &Entity) -> Option<RelationType> {
     match (action, target.entity_type) {
-        (IntentAction::OpenApplication | IntentAction::LaunchApplication | IntentAction::CloseApplication, EntityType::Application) => Some(RelationType::OpensApplication),
-        (IntentAction::OpenWebsite | IntentAction::NavigateWebsite, EntityType::WebsiteLink | EntityType::Domain) => Some(RelationType::NavigatesToWebsite),
-        (IntentAction::SearchFile | IntentAction::SearchFolder | IntentAction::SearchWeb, _) => Some(RelationType::SearchesFor),
+        (
+            IntentAction::OpenApplication
+            | IntentAction::LaunchApplication
+            | IntentAction::CloseApplication,
+            EntityType::Application,
+        ) => Some(RelationType::OpensApplication),
+        (
+            IntentAction::OpenWebsite | IntentAction::NavigateWebsite,
+            EntityType::WebsiteLink | EntityType::Domain,
+        ) => Some(RelationType::NavigatesToWebsite),
+        (IntentAction::SearchFile | IntentAction::SearchFolder | IntentAction::SearchWeb, _) => {
+            Some(RelationType::SearchesFor)
+        }
         (IntentAction::CopyFile, _) => Some(RelationType::CopiesFrom),
         (IntentAction::MoveFile, _) => Some(RelationType::MovesFrom),
         (IntentAction::RenameFile, _) => Some(RelationType::Renames),
         (IntentAction::DeleteFile | IntentAction::DeleteFolder, _) => Some(RelationType::Deletes),
-        (IntentAction::OpenFile, EntityType::File | EntityType::FilePath) => Some(RelationType::ReadsFrom),
-        _ => if source.entity_type == EntityType::Action { Some(RelationType::PerformsActionOn) } else { None },
+        (IntentAction::OpenFile, EntityType::File | EntityType::FilePath) => {
+            Some(RelationType::ReadsFrom)
+        }
+        _ => {
+            if source.entity_type == EntityType::Action {
+                Some(RelationType::PerformsActionOn)
+            } else {
+                None
+            }
+        }
     }
 }
 
-pub fn detect_relationships(sentences: &[Sentence], entities: &[Entity], intents: &[IntentResult]) -> Vec<EntityRelation> {
+pub fn detect_relationships(
+    sentences: &[Sentence],
+    entities: &[Entity],
+    intents: &[IntentResult],
+) -> Vec<EntityRelation> {
     let mut relations = Vec::new();
     for intent in intents {
-        if intent.negated { continue; }
+        if intent.negated {
+            continue;
+        }
         let sentence = sentences.get(intent.sentence_index);
         let clause = sentence.and_then(|s| s.clauses.get(intent.clause_index));
-        let (Some(_sentence), Some(clause)) = (sentence, clause) else { continue; };
-        let action_entity = entities.iter().find(|e| e.entity_type == EntityType::Action && e.start_char >= clause.start_char && e.end_char <= clause.end_char);
-        let targets: Vec<&Entity> = entities.iter().filter(|e| e.start_char >= clause.start_char && e.end_char <= clause.end_char && e.entity_type != EntityType::Action).collect();
+        let (Some(_sentence), Some(clause)) = (sentence, clause) else {
+            continue;
+        };
+        let action_entity = entities.iter().find(|e| {
+            e.entity_type == EntityType::Action
+                && e.start_char >= clause.start_char
+                && e.end_char <= clause.end_char
+        });
+        let targets: Vec<&Entity> = entities
+            .iter()
+            .filter(|e| {
+                e.start_char >= clause.start_char
+                    && e.end_char <= clause.end_char
+                    && e.entity_type != EntityType::Action
+            })
+            .collect();
         if let Some(action) = action_entity {
             for target in targets {
-                let relation_type = if matches!(intent.action, IntentAction::MoveFile) && matches!(target.entity_type, EntityType::Folder) {
+                let relation_type = if matches!(intent.action, IntentAction::MoveFile)
+                    && matches!(target.entity_type, EntityType::Folder)
+                {
                     Some(RelationType::MovesTo)
-                } else if matches!(intent.action, IntentAction::CopyFile) && matches!(target.entity_type, EntityType::Folder) {
+                } else if matches!(intent.action, IntentAction::CopyFile)
+                    && matches!(target.entity_type, EntityType::Folder)
+                {
                     Some(RelationType::CopiesTo)
                 } else {
                     relation_for(intent.action, action, target)
@@ -658,7 +1025,9 @@ pub fn detect_relationships(sentences: &[Sentence], entities: &[Entity], intents
     }
     // Preserve action ordering with a simple cross-clause dependency chain.
     for pair in intents.windows(2) {
-        if pair[0].negated || pair[1].negated { continue; }
+        if pair[0].negated || pair[1].negated {
+            continue;
+        }
         relations.push(EntityRelation {
             relation_id: format!("R{}", relations.len() + 1),
             source_entity_id: pair[0].intent_id.clone(),
@@ -677,7 +1046,13 @@ pub fn process_nlu(input: &str, mut tokens: Vec<Token>, context: &NLUContext) ->
     for token in &mut tokens {
         if matches!(token.label, TokenLabel::Unknown) {
             let lower = token.normalized.to_lowercase();
-            if ["open", "launch", "start", "close", "switch", "visit", "navigate", "search", "find", "refresh", "copy", "move", "rename", "delete", "create", "show", "check", "cancel", "stop", "confirm", "reject"].contains(&lower.as_str()) {
+            if [
+                "open", "launch", "start", "close", "switch", "visit", "navigate", "search",
+                "find", "refresh", "copy", "move", "rename", "delete", "create", "show", "check",
+                "cancel", "stop", "confirm", "reject",
+            ]
+            .contains(&lower.as_str())
+            {
                 token.label = TokenLabel::Action;
                 token.confidence = token.confidence.max(0.8);
             }
@@ -693,14 +1068,34 @@ pub fn process_nlu(input: &str, mut tokens: Vec<Token>, context: &NLUContext) ->
         }
     }
     let relationships = detect_relationships(&sentences, &entities, &intents);
-    let status = if intents.iter().any(|i| i.status == IntentStatus::Ambiguous) { NLUStatus::Ambiguous }
-        else if intents.iter().any(|i| i.status == IntentStatus::NeedsClarification || i.status == IntentStatus::Incomplete) { NLUStatus::NeedsClarification }
-        else if intents.is_empty() { NLUStatus::Unsupported }
-        else { NLUStatus::Ready };
-    let clarification = matches!(status, NLUStatus::Ambiguous | NLUStatus::Incomplete | NLUStatus::NeedsClarification);
-    let confidence = if intents.is_empty() { 0.0 } else { intents.iter().map(|intent| intent.confidence).sum::<f32>() / intents.len() as f32 };
+    let status = if intents.iter().any(|i| i.status == IntentStatus::Ambiguous) {
+        NLUStatus::Ambiguous
+    } else if intents.iter().any(|i| {
+        i.status == IntentStatus::NeedsClarification || i.status == IntentStatus::Incomplete
+    }) {
+        NLUStatus::NeedsClarification
+    } else if intents.is_empty() {
+        NLUStatus::Unsupported
+    } else {
+        NLUStatus::Ready
+    };
+    let clarification = matches!(
+        status,
+        NLUStatus::Ambiguous | NLUStatus::Incomplete | NLUStatus::NeedsClarification
+    );
+    let confidence = if intents.is_empty() {
+        0.0
+    } else {
+        intents.iter().map(|intent| intent.confidence).sum::<f32>() / intents.len() as f32
+    };
     NLUResult {
-        request_id: format!("nlu-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis()),
+        request_id: format!(
+            "nlu-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis()
+        ),
         original_text: input.trim().to_string(),
         normalized_text: normalized,
         tokens,
@@ -732,8 +1127,18 @@ mod tests {
         assert_eq!(result.intents.len(), 2);
         assert_eq!(result.intents[0].action, IntentAction::OpenApplication);
         assert_eq!(result.intents[1].action, IntentAction::NavigateWebsite);
-        assert!(result.relationships.iter().any(|r| r.relation_type == RelationType::OpensApplication));
-        assert!(result.relationships.iter().any(|r| r.relation_type == RelationType::NavigatesToWebsite));
+        assert!(
+            result
+                .relationships
+                .iter()
+                .any(|r| r.relation_type == RelationType::OpensApplication)
+        );
+        assert!(
+            result
+                .relationships
+                .iter()
+                .any(|r| r.relation_type == RelationType::NavigatesToWebsite)
+        );
     }
 
     #[test]
@@ -748,16 +1153,34 @@ mod tests {
     #[test]
     fn multiple_applications_are_ambiguous() {
         let result = process("Open Chrome and Firefox.");
-        assert!(result.intents.iter().any(|intent| intent.status == IntentStatus::Ambiguous));
+        assert!(
+            result
+                .intents
+                .iter()
+                .any(|intent| intent.status == IntentStatus::Ambiguous)
+        );
         assert!(result.clarification_required);
     }
 
     #[test]
     fn move_preserves_source_and_destination_relationship_types() {
         let result = process("Move report.pdf to Documents.");
-        assert!(result.relationships.iter().any(|r| r.relation_type == RelationType::MovesFrom));
-        assert!(result.relationships.iter().any(|r| r.relation_type == RelationType::MovesTo));
-        let source = result.entities.iter().find(|e| e.normalized == "report.pdf");
+        assert!(
+            result
+                .relationships
+                .iter()
+                .any(|r| r.relation_type == RelationType::MovesFrom)
+        );
+        assert!(
+            result
+                .relationships
+                .iter()
+                .any(|r| r.relation_type == RelationType::MovesTo)
+        );
+        let source = result
+            .entities
+            .iter()
+            .find(|e| e.normalized == "report.pdf");
         let destination = result.entities.iter().find(|e| e.normalized == "documents");
         assert!(source.is_some());
         assert!(destination.is_some());
@@ -778,7 +1201,12 @@ mod tests {
         let mut tokens = tokenize_text("Close it.");
         let _batch = classify_tokens_with_ml(&mut tokens, "Close it.");
         let result = process_nlu("Close it.", tokens, &context);
-        assert!(result.intents.iter().all(|intent| intent.status == IntentStatus::Incomplete));
+        assert!(
+            result
+                .intents
+                .iter()
+                .all(|intent| intent.status == IntentStatus::Incomplete)
+        );
     }
 
     #[test]
@@ -786,9 +1214,21 @@ mod tests {
         let result = process("Create a folder named AI Projects in D:\\Documents");
         assert_eq!(result.intents.len(), 1);
         assert_eq!(result.intents[0].action, IntentAction::CreateFolder);
-        let name = result.intents[0].arguments.iter().find(|argument| argument.name == "folder_name");
-        let location = result.intents[0].arguments.iter().find(|argument| argument.name == "location");
-        assert_eq!(name.and_then(|argument| argument.value.as_deref()), Some("AI Projects"));
-        assert_eq!(location.and_then(|argument| argument.value.as_deref()), Some(r"D:\Documents"));
+        let name = result.intents[0]
+            .arguments
+            .iter()
+            .find(|argument| argument.name == "folder_name");
+        let location = result.intents[0]
+            .arguments
+            .iter()
+            .find(|argument| argument.name == "location");
+        assert_eq!(
+            name.and_then(|argument| argument.value.as_deref()),
+            Some("AI Projects")
+        );
+        assert_eq!(
+            location.and_then(|argument| argument.value.as_deref()),
+            Some(r"D:\Documents")
+        );
     }
 }

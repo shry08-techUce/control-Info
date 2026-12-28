@@ -1,6 +1,6 @@
 use crate::nlp;
-use crate::token::{Token, tokenize_text};
 use crate::task::{ExecutionPlan, PlanError, create_plan};
+use crate::token::{Token, tokenize_text};
 use std::io::{self, Write};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -31,13 +31,22 @@ pub fn process_input_with_context(
         classification_batch.results
     )?;
     let nlu = nlp::nlu::process_nlu(input, tokens.clone(), nlu_context);
-    writeln!(io::stdout().lock(), "NLU result: {}", serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string()))?;
+    writeln!(
+        io::stdout().lock(),
+        "NLU result: {}",
+        serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string())
+    )?;
     let (plan, plan_error) = match create_plan(input, &nlu.intents) {
         Ok(plan) => (Some(plan), None),
         Err(error) => (None, Some(error)),
     };
     if let Some(error) = &plan_error {
-        writeln!(io::stdout().lock(), "Task plan issue [{}]: {}", error.code, error.message)?;
+        writeln!(
+            io::stdout().lock(),
+            "Task plan issue [{}]: {}",
+            error.code,
+            error.message
+        )?;
     }
     let partial = ProcessingResult {
         tokens,
@@ -54,7 +63,10 @@ pub fn process_input_with_context(
         },
     };
     let response = crate::core::ResponseEngine::from_result(&partial);
-    Ok(ProcessingResult { response, ..partial })
+    Ok(ProcessingResult {
+        response,
+        ..partial
+    })
 }
 
 #[cfg(test)]

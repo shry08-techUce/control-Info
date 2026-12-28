@@ -55,21 +55,28 @@ pub fn validate_task(task: &Task, approved_destructive: bool) -> SecurityDecisio
         allowed: true,
         requires_confirmation: task.confirmation_required,
         code: "validated".into(),
-        message: "The operation passed validation and is in the allowlist/approval boundary.".into(),
+        message: "The operation passed validation and is in the allowlist/approval boundary."
+            .into(),
     }
 }
 
 fn task_target_text(target: &TaskTarget) -> String {
     match target {
-        TaskTarget::File(value) | TaskTarget::FilePath(value) | TaskTarget::Folder(value) => value.clone(),
-        TaskTarget::Application(value) | TaskTarget::Website(value) | TaskTarget::SystemResource(value) => value.clone(),
+        TaskTarget::File(value) | TaskTarget::FilePath(value) | TaskTarget::Folder(value) => {
+            value.clone()
+        }
+        TaskTarget::Application(value)
+        | TaskTarget::Website(value)
+        | TaskTarget::SystemResource(value) => value.clone(),
         _ => String::new(),
     }
 }
 
 fn is_broad_destructive_target(target: &str) -> bool {
     let lower = target.to_lowercase();
-    ["all files", "computer", "*", "c:\\", "c:/"].iter().any(|value| lower.contains(value))
+    ["all files", "computer", "*", "c:\\", "c:/"]
+        .iter()
+        .any(|value| lower.contains(value))
 }
 
 pub fn valid_windows_path(path: &str) -> bool {
@@ -80,7 +87,12 @@ pub fn valid_windows_path(path: &str) -> bool {
         let bytes = path.as_bytes();
         if bytes[1] == b':' && matches!(bytes[2], b'\\' | b'/') {
             let parsed = std::path::Path::new(path);
-            return parsed.components().all(|component| matches!(component, Component::Prefix(_) | Component::RootDir | Component::Normal(_)));
+            return parsed.components().all(|component| {
+                matches!(
+                    component,
+                    Component::Prefix(_) | Component::RootDir | Component::Normal(_)
+                )
+            });
         }
     }
     path.starts_with("\\\\") && path.len() > 3
@@ -104,14 +116,21 @@ mod tests {
             confidence: 0.9,
             permission_level,
             confirmation_required: permission_level == PermissionLevel::Destructive,
-            state: TaskState { status: TaskStatus::AwaitingApproval, error: None, execution_result: None },
+            state: TaskState {
+                status: TaskStatus::AwaitingApproval,
+                error: None,
+                execution_result: None,
+            },
             order: 0,
         }
     }
 
     #[test]
     fn broad_destructive_request_is_refused_even_with_approval_flag() {
-        let task = task(TaskTarget::Folder("all files on my computer".into()), PermissionLevel::Destructive);
+        let task = task(
+            TaskTarget::Folder("all files on my computer".into()),
+            PermissionLevel::Destructive,
+        );
         let decision = validate_task(&task, true);
         assert!(!decision.allowed);
         assert_eq!(decision.code, "unsafe_target");
@@ -119,7 +138,10 @@ mod tests {
 
     #[test]
     fn narrow_destructive_request_requires_approval() {
-        let task = task(TaskTarget::File("report.pdf".into()), PermissionLevel::Destructive);
+        let task = task(
+            TaskTarget::File("report.pdf".into()),
+            PermissionLevel::Destructive,
+        );
         let decision = validate_task(&task, false);
         assert!(!decision.allowed);
         assert_eq!(decision.code, "approval_required");

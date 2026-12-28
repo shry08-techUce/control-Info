@@ -15,6 +15,11 @@
 | Output/response engine | Partially implemented | Basic JSON/text diagnostics |
 | CLI response and context loop | Implemented | Structured response plus previous-turn context |
 | Approval-gated app/process execution | Implemented | Allowlist-only integration; real OS execution not run |
+| Task state transitions | Implemented | Valid/invalid transition unit tests pass |
+| Central execution orchestrator | Implemented | Dependency/security/partial-result logic compiled and tested |
+| Persistent task audit | Implemented | JSONL audit path implemented; real execution not run |
+| PowerShell knowledge registry | Implemented | BOM-safe command JSON test passes |
+| Configuration and Windows scripts | Implemented | Documented; Windows installation not run |
 | Task execution state | Partially implemented | Typed states exist; executor integration incomplete |
 | Audit log | Not implemented | Blocked by execution policy design |
 | Knowledge CSV integration | Not implemented | CSV files exist but are disconnected |

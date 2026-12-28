@@ -2,6 +2,7 @@ pub mod command_generator;
 pub mod command_validator;
 pub mod executor;
 pub mod intent_mapper;
+pub mod knowledge;
 pub mod models;
 pub mod permission_checker;
 
@@ -84,11 +85,47 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
     }
 
     let script = command_generator::generate_command(&powershell_task);
+    let knowledge_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("powershell")
+        .join("knowledge");
+    let required_command = match &powershell_task {
+        models::Task::LaunchApplication(_) => "Start-Process",
+        models::Task::GetSystemProcesses => "Get-Process",
+    };
+    match knowledge::validate_discovered_command(&knowledge_root, required_command) {
+        Ok(true) => {}
+        Ok(false) => {
+            return ApprovedExecutionResult {
+                accepted: false,
+                code: "command_not_in_knowledge".into(),
+                message: format!(
+                    "Required command {required_command} was not found in the PowerShell knowledge registry."
+                ),
+                execution: None,
+            };
+        }
+        Err(error) => {
+            return ApprovedExecutionResult {
+                accepted: false,
+                code: "knowledge_unavailable".into(),
+                message: error,
+                execution: None,
+            };
+        }
+    }
     let execution = executor::execute_command_with_timeout(&script, Duration::from_secs(30));
     ApprovedExecutionResult {
         accepted: execution.success,
-        code: if execution.success { "completed".into() } else { "execution_failed".into() },
-        message: if execution.success { "PowerShell operation completed.".into() } else { execution.stderr.clone() },
+        code: if execution.success {
+            "completed".into()
+        } else {
+            "execution_failed".into()
+        },
+        message: if execution.success {
+            "PowerShell operation completed.".into()
+        } else {
+            execution.stderr.clone()
+        },
         execution: Some(execution),
     }
 }
