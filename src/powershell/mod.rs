@@ -33,6 +33,22 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
     }
 
     let powershell_task = match &task.target {
+        TaskTarget::Application(application)
+            if matches!(task.intent, crate::task::TaskIntent::Close) =>
+        {
+            let application = match application_registry::application_from_id(application) {
+                Some(application) => application,
+                None => {
+                    return ApprovedExecutionResult {
+                        accepted: false,
+                        code: "application_not_allowlisted".into(),
+                        message: "This application is not in the allowlist.".into(),
+                        execution: None,
+                    };
+                }
+            };
+            models::Task::CloseApplication(application)
+        }
         TaskTarget::Application(application) => {
             let application = match application_registry::application_from_id(application) {
                 Some(application) => application,
@@ -63,6 +79,19 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
             models::Task::LaunchApplication(application)
         }
         TaskTarget::Process => models::Task::GetSystemProcesses,
+        TaskTarget::SystemResource(kind) if kind.to_lowercase().contains("cpu") => {
+            models::Task::GetCpuUsage
+        }
+        TaskTarget::SystemResource(kind) if kind.to_lowercase().contains("memory") => {
+            models::Task::GetMemoryUsage
+        }
+        TaskTarget::SystemResource(kind) if kind.to_lowercase().contains("disk") => {
+            models::Task::GetDiskUsage
+        }
+        TaskTarget::SystemResource(kind) if kind.to_lowercase().contains("network") => {
+            models::Task::GetNetworkInformation
+        }
+        TaskTarget::SystemResource(_) => models::Task::GetSystemInformation,
         _ => {
             return ApprovedExecutionResult {
                 accepted: false,
@@ -107,6 +136,12 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
     let required_command = match &powershell_task {
         models::Task::LaunchApplication(_) => "Start-Process",
         models::Task::GetSystemProcesses => "Get-Process",
+        models::Task::CloseApplication(_) => "Stop-Process",
+        models::Task::GetSystemInformation
+        | models::Task::GetCpuUsage
+        | models::Task::GetMemoryUsage
+        | models::Task::GetDiskUsage
+        | models::Task::GetNetworkInformation => "Get-CimInstance",
     };
     match knowledge::validate_discovered_command(&knowledge_root, required_command) {
         Ok(true) => {}

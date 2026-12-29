@@ -11,5 +11,14 @@ pub fn check_permission(task: &Task) -> Result<(), String> {
             // Read-only process information.
             Ok(())
         }
+        Task::CloseApplication(_) => {
+            // Closing an allowlisted application process requires validated orchestration.
+            Ok(())
+        }
+        Task::GetSystemInformation
+        | Task::GetCpuUsage
+        | Task::GetMemoryUsage
+        | Task::GetDiskUsage
+        | Task::GetNetworkInformation => Ok(()),
     }
 }

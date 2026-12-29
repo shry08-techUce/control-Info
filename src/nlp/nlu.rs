@@ -1323,6 +1323,33 @@ mod tests {
     }
 
     #[test]
+    fn close_application_is_distinct_from_launch() {
+        let result = process("close chrome");
+        assert_eq!(result.intents[0].action, IntentAction::CloseApplication);
+        assert_eq!(
+            result.intents[0].arguments[0].value.as_deref(),
+            Some("chrome")
+        );
+    }
+
+    #[test]
+    fn system_monitor_commands_are_detected() {
+        for (input, action) in [
+            ("show running processes", IntentAction::GetSystemProcesses),
+            ("check cpu usage", IntentAction::GetCPUUsage),
+            ("show memory usage", IntentAction::GetMemoryUsage),
+            ("show disk usage", IntentAction::GetDiskUsage),
+            (
+                "show network information",
+                IntentAction::GetNetworkInformation,
+            ),
+        ] {
+            let result = process(input);
+            assert_eq!(result.intents[0].action, action, "{input}");
+        }
+    }
+
+    #[test]
     fn unknown_application_does_not_get_corrected() {
         let matched = recognize_application("totallyunknownapp");
         assert_eq!(matched.kind, ApplicationMatchKind::Unknown);

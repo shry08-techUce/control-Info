@@ -18,6 +18,9 @@ Recorded commit: `3ef0bc9 v0.7.9`
 - Task state transitions pass valid and invalid transition tests
 - Security tests pass for destructive, privileged, broad-target, and invalid-path boundaries
 - NLU, context, planner, response, and orchestrator modules compile together
+- Close-app and system-monitor intent tests pass.
+- CPU, memory, disk, network, OS information, process listing, and close-application PowerShell templates are wired.
+- Normal CLI output now hides token/NLU diagnostics unless `OG_VERBOSE=true`.
 
 ## Fully implemented
 

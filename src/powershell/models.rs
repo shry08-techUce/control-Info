@@ -35,5 +35,11 @@ impl Application {
 #[derive(Debug, Clone)]
 pub enum Task {
     LaunchApplication(Application),
+    CloseApplication(Application),
     GetSystemProcesses,
+    GetSystemInformation,
+    GetCpuUsage,
+    GetMemoryUsage,
+    GetDiskUsage,
+    GetNetworkInformation,
 }

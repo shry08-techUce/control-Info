@@ -19,6 +19,9 @@
 | Central execution orchestrator | Implemented | Dependency/security/partial-result logic compiled and tested |
 | Persistent task audit | Implemented | JSONL audit path implemented; real execution not run |
 | PowerShell knowledge registry | Implemented | BOM-safe command JSON test passes |
+| Close application operations | Implemented | NLU and typed PowerShell tasks pass unit tests |
+| System monitor operations | Implemented | CPU, memory, disk, network, OS, and process intents pass unit tests |
+| Clean CLI output | Implemented | CLI startup/exit test passes; verbose diagnostics are opt-in |
 | Application registry and aliases | Implemented | Exact, alias, fuzzy, unknown, and ambiguity tests pass |
 | Open Natepad normalization | Implemented | Process-level NLU-to-plan test passes |
 | Configuration and Windows scripts | Implemented | Documented; Windows installation not run |

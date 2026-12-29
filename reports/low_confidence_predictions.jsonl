@@ -159,3 +159,8 @@
 {"timestamp": "2026-12-28T12:44:45.986719+00:00", "model_version": 1, "token": "Calculator", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
 {"timestamp": "2026-12-28T14:22:55.011932+00:00", "model_version": 1, "token": "launch", "context": "launch calculator\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
 {"timestamp": "2026-12-28T14:22:55.014836+00:00", "model_version": 1, "token": "calculator", "context": "launch calculator\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2026-12-29T12:41:38.666310+00:00", "model_version": 1, "token": "hello", "context": "hello\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2026-12-29T12:41:52.775163+00:00", "model_version": 1, "token": "open", "context": "open powershell\r\n", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2026-12-29T12:41:52.776673+00:00", "model_version": 1, "token": "powershell", "context": "open powershell\r\n", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2026-12-29T12:42:38.791571+00:00", "model_version": 1, "token": "open", "context": "open chrome\r\n", "suggested_label": "Action", "confidence": 0.3128, "threshold": 0.55}
+{"timestamp": "2026-12-29T12:42:38.792549+00:00", "model_version": 1, "token": "chrome", "context": "open chrome\r\n", "suggested_label": "Browser", "confidence": 0.2833, "threshold": 0.55}

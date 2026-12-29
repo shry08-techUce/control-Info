@@ -24,18 +24,26 @@ pub fn process_input_with_context(
 ) -> io::Result<ProcessingResult> {
     let mut tokens = tokenize_text(input);
     let classification_batch = nlp::classify_tokens_with_ml(&mut tokens, input);
-    writeln!(io::stdout().lock(), "Processed tokens: {tokens:#?}")?;
-    writeln!(
-        io::stdout().lock(),
-        "Classification results: {:#?}",
-        classification_batch.results
-    )?;
+    if std::env::var("OG_VERBOSE")
+        .is_ok_and(|value| matches!(value.to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+    {
+        writeln!(io::stdout().lock(), "Processed tokens: {tokens:#?}")?;
+        writeln!(
+            io::stdout().lock(),
+            "Classification results: {:#?}",
+            classification_batch.results
+        )?;
+    }
     let nlu = nlp::nlu::process_nlu(input, tokens.clone(), nlu_context);
-    writeln!(
-        io::stdout().lock(),
-        "NLU result: {}",
-        serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string())
-    )?;
+    if std::env::var("OG_VERBOSE")
+        .is_ok_and(|value| matches!(value.to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+    {
+        writeln!(
+            io::stdout().lock(),
+            "NLU result: {}",
+            serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string())
+        )?;
+    }
     let (plan, plan_error) = match create_plan(input, &nlu.intents) {
         Ok(plan) => (Some(plan), None),
         Err(error) => (None, Some(error)),

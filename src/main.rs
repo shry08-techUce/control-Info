@@ -22,7 +22,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if let Some(error) = result.ml_error {
             eprintln!("ML prediction issue [{}]: {}", error.code, error.message);
         }
-        println!("{}", serde_json::to_string_pretty(&result.response)?);
+        println!("OG: {}", result.response.message);
         if let Some(plan) = &result.plan {
             let approved = if plan.requires_approval {
                 print!("Approve this potentially sensitive operation? [y/N]: ");
