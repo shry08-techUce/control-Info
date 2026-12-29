@@ -1,3 +1,4 @@
+pub mod ai;
 pub mod core;
 pub mod memory;
 pub mod nlp;

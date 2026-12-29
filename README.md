@@ -32,6 +32,10 @@ Environment variables:
 - `OG_EXECUTION_TIMEOUT_MS`: PowerShell execution timeout
 - `OG_CONTEXT_TIMEOUT_MS`: temporary context lifetime
 - `OG_AUDIT_PATH`: JSONL task audit path
+- `OG_OLLAMA_ENABLED`: enable local Ollama interpretation (`true`, `false`)
+- `OG_OLLAMA_URL`: local Ollama base URL
+- `OG_OLLAMA_MODEL`: Ollama model name
+- `OG_OLLAMA_TIMEOUT_MS`: Ollama interpretation timeout
 
 ## Supported initial operations
 
@@ -64,3 +68,18 @@ Execution decisions are appended to `reports/task_audit.jsonl` unless `OG_AUDIT_
 - If Python is unavailable, OG logs the ML error and uses Rust rules.
 - If PowerShell is unavailable, execution reports a structured startup error.
 - If a target is ambiguous or unsupported, OG requests clarification and does not execute.
+- If Ollama is unavailable or malformed, OG uses Rust/Python fallbacks and does not execute uncertain operations.
+
+## Local Ollama integration
+
+The Ollama integration is opt-in:
+
+```powershell
+$env:OG_OLLAMA_ENABLED="true"
+$env:OG_OLLAMA_URL="http://localhost:11434"
+$env:OG_OLLAMA_MODEL="qwan:latest"
+$env:OG_OLLAMA_TIMEOUT_MS="30000"
+cargo run --release
+```
+
+The verified local model name is `qwan:latest` (Qwen2, 630M parameters). Ollama output is parsed as structured command interpretation only. Rust remains the authority for validation, planning, approval, and execution.

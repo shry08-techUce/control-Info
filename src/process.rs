@@ -1,3 +1,4 @@
+use crate::ai::{AiRouter, UnifiedPrediction};
 use crate::nlp;
 use crate::task::{ExecutionPlan, PlanError, create_plan};
 use crate::token::{Token, tokenize_text};
@@ -9,6 +10,7 @@ pub struct ProcessingResult {
     pub classifications: Vec<nlp::ClassificationResult>,
     pub ml_error: Option<nlp::PythonPredictionError>,
     pub nlu: nlp::nlu::NLUResult,
+    pub ai_prediction: UnifiedPrediction,
     pub plan: Option<ExecutionPlan>,
     pub plan_error: Option<PlanError>,
     pub response: crate::core::UserResponse,
@@ -35,6 +37,7 @@ pub fn process_input_with_context(
         )?;
     }
     let nlu = nlp::nlu::process_nlu(input, tokens.clone(), nlu_context);
+    let ai_prediction = AiRouter::default().interpret(input, &nlu);
     if std::env::var("OG_VERBOSE")
         .is_ok_and(|value| matches!(value.to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
     {
@@ -42,6 +45,11 @@ pub fn process_input_with_context(
             io::stdout().lock(),
             "NLU result: {}",
             serde_json::to_string_pretty(&nlu).unwrap_or_else(|_| "{}".to_string())
+        )?;
+        writeln!(
+            io::stdout().lock(),
+            "Unified AI prediction: {}",
+            serde_json::to_string_pretty(&ai_prediction).unwrap_or_else(|_| "{}".to_string())
         )?;
     }
     let (plan, plan_error) = match create_plan(input, &nlu.intents) {
@@ -61,6 +69,7 @@ pub fn process_input_with_context(
         classifications: classification_batch.results,
         ml_error: classification_batch.ml_error,
         nlu,
+        ai_prediction,
         plan,
         plan_error,
         response: crate::core::UserResponse {

@@ -1,3 +1,4 @@
+use contrl::ai::OllamaClient;
 use contrl::nlp::nlu::NLUContext;
 use contrl::process::process_input_with_context;
 use contrl::task::Orchestrator;
@@ -5,6 +6,22 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::var("OG_OLLAMA_ENABLED")
+        .is_ok_and(|value| matches!(value.to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+    {
+        match OllamaClient::from_environment() {
+            Ok(client) => match client.check_available().and_then(|_| client.check_model()) {
+                Ok(_) => println!(
+                    "OG: Local Ollama model '{}' is available.",
+                    client.config.model
+                ),
+                Err(error) => {
+                    println!("OG: Ollama unavailable; Rust/Python fallback enabled ({error}).")
+                }
+            },
+            Err(error) => println!("OG: Ollama configuration error; fallback enabled ({error})."),
+        }
+    }
     let mut context = NLUContext::default();
     loop {
         print!("OG> ");
