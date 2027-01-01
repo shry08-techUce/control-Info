@@ -20,8 +20,45 @@ export component MainWindow inherits Window {
     callback cancel-pending();
     callback dismiss-output();
 
-    // Smooth continuous angle clock for subtle drifting leaves & orbital ring pulse
+    // Smooth continuous angle clock (1 rad/s) for drifting leaves, radial burst, OG rings & stage geometry
     property <angle> t: (animation-tick() / 1s) * 57.2958deg;
+    property <float> sec: animation-tick() / 1s;
+
+    // Unified view state for the single greeting + response stage
+    property <bool> is-busy: root.status-text == "PROCESSING" || root.status-text == "EXECUTING";
+    property <bool> is-failed: root.status-text == "FAILED";
+    property <bool> is-approval: root.approval-required || root.status-text == "WAITING_FOR_APPROVAL";
+    property <bool> has-message: root.execution-output != "" || root.validation-text != "";
+    property <bool> show-stage-card: root.has-message || root.approval-required;
+    property <bool> show-idle-hello: !root.show-stage-card && root.greeting-text == "Hello";
+
+    property <color> accent-color: root.is-failed
+        ? #ff7eb6
+        : root.is-approval
+            ? #9d8cff
+            : root.is-busy
+                ? #4df5f5
+                : root.status-text == "COMPLETED"
+                    ? #6ce5e8
+                    : #b6f4f4;
+    animate accent-color { duration: 350ms; easing: ease-in-out; }
+
+    property <color> secondary-accent: root.is-failed
+        ? #ff4d94
+        : root.is-approval
+            ? #6ce5e8
+            : root.is-busy
+                ? #5170ff
+                : #7939f0;
+    animate secondary-accent { duration: 350ms; easing: ease-in-out; }
+
+    property <float> pulse-intensity: root.is-busy ? 1.0 : root.is-approval ? 0.85 : root.is-failed ? 0.9 : 0.45;
+    animate pulse-intensity { duration: 350ms; easing: ease-in-out; }
+
+    // Focal coordinates matching updated Canva layout (https://wombat-9k1wrr.my.canva.site/)
+    property <length> stage-cx: self.width * 0.582;
+    property <length> stage-cy: self.height * 0.382;
+    property <length> stage-d: min(self.width * 0.315, self.height * 0.555);
 
     Rectangle {
         x: 0;
@@ -31,299 +68,857 @@ export component MainWindow inherits Window {
         background: #170f69;
         clip: true;
 
-        // Ambient drifting leaves matching the reference Canva Lottie palette:
-        // #B6F4F4 (pale cyan), #5170FF (cornflower blue), #092082 (midnight blue), #7939F0 (vivid purple)
+        // ============================================================
+        // LAYER 1: Ambient falling / drifting leaves & petals
+        // Palette: #5170FF, #B6F4F4, #092082, #7939F0
+        // ============================================================
 
-        // Top-left pale cyan angled leaf (behind top-left rim of 3D hourglass)
+        // Top-left vivid purple maple leaf
         Image {
-            x: parent.width * 0.052 + 6px * sin(root.t * 0.55);
-            y: parent.height * 0.016 + 8px * cos(root.t * 0.45);
-            width: parent.width * 0.072;
-            height: self.width * 0.66;
-            source: @image-url("../assets/leaf-cyan.svg");
+            x: parent.width * 0.068 + 8px * sin(root.t * 0.46);
+            y: parent.height * 0.036 + 10px * cos(root.t * 0.38);
+            width: parent.width * 0.060;
+            height: self.width;
+            source: @image-url("../assets/leaf-purple.svg");
             image-fit: contain;
-            transform-rotation: 26deg + 4deg * sin(root.t * 0.5);
+            transform-rotation: -18deg + 8deg * sin(root.t * 0.42);
         }
 
-        // Top-center-left overlapping dark midnight blue maple leaf
+        // Top-edge small vivid purple maple leaf
         Image {
-            x: parent.width * 0.352 + 7px * cos(root.t * 0.42);
-            y: parent.height * 0.062 + 9px * sin(root.t * 0.38);
-            width: parent.width * 0.062;
+            x: parent.width * 0.178 + 6px * cos(root.t * 0.4);
+            y: parent.height * -0.025 + 6px * sin(root.t * 0.36);
+            width: parent.width * 0.042;
+            height: self.width;
+            source: @image-url("../assets/leaf-purple.svg");
+            image-fit: contain;
+            transform-rotation: 24deg + 6deg * cos(root.t * 0.4);
+        }
+
+        // Top-center deep midnight blue maple leaf
+        Image {
+            x: parent.width * 0.352 + 9px * cos(root.t * 0.38);
+            y: parent.height * -0.018 + 8px * sin(root.t * 0.34);
+            width: parent.width * 0.072;
             height: self.width;
             source: @image-url("../assets/leaf-navy.svg");
             image-fit: contain;
-            transform-rotation: -14deg + 6deg * sin(root.t * 0.4);
+            transform-rotation: -12deg + 7deg * sin(root.t * 0.35);
         }
 
-        // Top-center-left vivid purple maple leaf
+        // Ice cyan shard peeking above top-left of flower cluster
         Image {
-            x: parent.width * 0.392 + 5px * sin(root.t * 0.5 + 1.2rad);
-            y: parent.height * 0.088 + 7px * cos(root.t * 0.44 + 0.6rad);
+            x: parent.width * 0.184 + 5px * sin(root.t * 0.5 + 1.0rad);
+            y: parent.height * 0.312 + 7px * cos(root.t * 0.44);
+            width: parent.width * 0.046;
+            height: self.width * 0.72;
+            source: @image-url("../assets/leaf-cyan.svg");
+            image-fit: contain;
+            transform-rotation: 42deg + 6deg * sin(root.t * 0.4);
+        }
+
+        // Vivid purple maple leaf drifting near right side of Hello
+        Image {
+            x: parent.width * 0.625 + 6px * sin(root.t * 0.48 + 1.2rad);
+            y: parent.height * 0.305 + 8px * cos(root.t * 0.42 + 0.6rad);
             width: parent.width * 0.046;
             height: self.width;
             source: @image-url("../assets/leaf-purple.svg");
             image-fit: contain;
-            transform-rotation: 18deg - 5deg * cos(root.t * 0.48);
+            transform-rotation: 18deg - 7deg * cos(root.t * 0.44);
+            opacity: 0.9;
         }
 
-        // Lower-right dark midnight blue maple leaf peeking under chat bubble
+        // Subtle deep navy maple leaf drifting just beneath Hello
         Image {
-            x: parent.width * 0.745 + 6px * sin(root.t * 0.4 + 2.1rad);
-            y: parent.height * 0.742 + 6px * cos(root.t * 0.35 + 1.4rad);
+            x: parent.width * 0.542 + 5px * cos(root.t * 0.42 + 0.8rad);
+            y: parent.height * 0.432 + 6px * sin(root.t * 0.38 + 1.4rad);
+            width: parent.width * 0.048;
+            height: self.width;
+            source: @image-url("../assets/leaf-navy.svg");
+            image-fit: contain;
+            transform-rotation: -26deg + 6deg * sin(root.t * 0.36);
+            opacity: 0.88;
+        }
+
+        // Far right-mid ice cyan shard
+        Image {
+            x: parent.width * 0.935 + 8px * sin(root.t * 0.44 + 0.9rad);
+            y: parent.height * 0.625 + 10px * cos(root.t * 0.38 + 0.4rad);
+            width: parent.width * 0.068;
+            height: self.width * 0.66;
+            source: @image-url("../assets/leaf-cyan.svg");
+            image-fit: contain;
+            transform-rotation: -24deg + 5deg * sin(root.t * 0.42);
+        }
+
+        // Bottom-center-left cornflower blue teardrop petal
+        Image {
+            x: parent.width * 0.408 + 7px * cos(root.t * 0.5 + 1.1rad);
+            y: parent.height * 0.862 + 6px * sin(root.t * 0.42 + 0.5rad);
+            width: parent.width * 0.048;
+            height: self.width * 1.25;
+            source: @image-url("../assets/leaf-blue.svg");
+            image-fit: contain;
+            transform-rotation: -62deg + 7deg * sin(root.t * 0.45);
+        }
+
+        // Bottom-right-mid cornflower blue teardrop petal
+        Image {
+            x: parent.width * 0.668 + 6px * sin(root.t * 0.43 + 2.0rad);
+            y: parent.height * 0.892 + 6px * cos(root.t * 0.37);
+            width: parent.width * 0.045;
+            height: self.width * 1.25;
+            source: @image-url("../assets/leaf-blue.svg");
+            image-fit: contain;
+            transform-rotation: 36deg + 6deg * cos(root.t * 0.36);
+        }
+
+        // Bottom-right ice cyan leaf
+        Image {
+            x: parent.width * 0.722 + 7px * cos(root.t * 0.45 + 0.5rad);
+            y: parent.height * 0.922 + 5px * sin(root.t * 0.39 + 1.1rad);
             width: parent.width * 0.062;
+            height: self.width * 0.66;
+            source: @image-url("../assets/leaf-cyan.svg");
+            image-fit: contain;
+            transform-rotation: -32deg + 5deg * sin(root.t * 0.4);
+        }
+
+        // Bottom-right dark midnight blue maple leaf
+        Image {
+            x: parent.width * 0.838 + 6px * sin(root.t * 0.4 + 2.1rad);
+            y: parent.height * 0.946 + 5px * cos(root.t * 0.35 + 1.4rad);
+            width: parent.width * 0.058;
             height: self.width;
             source: @image-url("../assets/leaf-navy.svg");
             image-fit: contain;
             transform-rotation: -28deg + 5deg * sin(root.t * 0.36);
         }
 
-        // Lower-right vivid purple maple leaf peeking below right edge of chat bubble
+        // Bottom-far-right vivid purple maple leaf
         Image {
-            x: parent.width * 0.832 + 5px * cos(root.t * 0.46 + 0.8rad);
-            y: parent.height * 0.752 + 6px * sin(root.t * 0.42 + 1.7rad);
-            width: parent.width * 0.058;
+            x: parent.width * 0.916 + 6px * cos(root.t * 0.46 + 0.8rad);
+            y: parent.height * 0.898 + 6px * sin(root.t * 0.42 + 1.7rad);
+            width: parent.width * 0.054;
             height: self.width;
             source: @image-url("../assets/leaf-purple.svg");
             image-fit: contain;
-            transform-rotation: 24deg + 5deg * cos(root.t * 0.44);
+            transform-rotation: 24deg + 6deg * cos(root.t * 0.44);
         }
 
-        // Right-mid pale cyan angled leaf
+        // Continuous softly falling accent petals across the canvas
         Image {
-            x: parent.width * 0.865 + 7px * sin(root.t * 0.48 + 0.9rad);
-            y: parent.height * 0.432 + 10px * cos(root.t * 0.39 + 0.4rad);
-            width: parent.width * 0.072;
-            height: self.width * 0.66;
-            source: @image-url("../assets/leaf-cyan.svg");
-            image-fit: contain;
-            transform-rotation: -8deg + 4deg * sin(root.t * 0.42);
-        }
-
-        // Top-left 3D ribbed fluted hourglass sculpture
-        Image {
-            x: parent.width * 0.012;
-            y: parent.height * 0.042 + 3px * sin(root.t * 0.55);
-            width: parent.width * 0.31;
-            height: parent.height * 0.56;
-            source: @image-url("../assets/hourglass-og.png");
-            image-fit: contain;
-        }
-
-        // Mid-left cornflower blue teardrop petal right of hourglass waist
-        Image {
-            x: parent.width * 0.226 + 5px * cos(root.t * 0.52 + 1.1rad);
-            y: parent.height * 0.415 + 7px * sin(root.t * 0.46 + 0.5rad);
-            width: parent.width * 0.048;
-            height: self.width * 1.32;
-            source: @image-url("../assets/leaf-blue.svg");
-            image-fit: contain;
-            transform-rotation: -12deg + 6deg * sin(root.t * 0.45);
-        }
-
-        // Subtle cornflower blue leaf tucked under hourglass lower edge
-        Image {
-            x: parent.width * 0.145 + 4px * sin(root.t * 0.41 + 2.0rad);
-            y: parent.height * 0.545 + 5px * cos(root.t * 0.38);
-            width: parent.width * 0.036;
+            property <float> p: (root.sec * 0.045) - floor(root.sec * 0.045);
+            x: parent.width * 0.48 + 26px * sin(root.t * 0.55);
+            y: -60px + (parent.height + 120px) * p;
+            width: parent.width * 0.028;
             height: self.width * 1.25;
             source: @image-url("../assets/leaf-blue.svg");
             image-fit: contain;
-            transform-rotation: 52deg + 4deg * cos(root.t * 0.36);
-            opacity: 0.85;
+            transform-rotation: root.t * 0.45;
+            opacity: 0.55 * sin(p * 180deg);
         }
-
-        // Heavy condensed italic electric-blue "OG" wordmark overlapping upper-right hourglass
         Image {
-            x: parent.width * 0.168;
-            y: parent.height * 0.072;
-            width: parent.width * 0.104;
-            height: parent.height * 0.138;
-            source: @image-url("../assets/og-wordmark.png");
+            property <float> p: (root.sec * 0.036 + 0.42) - floor(root.sec * 0.036 + 0.42);
+            x: parent.width * 0.78 + 22px * cos(root.t * 0.48 + 1.2rad);
+            y: -60px + (parent.height + 120px) * p;
+            width: parent.width * 0.030;
+            height: self.width * 0.68;
+            source: @image-url("../assets/leaf-cyan.svg");
             image-fit: contain;
+            transform-rotation: -root.t * 0.38;
+            opacity: 0.52 * sin(p * 180deg);
+        }
+        Image {
+            property <float> p: (root.sec * 0.031 + 0.76) - floor(root.sec * 0.031 + 0.76);
+            x: parent.width * 0.28 + 24px * sin(root.t * 0.42 + 2.1rad);
+            y: -60px + (parent.height + 120px) * p;
+            width: parent.width * 0.032;
+            height: self.width;
+            source: @image-url("../assets/leaf-purple.svg");
+            image-fit: contain;
+            transform-rotation: root.t * 0.32;
+            opacity: 0.48 * sin(p * 180deg);
         }
 
-        // Bottom-left cluster of 3 ruffled risograph-style flowers
+        // ============================================================
+        // LAYER 2: Three-flower botanical cluster (shifted left)
+        // ============================================================
         Image {
-            x: parent.width * 0.184;
-            y: parent.height * 0.892 - self.height;
-            width: parent.width * 0.318;
+            x: parent.width * 0.052 + 3px * sin(root.t * 0.32);
+            y: parent.height * 0.822 - self.height + 3px * cos(root.t * 0.36);
+            width: parent.width * 0.322;
             height: self.width * 0.82;
             source: @image-url("../assets/flowers-cluster.png");
             image-fit: contain;
+            transform-rotation: -5deg + 1.2deg * sin(root.t * 0.34);
         }
 
-        // Right-side concentric double white rings + inner tilted square frame + neon "Hello"
+        // ============================================================
+        // LAYER 3: Wide animated white radial sunburst rays & dots
+        // Echoes Layer 5 (LBsws86pPfDrt2hX) around the Hello/response stage
+        // ============================================================
         Rectangle {
-            property <length> ring-d: min(parent.width * 0.282, parent.height * 0.50);
-            x: parent.width * 0.674 - self.width / 2;
-            y: parent.height * 0.376 - self.height / 2;
+            x: root.stage-cx - self.width / 2;
+            y: root.stage-cy - self.height / 2;
+            width: min(parent.width * 0.62, parent.height * 1.08);
+            height: self.width;
+            background: transparent;
+            transform-rotation: root.t * 0.06;
+
+            for ray in [
+                { a: -90deg, r: 0.43, len: 24px, dot: true,  ph: 0.0rad },
+                { a: -70deg, r: 0.41, len: 12px, dot: false, ph: 0.4rad },
+                { a: -50deg, r: 0.44, len: 28px, dot: true,  ph: 0.8rad },
+                { a: -26deg, r: 0.42, len: 12px, dot: false, ph: 1.2rad },
+                { a:  -4deg, r: 0.45, len: 24px, dot: true,  ph: 1.6rad },
+                { a:  16deg, r: 0.40, len: 11px, dot: false, ph: 2.0rad },
+                { a:  34deg, r: 0.44, len: 26px, dot: true,  ph: 2.4rad },
+                { a:  64deg, r: 0.42, len: 12px, dot: false, ph: 2.8rad },
+                { a:  88deg, r: 0.45, len: 22px, dot: true,  ph: 3.2rad },
+                { a: 118deg, r: 0.41, len: 12px, dot: false, ph: 3.6rad },
+                { a: 146deg, r: 0.44, len: 28px, dot: true,  ph: 4.0rad },
+                { a: 168deg, r: 0.40, len: 11px, dot: false, ph: 4.4rad },
+                { a: 186deg, r: 0.44, len: 24px, dot: true,  ph: 4.8rad },
+                { a: 212deg, r: 0.42, len: 12px, dot: false, ph: 5.2rad },
+                { a: 234deg, r: 0.45, len: 26px, dot: true,  ph: 5.6rad },
+                { a: 254deg, r: 0.41, len: 12px, dot: false, ph: 6.0rad },
+            ] : Rectangle {
+                property <float> wave: 0.5 + 0.5 * sin(root.t * 1.45 + ray.ph);
+                property <length> dist: parent.width * (ray.r + 0.03 * wave);
+                property <length> dash-w: ray.len * (0.75 + 0.35 * wave);
+                x: parent.width / 2 + dist * cos(ray.a) - dash-w / 2;
+                y: parent.height / 2 + dist * sin(ray.a) - 2.75px;
+                width: dash-w;
+                height: 5.5px;
+                border-radius: 2.75px;
+                background: root.is-failed ? #ffb6d8 : root.is-busy ? #bffefe : #ffffff;
+                transform-rotation: ray.a;
+                opacity: 0.42 + 0.56 * wave;
+                animate background { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // Companion outer dots along major sunburst spokes
+            for ang in [-90deg, -50deg, -4deg, 34deg, 146deg, 186deg, 234deg] : Rectangle {
+                property <float> wave: 0.5 + 0.5 * cos(root.t * 1.7 + ang * 2.0);
+                property <length> dist: parent.width * (0.375 + 0.028 * wave);
+                property <length> dot-d: 5.5px + 2px * wave;
+                x: parent.width / 2 + dist * cos(ang) - dot-d / 2;
+                y: parent.height / 2 + dist * sin(ang) - dot-d / 2;
+                width: dot-d;
+                height: dot-d;
+                border-radius: dot-d / 2;
+                background: root.accent-color;
+                opacity: 0.45 + 0.55 * wave;
+            }
+        }
+
+        // ============================================================
+        // LAYER 4: Unified focal stage with animated circles & squares
+        // Greeting, status, response, and approval all print here!
+        // ============================================================
+        stage := Rectangle {
+            property <length> ring-d: root.stage-d;
+            property <length> cx: self.width / 2;
+            property <length> cy: self.height / 2;
+            x: root.stage-cx - self.width / 2;
+            y: root.stage-cy - self.height / 2;
             width: ring-d;
             height: ring-d;
             background: transparent;
 
-            // Outer crisp white ring
+            // 1. Soft breathing radial aura behind the circles and squares
             Rectangle {
-                x: 0;
-                y: 0;
-                width: parent.width;
-                height: parent.height;
-                border-radius: parent.width / 2;
-                border-width: 4.5px;
-                border-color: #ffffff;
-                background: transparent;
-                opacity: 0.94 + 0.06 * sin(root.t * 1.1);
+                property <length> aura-d: parent.ring-d * (1.02 + 0.08 * sin(root.t * 1.25));
+                x: parent.cx - aura-d / 2;
+                y: parent.cy - aura-d / 2;
+                width: aura-d;
+                height: aura-d;
+                border-radius: aura-d / 2;
+                background: @radial-gradient(circle,
+                    root.secondary-accent.with-alpha(0.32 + 0.12 * root.pulse-intensity) 0%,
+                    root.accent-color.with-alpha(0.14 + 0.08 * root.pulse-intensity) 48%,
+                    #170f6900 76%);
+                opacity: 0.72 + 0.24 * sin(root.t * 1.4);
             }
 
-            // Inner crisp white ring
+            // 2. Outer breathing pulse wave circle (expands & fades cyclically)
             Rectangle {
-                x: parent.width * 0.036;
-                y: parent.height * 0.036;
-                width: parent.width * 0.928;
-                height: parent.height * 0.928;
-                border-radius: self.width / 2;
-                border-width: 3px;
-                border-color: #ffffff;
+                property <float> wave-phase: (0.5 + 0.5 * sin(root.t * 1.15 - 0.6rad));
+                property <length> wave-d: parent.ring-d * (0.94 + 0.15 * wave-phase);
+                x: parent.cx - wave-d / 2;
+                y: parent.cy - wave-d / 2;
+                width: wave-d;
+                height: wave-d;
+                border-radius: wave-d / 2;
+                border-width: 2px;
+                border-color: root.accent-color;
                 background: transparent;
-                opacity: 0.90 + 0.10 * cos(root.t * 1.1);
+                opacity: (1.0 - wave-phase) * (0.30 + 0.28 * root.pulse-intensity);
             }
 
-            // Slightly tilted crisp white square frame behind "Hello"
+            // 3. Outer crisp animated circle ring
             Rectangle {
-                property <length> sq: parent.width * 0.52;
-                x: (parent.width - sq) / 2;
-                y: (parent.height - sq) / 2;
+                property <length> outer-d: parent.ring-d * (0.985 + 0.018 * sin(root.t * 1.2));
+                x: parent.cx - outer-d / 2;
+                y: parent.cy - outer-d / 2;
+                width: outer-d;
+                height: outer-d;
+                border-radius: outer-d / 2;
+                border-width: root.is-busy ? 4.5px : 3.5px;
+                border-color: root.show-idle-hello ? #ffffffdd : root.accent-color.with-alpha(0.92);
+                background: transparent;
+                opacity: 0.80 + 0.20 * sin(root.t * 1.5);
+                animate border-color { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // 4. Inner counter-breathing circle ring
+            Rectangle {
+                property <length> inner-d: parent.ring-d * (0.91 + 0.018 * cos(root.t * 1.35));
+                x: parent.cx - inner-d / 2;
+                y: parent.cy - inner-d / 2;
+                width: inner-d;
+                height: inner-d;
+                border-radius: inner-d / 2;
+                border-width: 2.2px;
+                border-color: root.is-failed ? #ffb3d6d9 : #ffffffb8;
+                background: transparent;
+                opacity: 0.65 + 0.28 * cos(root.t * 1.3);
+                animate border-color { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // 5. Orbital glowing beads riding along the outer & inner circles
+            Rectangle {
+                property <length> r: parent.ring-d * 0.495;
+                property <length> d: 9px + 3px * sin(root.t * 2.4);
+                x: parent.cx + r * cos(root.t * 0.65) - d / 2;
+                y: parent.cy + r * sin(root.t * 0.65) - d / 2;
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                background: root.accent-color;
+                opacity: 0.78 + 0.22 * sin(root.t * 2.6);
+            }
+            Rectangle {
+                property <length> r: parent.ring-d * 0.495;
+                property <length> d: 7px + 2px * cos(root.t * 2.1);
+                x: parent.cx + r * cos(root.t * 0.65 + 2.094rad) - d / 2;
+                y: parent.cy + r * sin(root.t * 0.65 + 2.094rad) - d / 2;
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                background: #ffffff;
+                opacity: 0.68 + 0.32 * cos(root.t * 2.2);
+            }
+            Rectangle {
+                property <length> r: parent.ring-d * 0.495;
+                property <length> d: 8px;
+                x: parent.cx + r * cos(root.t * 0.65 + 4.189rad) - d / 2;
+                y: parent.cy + r * sin(root.t * 0.65 + 4.189rad) - d / 2;
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                background: root.secondary-accent;
+                opacity: 0.78 + 0.22 * sin(root.t * 2.0 + 1.0rad);
+            }
+            // Reverse-orbiting inner beads
+            Rectangle {
+                property <length> r: parent.ring-d * 0.455;
+                property <length> d: 6px;
+                x: parent.cx + r * cos(-root.t * 0.85 + 0.8rad) - d / 2;
+                y: parent.cy + r * sin(-root.t * 0.85 + 0.8rad) - d / 2;
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                background: #ffffff;
+                opacity: 0.7 + 0.3 * sin(root.t * 2.8);
+            }
+            Rectangle {
+                property <length> r: parent.ring-d * 0.455;
+                property <length> d: 6px;
+                x: parent.cx + r * cos(-root.t * 0.85 + 3.94rad) - d / 2;
+                y: parent.cy + r * sin(-root.t * 0.85 + 3.94rad) - d / 2;
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                background: root.accent-color;
+                opacity: 0.6 + 0.35 * cos(root.t * 2.3);
+            }
+
+            // 6. Rotating outer background diamond square (clockwise spin + breathing)
+            Rectangle {
+                property <length> sq: parent.ring-d * (0.645 + 0.032 * sin(root.t * 1.1));
+                x: parent.cx - sq / 2;
+                y: parent.cy - sq / 2;
                 width: sq;
                 height: sq;
-                border-width: 3.5px;
-                border-color: #ffffff;
+                border-radius: 20px;
+                border-width: 2.5px;
+                border-color: root.secondary-accent.with-alpha(0.75);
+                background: root.secondary-accent.with-alpha(0.08 + 0.06 * sin(root.t * 1.3));
+                transform-rotation: 45deg + root.t * 0.22;
+                opacity: 0.62 + 0.30 * sin(root.t * 1.05);
+            }
+
+            // 7. Counter-rotating accent square behind the text frame
+            Rectangle {
+                property <length> sq: parent.ring-d * (0.615 + 0.025 * cos(root.t * 0.95));
+                x: parent.cx - sq / 2;
+                y: parent.cy - sq / 2;
+                width: sq;
+                height: sq;
+                border-radius: 16px;
+                border-width: 2px;
+                border-color: root.accent-color.with-alpha(0.68);
                 background: transparent;
-                transform-rotation: 1.5deg + 0.8deg * sin(root.t * 0.65);
+                transform-rotation: 16deg - root.t * 0.16;
+                opacity: 0.56 + 0.32 * cos(root.t * 1.15);
             }
 
-            // Subtle white spark dots echoing the Canva looping frame animation
+            // 8. Primary crisp animated square frame directly framing the greeting / response text
             Rectangle {
-                x: parent.width * 0.382;
-                y: parent.height * 0.352;
-                width: 6px;
-                height: 6px;
-                border-radius: 3px;
-                background: #ffffff;
-                opacity: 0.6 + 0.4 * sin(root.t * 2.2);
-            }
-            Rectangle {
-                x: parent.width * 0.405;
-                y: parent.height * 0.376;
-                width: 4.5px;
-                height: 4.5px;
-                border-radius: 2.25px;
-                background: #ffffff;
-                opacity: 0.5 + 0.5 * cos(root.t * 2.4);
-            }
-            Rectangle {
-                x: parent.width * 0.362;
-                y: parent.height * 0.398;
-                width: 3.5px;
-                height: 3.5px;
-                border-radius: 1.75px;
-                background: #ffffff;
-                opacity: 0.4 + 0.5 * sin(root.t * 1.9 + 1.0rad);
+                property <length> sq: parent.ring-d * ((root.show-stage-card ? 0.66 : 0.545) + 0.015 * sin(root.t * 1.3));
+                x: parent.cx - sq / 2;
+                y: parent.cy - sq / 2;
+                width: sq;
+                height: sq;
+                border-radius: root.show-stage-card ? 24px : 10px;
+                border-width: root.show-stage-card ? 2.5px : 3.2px;
+                border-color: root.show-stage-card ? root.accent-color : #ffffff;
+                background: root.show-stage-card ? #0f094ae8 : #170f6928;
+                transform-rotation: root.show-stage-card
+                    ? 1.2deg * sin(root.t * 0.7)
+                    : 2.0deg + 3.2deg * sin(root.t * 0.75);
+                animate border-radius, background, border-color, border-width {
+                    duration: 320ms;
+                    easing: ease-in-out;
+                }
             }
 
-            // Cornflower drifting petal intersecting the lower-left arc of the rings
-            Image {
-                x: parent.width * 0.05 + 4px * sin(root.t * 0.6 + 0.3rad);
-                y: parent.height * 0.68 + 6px * cos(root.t * 0.5);
-                width: parent.width * 0.145;
-                height: self.width * 1.3;
-                source: @image-url("../assets/leaf-blue.svg");
-                image-fit: contain;
-                transform-rotation: -26deg + 6deg * sin(root.t * 0.48);
-                opacity: 0.92;
+            // Top & bottom subtle white ripple bars echoing the Canva center swirl strokes
+            for bar in [
+                { dx: -16px, dy: -0.32, h: 34px, rot: -14deg, ph: 0.0rad },
+                { dx:   0px, dy: -0.35, h: 46px, rot:   2deg, ph: 0.6rad },
+                { dx:  16px, dy: -0.32, h: 30px, rot:  18deg, ph: 1.2rad },
+                { dx: -16px, dy:  0.32, h: 32px, rot:  14deg, ph: 0.4rad },
+                { dx:   0px, dy:  0.35, h: 44px, rot:  -2deg, ph: 1.0rad },
+                { dx:  16px, dy:  0.32, h: 28px, rot: -18deg, ph: 1.6rad },
+            ] : Rectangle {
+                visible: root.show-idle-hello;
+                property <float> pulse: 0.5 + 0.5 * sin(root.t * 1.9 + bar.ph);
+                x: parent.cx + bar.dx - 2px;
+                y: parent.cy + parent.ring-d * bar.dy - (bar.h * (0.72 + 0.32 * pulse)) / 2;
+                width: 4px;
+                height: bar.h * (0.72 + 0.32 * pulse);
+                border-radius: 2px;
+                background: #ffffff;
+                transform-rotation: bar.rot + 4deg * sin(root.t * 1.1 + bar.ph);
+                opacity: 0.45 + 0.48 * pulse;
             }
 
-            // Neon "Hello" PNG at idle for authentic triple-bloom Canva brush script
-            if root.greeting-text == "Hello" : Image {
-                x: parent.width * -0.11;
-                y: parent.height * 0.255;
-                width: parent.width * 1.22;
-                height: parent.height * 0.50;
+            // === SINGLE UNIFIED TEXT PLACE (Upright, centered inside the animated circle & squares) ===
+
+            // A) Pure idle neon "Hello" brush script
+            if root.show-idle-hello : Image {
+                x: parent.width * -0.06;
+                y: parent.height * 0.255 + 3px * sin(root.t * 1.15);
+                width: parent.width * 1.12;
+                height: parent.height * 0.49;
                 source: @image-url("../assets/hello-neon.png");
                 image-fit: contain;
             }
 
-            // Dynamic glowing status greeting while active / processing / completed / failed
-            if root.greeting-text != "Hello" : Rectangle {
-                x: parent.width * -0.14;
-                y: parent.height * 0.26;
-                width: parent.width * 1.28;
-                height: parent.height * 0.48;
+            // B) Active greeting / processing state (no response body yet)
+            if !root.show-stage-card && !root.show-idle-hello : Rectangle {
+                property <length> content-w: parent.ring-d * 0.60;
+                property <length> content-h: parent.ring-d * 0.54;
+                x: parent.cx - content-w / 2;
+                y: parent.cy - content-h / 2;
+                width: content-w;
+                height: content-h;
                 background: transparent;
 
-                Text {
-                    x: 0;
-                    y: 2px;
-                    width: parent.width;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    text: root.greeting-text;
-                    color: root.status-text == "FAILED" ? #ff94c8 : #4df5f5;
-                    font-family: "Brush Script MT";
-                    font-size: 30px;
-                    wrap: word-wrap;
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 12px;
+                    padding: 10px;
+
+                    HorizontalLayout {
+                        alignment: center;
+
+                        Rectangle {
+                            width: max(108px, active-status-txt.preferred-width + 26px);
+                            height: 22px;
+                            border-radius: 11px;
+                            background: root.is-failed ? #3a1252d9 : #102a6ed9;
+                            border-width: 1px;
+                            border-color: root.accent-color.with-alpha(0.75);
+
+                            active-status-txt := Text {
+                                width: parent.width;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                horizontal-alignment: center;
+                                text: root.status-text;
+                                color: root.is-failed ? #ffd3ea : #bafafa;
+                                font-family: "Segoe UI";
+                                font-size: 10px;
+                                font-weight: 700;
+                                letter-spacing: 1.8px;
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        height: active-greeting-txt.preferred-height + 8px;
+                        background: transparent;
+
+                        Text {
+                            x: 0;
+                            y: 2px;
+                            width: parent.width;
+                            height: parent.height;
+                            vertical-alignment: center;
+                            horizontal-alignment: center;
+                            text: root.greeting-text;
+                            color: root.accent-color.with-alpha(0.7);
+                            font-family: "Segoe UI";
+                            font-size: 23px;
+                            font-weight: 700;
+                            wrap: word-wrap;
+                        }
+
+                        active-greeting-txt := Text {
+                            x: 0;
+                            y: 0;
+                            width: parent.width;
+                            height: parent.height;
+                            vertical-alignment: center;
+                            horizontal-alignment: center;
+                            text: root.greeting-text;
+                            color: #f7fefe;
+                            font-family: "Segoe UI";
+                            font-size: 23px;
+                            font-weight: 700;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    if root.is-busy : HorizontalLayout {
+                        alignment: center;
+                        spacing: 8px;
+
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: root.accent-color;
+                            opacity: 0.3 + 0.7 * (0.5 + 0.5 * sin(root.t * 5.0));
+                        }
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: root.accent-color;
+                            opacity: 0.3 + 0.7 * (0.5 + 0.5 * sin(root.t * 5.0 - 1.2rad));
+                        }
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: root.accent-color;
+                            opacity: 0.3 + 0.7 * (0.5 + 0.5 * sin(root.t * 5.0 - 2.4rad));
+                        }
+                    }
                 }
-                Text {
-                    x: 0;
-                    y: 0;
-                    width: parent.width;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    text: root.greeting-text;
-                    color: #f7fefe;
-                    font-family: "Brush Script MT";
-                    font-size: 30px;
-                    wrap: word-wrap;
+            }
+
+            // C) Unified Greeting + Response Message / Approval card inside the SAME focal place
+            if root.show-stage-card : Rectangle {
+                property <length> card-w: parent.ring-d * 0.635;
+                property <length> card-h: parent.ring-d * 0.635;
+                x: parent.cx - card-w / 2;
+                y: parent.cy - card-h / 2;
+                width: card-w;
+                height: card-h;
+                border-radius: 20px;
+                background: transparent;
+                clip: true;
+
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 8px;
+
+                    HorizontalLayout {
+                        height: 28px;
+                        spacing: 8px;
+
+                        VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                width: 9px;
+                                height: 9px;
+                                border-radius: 4.5px;
+                                background: root.accent-color;
+                                opacity: 0.7 + 0.3 * sin(root.t * 2.5);
+                            }
+                        }
+
+                        Text {
+                            horizontal-stretch: 1;
+                            vertical-alignment: center;
+                            text: root.greeting-text;
+                            color: root.is-failed ? #ffd3ea : #eaffff;
+                            font-family: "Segoe UI";
+                            font-size: 13.5px;
+                            font-weight: 700;
+                            overflow: elide;
+                        }
+
+                        if !root.approval-required : VerticalLayout {
+                            alignment: center;
+
+                            Rectangle {
+                                width: 24px;
+                                height: 24px;
+                                border-radius: 12px;
+                                background: close-touch.has-hover ? #ffffff26 : #ffffff10;
+
+                                Text {
+                                    width: parent.width;
+                                    height: parent.height;
+                                    vertical-alignment: center;
+                                    horizontal-alignment: center;
+                                    text: "\u{00d7}";
+                                    color: root.is-failed ? #ffd3ea : #9ceeee;
+                                    font-size: 17px;
+                                }
+
+                                close-touch := TouchArea {
+                                    mouse-cursor: pointer;
+                                    clicked => {
+                                        root.dismiss-output();
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        height: 1px;
+                        background: root.accent-color.with-alpha(0.38);
+                    }
+
+                    flick := Flickable {
+                        vertical-stretch: 1;
+                        content-width: self.width;
+                        content-height: max(self.height, body-layout.preferred-height);
+
+                        body-layout := VerticalLayout {
+                            width: flick.width;
+                            spacing: 8px;
+                            alignment: start;
+
+                            if !root.approval-required : Text {
+                                text: root.execution-output != "" ? root.execution-output : root.validation-text;
+                                color: root.is-failed ? #ffd8ec : #dcffff;
+                                font-family: "Segoe UI";
+                                font-size: 13px;
+                                wrap: word-wrap;
+                            }
+
+                            if !root.approval-required
+                                && root.execution-output != ""
+                                && root.validation-text != ""
+                                && root.validation-text != root.execution-output : Text {
+                                text: root.validation-text;
+                                color: root.is-failed ? #ffa8d0 : #9feaea;
+                                font-family: "Segoe UI";
+                                font-size: 11.5px;
+                                wrap: word-wrap;
+                            }
+
+                            if root.approval-required : Text {
+                                text: root.approval-summary != "" ? root.approval-summary : root.validation-text;
+                                color: #e8ffff;
+                                font-family: "Segoe UI";
+                                font-size: 12.5px;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+
+                    if !root.approval-required : HorizontalLayout {
+                        height: 20px;
+                        alignment: start;
+
+                        Rectangle {
+                            width: max(68px, foot-status.preferred-width + 18px);
+                            height: 19px;
+                            border-radius: 9.5px;
+                            background: root.is-failed ? #3a1252cc : #102a6ecc;
+                            border-width: 1px;
+                            border-color: root.accent-color.with-alpha(0.5);
+
+                            foot-status := Text {
+                                width: parent.width;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                horizontal-alignment: center;
+                                text: root.status-text;
+                                color: root.is-failed ? #ffd3ea : #bafafa;
+                                font-family: "Segoe UI";
+                                font-size: 9px;
+                                font-weight: 700;
+                                letter-spacing: 1.4px;
+                            }
+                        }
+                    }
+
+                    if root.approval-required : HorizontalLayout {
+                        height: 36px;
+                        spacing: 10px;
+                        alignment: center;
+
+                        Rectangle {
+                            width: 82px;
+                            height: 34px;
+                            border-radius: 17px;
+                            background: cancel-touch.has-hover ? #362e88 : #231c6e;
+                            border-width: 1px;
+                            border-color: #93a7f577;
+
+                            Text {
+                                width: parent.width;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                horizontal-alignment: center;
+                                text: "Cancel";
+                                color: #e5edff;
+                                font-family: "Segoe UI";
+                                font-size: 12.5px;
+                                font-weight: 600;
+                            }
+
+                            cancel-touch := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    root.cancel-pending();
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            width: 82px;
+                            height: 34px;
+                            border-radius: 17px;
+                            background: approve-touch.has-hover ? #2f7aff : #1b66ff;
+
+                            Text {
+                                width: parent.width;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                horizontal-alignment: center;
+                                text: "Approve";
+                                color: #ffffff;
+                                font-family: "Segoe UI";
+                                font-size: 12.5px;
+                                font-weight: 700;
+                            }
+
+                            approve-touch := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    root.approve-pending();
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        // Subtle status pill beneath the ring ONLY when active (keeps idle view 100% pure)
-        if root.status-text != "IDLE" : Rectangle {
-            x: parent.width * 0.674 - self.width / 2;
-            y: parent.height * 0.618 - self.height / 2;
-            width: max(124px, status-label.preferred-width + 28px);
-            height: 24px;
-            border-radius: 12px;
-            background: root.status-text == "FAILED"
-                ? #3a1252d9
-                : root.status-text == "WAITING_FOR_APPROVAL"
-                    ? #263196e0
-                    : #102a6ed9;
-            border-width: 1px;
-            border-color: root.status-text == "FAILED" ? #ff7eb6 : #4df5f5aa;
-
-            status-label := Text {
-                width: parent.width;
-                height: parent.height;
-                vertical-alignment: center;
-                horizontal-alignment: center;
-                text: root.status-text;
-                color: root.status-text == "FAILED" ? #ffd3ea : #bafafa;
-                font-family: "Segoe UI";
-                font-size: 10px;
-                font-weight: 700;
-                letter-spacing: 1.8px;
-            }
-        }
-
-        // Aqua-turquoise speech bubble command bar overlapping bottom-right flower cluster
+        // ============================================================
+        // LAYER 5: Top-left OG wordmark over animated 3-white-ring motif
+        // Replaces the old 3D hourglass, matching updated Canva design
+        // ============================================================
         Rectangle {
-            x: parent.width * 0.376;
-            y: parent.height * 0.648;
-            width: parent.width * 0.542;
-            height: clamp(parent.height * 0.140, 82px, 114px);
+            property <length> badge-w: min(parent.width * 0.175, parent.height * 0.31);
+            property <length> ring-sz: badge-w * 0.35;
+            property <length> cx: self.width / 2;
+            property <length> cy: self.height / 2;
+            x: parent.width * 0.068;
+            y: parent.height * 0.125;
+            width: badge-w;
+            height: badge-w * 0.62;
+            background: transparent;
+
+            // Left white ring (animated horizontal drift & breathing)
+            Rectangle {
+                property <length> d: parent.ring-sz * (1.0 + 0.05 * sin(root.t * 1.1));
+                x: parent.cx - parent.ring-sz * 0.88 - d / 2 + 5px * sin(root.t * 0.85);
+                y: parent.cy - d / 2 + 4px * cos(root.t * 0.72);
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                border-width: 5.5px;
+                border-color: root.is-failed ? #ffb6d8 : #ffffff;
+                background: transparent;
+                opacity: 0.84 + 0.16 * sin(root.t * 1.3);
+                animate border-color { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // Center white ring (counter-phase breathing)
+            Rectangle {
+                property <length> d: parent.ring-sz * (1.0 + 0.06 * cos(root.t * 1.25));
+                x: parent.cx - d / 2;
+                y: parent.cy - d / 2 - 4px * sin(root.t * 0.8);
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                border-width: 5.5px;
+                border-color: root.is-busy ? #bffefe : root.is-failed ? #ffb6d8 : #ffffff;
+                background: transparent;
+                opacity: 0.86 + 0.14 * cos(root.t * 1.35);
+                animate border-color { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // Right white ring (mirror drift & breathing)
+            Rectangle {
+                property <length> d: parent.ring-sz * (1.0 + 0.05 * sin(root.t * 1.1 + 1.4rad));
+                x: parent.cx + parent.ring-sz * 0.88 - d / 2 - 5px * sin(root.t * 0.85);
+                y: parent.cy - d / 2 + 4px * sin(root.t * 0.72);
+                width: d;
+                height: d;
+                border-radius: d / 2;
+                border-width: 5.5px;
+                border-color: root.is-failed ? #ffb6d8 : #ffffff;
+                background: transparent;
+                opacity: 0.84 + 0.16 * sin(root.t * 1.3 + 1.0rad);
+                animate border-color { duration: 350ms; easing: ease-in-out; }
+            }
+
+            // Vivid electric-blue heavy italic "OG" wordmark centered over the 3 rings
+            Image {
+                x: parent.cx - self.width / 2;
+                y: parent.cy - self.height / 2 + 2px * sin(root.t * 0.9) + 4px;
+                width: parent.width * 0.62;
+                height: parent.height * 0.84;
+                source: @image-url("../assets/og-wordmark.png");
+                image-fit: contain;
+            }
+        }
+
+        // ============================================================
+        // LAYER 6: Centered aqua-turquoise speech bubble command bar
+        // Positioned at x: 20.4%, y: 70.9%, w: 54.8% (matching Canva)
+        // ============================================================
+        Rectangle {
+            x: parent.width * 0.204;
+            y: parent.height * 0.709;
+            width: parent.width * 0.548;
+            height: clamp(parent.height * 0.152, 82px, 110px);
             background: transparent;
 
             Image {
@@ -370,7 +965,7 @@ export component MainWindow inherits Window {
             // Circular royal-blue up-arrow submit button inside right rounded end
             Rectangle {
                 property <length> btn-d: parent.height * 0.68;
-                x: parent.width - btn-d - parent.height * 0.19;
+                x: parent.width - btn-d - parent.height * 0.18;
                 y: (parent.height - btn-d) / 2;
                 width: btn-d;
                 height: btn-d;
@@ -404,148 +999,6 @@ export component MainWindow inherits Window {
                     mouse-cursor: pointer;
                     clicked => {
                         root.submit-command(root.command-text);
-                    }
-                }
-            }
-        }
-
-        // Clean translucent dark-indigo response / validation toast bar below speech bubble
-        if !root.approval-required && (root.execution-output != "" || root.validation-text != "") : Rectangle {
-            x: parent.width * 0.396;
-            y: parent.height * 0.812;
-            width: parent.width * 0.518;
-            height: clamp(parent.height * 0.115, 58px, 108px);
-            border-radius: 18px;
-            background: #0e084de8;
-            border-width: 1.5px;
-            border-color: root.status-text == "FAILED" ? #ff7eb6aa : #4df5f599;
-
-            Flickable {
-                x: 18px;
-                y: 8px;
-                width: parent.width - 54px;
-                height: parent.height - 16px;
-                content-height: max(self.height, out-txt.preferred-height);
-
-                out-txt := Text {
-                    width: parent.width;
-                    text: root.execution-output != "" ? root.execution-output : root.validation-text;
-                    color: root.status-text == "FAILED" ? #ffd6ea : #dcffff;
-                    font-family: "Segoe UI";
-                    font-size: 13px;
-                    wrap: word-wrap;
-                }
-            }
-
-            // Dismiss button
-            Rectangle {
-                x: parent.width - 34px;
-                y: 8px;
-                width: 24px;
-                height: 24px;
-                border-radius: 12px;
-                background: close-touch.has-hover ? #ffffff22 : transparent;
-
-                Text {
-                    width: parent.width;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    text: "\u{00d7}";
-                    color: #9ceeee;
-                    font-size: 18px;
-                }
-
-                close-touch := TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => {
-                        root.dismiss-output();
-                    }
-                }
-            }
-        }
-
-        // Explicit Approval Panel when a task plan requires user confirmation
-        if root.approval-required : Rectangle {
-            x: parent.width * 0.396;
-            y: parent.height * 0.804;
-            width: parent.width * 0.518;
-            height: clamp(parent.height * 0.145, 86px, 114px);
-            border-radius: 18px;
-            background: #100b58f2;
-            border-width: 1.5px;
-            border-color: #6ce5e8;
-
-            Text {
-                x: 18px;
-                y: 12px;
-                width: parent.width - 216px;
-                height: parent.height - 24px;
-                vertical-alignment: center;
-                text: root.approval-summary != "" ? root.approval-summary : root.validation-text;
-                color: #e8ffff;
-                font-family: "Segoe UI";
-                font-size: 13px;
-                wrap: word-wrap;
-                overflow: elide;
-            }
-
-            // Cancel button
-            Rectangle {
-                x: parent.width - 188px;
-                y: (parent.height - 38px) / 2;
-                width: 82px;
-                height: 38px;
-                border-radius: 19px;
-                background: cancel-touch.has-hover ? #362e88 : #231c6e;
-                border-width: 1px;
-                border-color: #93a7f566;
-
-                Text {
-                    width: parent.width;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    text: "Cancel";
-                    color: #e5edff;
-                    font-family: "Segoe UI";
-                    font-size: 13px;
-                    font-weight: 600;
-                }
-
-                cancel-touch := TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => {
-                        root.cancel-pending();
-                    }
-                }
-            }
-
-            // Approve button
-            Rectangle {
-                x: parent.width - 96px;
-                y: (parent.height - 38px) / 2;
-                width: 82px;
-                height: 38px;
-                border-radius: 19px;
-                background: approve-touch.has-hover ? #2f7aff : #1b66ff;
-
-                Text {
-                    width: parent.width;
-                    height: parent.height;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    text: "Approve";
-                    color: #ffffff;
-                    font-family: "Segoe UI";
-                    font-size: 13px;
-                    font-weight: 700;
-                }
-
-                approve-touch := TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => {
-                        root.approve-pending();
                     }
                 }
             }

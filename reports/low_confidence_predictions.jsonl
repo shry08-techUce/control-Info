@@ -885,3 +885,24 @@
 {"timestamp": "2027-01-01T09:14:33.234912+00:00", "model_version": 1, "token": "chrome", "context": "open chrome", "suggested_label": "Browser", "confidence": 0.2833, "threshold": 0.55}
 {"timestamp": "2027-01-01T09:15:00.839464+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
 {"timestamp": "2027-01-01T09:15:00.845179+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:19:35.331114+00:00", "model_version": 1, "token": "open", "context": "open brave", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:19:35.337303+00:00", "model_version": 1, "token": "brave", "context": "open brave", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:15.571743+00:00", "model_version": 1, "token": "open", "context": "open brave\r\n", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:15.573361+00:00", "model_version": 1, "token": "brave", "context": "open brave\r\n", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:33.544817+00:00", "model_version": 1, "token": "show", "context": "show date", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:33.547553+00:00", "model_version": 1, "token": "date", "context": "show date", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:39.894276+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:39.895552+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:56.134977+00:00", "model_version": 1, "token": "show", "context": "show time\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:23:56.137117+00:00", "model_version": 1, "token": "time", "context": "show time\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:39:53.866541+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:39:53.868182+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:40:58.318915+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:40:58.319977+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:41:13.162618+00:00", "model_version": 1, "token": "what", "context": "what is 2+2", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:41:13.163613+00:00", "model_version": 1, "token": "is", "context": "what is 2+2", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:41:13.164478+00:00", "model_version": 1, "token": "2", "context": "what is 2+2", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:41:13.165391+00:00", "model_version": 1, "token": "+", "context": "what is 2+2", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:41:13.166169+00:00", "model_version": 1, "token": "2", "context": "what is 2+2", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:54:43.837043+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T13:54:43.842034+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
