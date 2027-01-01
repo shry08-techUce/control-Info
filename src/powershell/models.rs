@@ -6,6 +6,7 @@ pub enum Application {
     Chrome,
     Firefox,
     Edge,
+    Krita,
 }
 
 impl Application {
@@ -17,6 +18,7 @@ impl Application {
             Self::Chrome => "chrome",
             Self::Firefox => "firefox",
             Self::Edge => "edge",
+            Self::Krita => "krita",
         }
     }
 
@@ -28,6 +30,7 @@ impl Application {
             Self::Chrome => "chrome.exe",
             Self::Firefox => "firefox.exe",
             Self::Edge => "msedge.exe",
+            Self::Krita => "krita.exe",
         }
     }
 }
@@ -42,4 +45,5 @@ pub enum Task {
     GetMemoryUsage,
     GetDiskUsage,
     GetNetworkInformation,
+    GetSystemTime,
 }

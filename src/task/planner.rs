@@ -46,6 +46,7 @@ fn action_to_intent(action: &IntentAction) -> TaskIntent {
         | IntentAction::GetMemoryUsage
         | IntentAction::GetDiskUsage
         | IntentAction::GetNetworkInformation
+        | IntentAction::GetSystemTime
         | IntentAction::GetSystemInformation => TaskIntent::Monitor,
         IntentAction::CancelAction => TaskIntent::Cancel,
         IntentAction::StopTask => TaskIntent::Cancel,
@@ -96,9 +97,8 @@ fn target(action: &IntentAction, arguments: &[IntentArgument]) -> TaskTarget {
         IntentAction::GetCPUUsage
         | IntentAction::GetMemoryUsage
         | IntentAction::GetDiskUsage
-        | IntentAction::GetNetworkInformation => {
-            TaskTarget::SystemResource(action.as_str().to_string())
-        }
+        | IntentAction::GetNetworkInformation
+        | IntentAction::GetSystemTime => TaskTarget::SystemResource(action.as_str().to_string()),
         _ => TaskTarget::Unknown,
     }
 }
@@ -164,6 +164,7 @@ pub fn create_plan(
                 | IntentAction::GetMemoryUsage
                 | IntentAction::GetDiskUsage
                 | IntentAction::GetNetworkInformation
+                | IntentAction::GetSystemTime
         ) {
             PermissionLevel::ReadOnly
         } else {

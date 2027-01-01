@@ -8,7 +8,8 @@ pub fn validate_command(task: &Task) -> Result<(), String> {
             | Application::Paint
             | Application::Chrome
             | Application::Firefox
-            | Application::Edge => Ok(()),
+            | Application::Edge
+            | Application::Krita => Ok(()),
         },
 
         Task::GetSystemProcesses => Ok(()),
@@ -18,12 +19,14 @@ pub fn validate_command(task: &Task) -> Result<(), String> {
             | Application::Paint
             | Application::Chrome
             | Application::Firefox
-            | Application::Edge => Ok(()),
+            | Application::Edge
+            | Application::Krita => Ok(()),
         },
         Task::GetSystemInformation
         | Task::GetCpuUsage
         | Task::GetMemoryUsage
         | Task::GetDiskUsage
         | Task::GetNetworkInformation => Ok(()),
+        Task::GetSystemTime => Ok(()),
     }
 }

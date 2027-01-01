@@ -48,6 +48,7 @@ pub enum IntentAction {
     GetMemoryUsage,
     GetDiskUsage,
     GetNetworkInformation,
+    GetSystemTime,
     AskQuestion,
     ExplainTopic,
     SummarizeContent,
@@ -87,7 +88,8 @@ impl IntentAction {
             | Self::GetCPUUsage
             | Self::GetMemoryUsage
             | Self::GetDiskUsage
-            | Self::GetNetworkInformation => IntentType::System,
+            | Self::GetNetworkInformation
+            | Self::GetSystemTime => IntentType::System,
             Self::AskQuestion
             | Self::ExplainTopic
             | Self::SummarizeContent
@@ -128,6 +130,7 @@ impl IntentAction {
             Self::GetMemoryUsage => "GetMemoryUsage",
             Self::GetDiskUsage => "GetDiskUsage",
             Self::GetNetworkInformation => "GetNetworkInformation",
+            Self::GetSystemTime => "GetSystemTime",
             Self::AskQuestion => "AskQuestion",
             Self::ExplainTopic => "ExplainTopic",
             Self::SummarizeContent => "SummarizeContent",
@@ -460,6 +463,20 @@ fn is_negated(clause: &str) -> bool {
 
 fn find_action(text: &str) -> IntentAction {
     let lower = text.to_lowercase();
+    let normalized = lower
+        .trim()
+        .trim_matches(|character: char| character.is_ascii_punctuation());
+    if matches!(
+        normalized,
+        "time"
+            | "show time"
+            | "current time"
+            | "what time is it"
+            | "what's the time"
+            | "tell me the time"
+    ) {
+        return IntentAction::GetSystemTime;
+    }
     let first = lower
         .split_whitespace()
         .map(|word| word.trim_matches(|ch: char| ch.is_ascii_punctuation()))
@@ -1339,6 +1356,10 @@ mod tests {
             ("check cpu usage", IntentAction::GetCPUUsage),
             ("show memory usage", IntentAction::GetMemoryUsage),
             ("show disk usage", IntentAction::GetDiskUsage),
+            ("time", IntentAction::GetSystemTime),
+            ("show time", IntentAction::GetSystemTime),
+            ("current time", IntentAction::GetSystemTime),
+            ("what time is it", IntentAction::GetSystemTime),
             (
                 "show network information",
                 IntentAction::GetNetworkInformation,

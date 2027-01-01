@@ -10,6 +10,7 @@ pub fn generate_command(task: &Task) -> String {
                 Application::Chrome => "chrome.exe",
                 Application::Firefox => "firefox.exe",
                 Application::Edge => "msedge.exe",
+                Application::Krita => "krita.exe",
             };
             format!("Start-Process -FilePath '{}'", executable)
         }
@@ -24,6 +25,7 @@ pub fn generate_command(task: &Task) -> String {
                 Application::Chrome => "chrome",
                 Application::Firefox => "firefox",
                 Application::Edge => "msedge",
+                Application::Krita => "krita",
             };
             format!("Get-Process -Name '{}' -ErrorAction Stop | Stop-Process -Force", process_name)
         }
@@ -42,13 +44,21 @@ pub fn generate_command(task: &Task) -> String {
         Task::GetNetworkInformation => {
             "Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object {$_.IPAddress -ne '127.0.0.1'} | Select-Object InterfaceAlias,IPAddress | Format-Table -AutoSize".to_string()
         }
+        Task::GetSystemTime => "Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'".to_string(),
     }
 }
 
 pub fn generate_launch_command(app: &Application, arguments: &[&str]) -> String {
+    if matches!(app, Application::Krita) {
+        return krita_launch_command();
+    }
     let executable = app.executable();
     if arguments.is_empty() {
-        format!("Start-Process -FilePath '{}'", executable)
+        format!(
+            "$process = Start-Process -FilePath '{}' -PassThru -ErrorAction Stop; Write-Output ('Started {} (PID ' + $process.Id + ')'); exit 0",
+            executable,
+            app.id()
+        )
     } else {
         let argument_list = arguments
             .iter()
@@ -56,8 +66,32 @@ pub fn generate_launch_command(app: &Application, arguments: &[&str]) -> String 
             .collect::<Vec<_>>()
             .join(", ");
         format!(
-            "Start-Process -FilePath '{}' -ArgumentList @({})",
-            executable, argument_list
+            "$process = Start-Process -FilePath '{}' -ArgumentList @({}) -PassThru -ErrorAction Stop; Write-Output ('Started {} (PID ' + $process.Id + ')'); exit 0",
+            executable,
+            argument_list,
+            app.id()
         )
+    }
+}
+
+fn krita_launch_command() -> String {
+    r#"$ErrorActionPreference = 'Stop'; $exe = 'krita.exe'; $candidates = @(); $command = Get-Command -Name $exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if ($command) { $candidates += $command.Source }; $uninstallRoots = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'); $installLocations = Get-ItemProperty -Path $uninstallRoots -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '(?i)^Krita' } | Select-Object -ExpandProperty InstallLocation; foreach ($location in $installLocations) { if ($location) { $candidates += (Join-Path $location 'bin\krita.exe'); $candidates += (Join-Path $location 'krita.exe') } }; $resolved = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1; if (-not $resolved) { throw 'Krita is not installed or its executable could not be found through PATH or Windows installation registration.' }; $launched = Start-Process -FilePath $resolved -PassThru -ErrorAction Stop; Write-Output ('Started Krita (PID ' + $launched.Id + '): ' + $resolved); exit 0"#.to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn system_time_command_uses_get_date() {
+        assert!(generate_command(&Task::GetSystemTime).starts_with("Get-Date"));
+    }
+
+    #[test]
+    fn krita_launch_uses_discovery_not_a_fixed_install_path() {
+        let command = generate_launch_command(&Application::Krita, &[]);
+        assert!(command.contains("Get-Command"));
+        assert!(command.contains("Uninstall"));
+        assert!(!command.contains("D:\\Program Files"));
     }
 }

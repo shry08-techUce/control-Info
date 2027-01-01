@@ -138,7 +138,11 @@ impl Orchestrator {
                             task_id: task.task_id.clone(),
                             status: TaskStatus::Completed,
                             code: "completed".into(),
-                            message: "The operation completed successfully.".into(),
+                            message: if execution.message.trim().is_empty() {
+                                "The operation completed successfully.".into()
+                            } else {
+                                execution.message.clone()
+                            },
                             stdout: Some(output.stdout),
                             stderr: Some(output.stderr),
                             timed_out: output.timed_out,

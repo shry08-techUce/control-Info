@@ -76,6 +76,14 @@ fn entries() -> Vec<ApplicationEntry> {
             allowed_arguments: &["--inprivate", "--new-window"],
             permission: "low_risk",
         },
+        ApplicationEntry {
+            id: "krita",
+            display_name: "Krita",
+            executable: "krita.exe",
+            aliases: &["krita", "krita (x64)"],
+            allowed_arguments: &[],
+            permission: "low_risk",
+        },
     ]
 }
 
@@ -244,6 +252,7 @@ pub fn application_from_id(id: &str) -> Option<Application> {
         "chrome" | "google chrome" => Some(Application::Chrome),
         "firefox" | "mozilla firefox" => Some(Application::Firefox),
         "edge" | "microsoft edge" | "msedge" => Some(Application::Edge),
+        "krita" => Some(Application::Krita),
         _ => None,
     }
 }
@@ -313,6 +322,17 @@ mod tests {
         assert_ne!(
             matches[0].entry.as_ref().unwrap().id,
             matches[1].entry.as_ref().unwrap().id
+        );
+    }
+
+    #[test]
+    fn recognizes_krita_by_name_and_resolves_allowlisted_id() {
+        let matched = recognize_application("Krita");
+        assert_eq!(matched.kind, ApplicationMatchKind::Exact);
+        assert_eq!(matched.entry.expect("Krita entry").id, "krita");
+        assert_eq!(
+            application_from_id("krita").map(|app| app.id()),
+            Some("krita")
         );
     }
 }

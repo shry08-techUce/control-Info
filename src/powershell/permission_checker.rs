@@ -19,6 +19,7 @@ pub fn check_permission(task: &Task) -> Result<(), String> {
         | Task::GetCpuUsage
         | Task::GetMemoryUsage
         | Task::GetDiskUsage
-        | Task::GetNetworkInformation => Ok(()),
+        | Task::GetNetworkInformation
+        | Task::GetSystemTime => Ok(()),
     }
 }

@@ -31,14 +31,25 @@ impl Default for AiRouter {
 
 impl AiRouter {
     pub fn interpret(&self, text: &str, rust_nlu: &NLUResult) -> UnifiedPrediction {
-        if let Some(client) = &self.ollama
-            && client.check_available().is_ok()
-            && client.check_model().is_ok()
-            && let Ok(raw) = client.interpret(text)
-        {
+        if let Some(client) = &self.ollama {
+            if let Err(error) = client.check_available() {
+                return fallback(rust_nlu, format!("ollama_health_check_failed: {error}"));
+            }
+            if let Err(error) = client.check_model() {
+                return fallback(rust_nlu, format!("ollama_model_check_failed: {error}"));
+            }
+            let raw = match client.interpret(text) {
+                Ok(raw) => raw,
+                Err(error) => {
+                    return fallback(rust_nlu, format!("ollama_inference_failed: {error}"));
+                }
+            };
             match response_parser::parse_command_response(&raw) {
                 Ok(operations) if !operations.is_empty() => {
                     let reconciled = reconcile(rust_nlu, operations);
+                    if reconciled.is_empty() {
+                        return fallback(rust_nlu, "ollama_rust_intent_disagreement".into());
+                    }
                     return UnifiedPrediction {
                         operations: reconciled,
                         requires_clarification: false,
@@ -46,11 +57,20 @@ impl AiRouter {
                         ambiguity: None,
                     };
                 }
-                Ok(_) => {}
-                Err(error) => return fallback(rust_nlu, error),
+                Ok(_) => {
+                    return UnifiedPrediction {
+                        operations: Vec::new(),
+                        requires_clarification: true,
+                        unsupported: false,
+                        ambiguity: Some("Ollama requested clarification.".into()),
+                    };
+                }
+                Err(error) => {
+                    return fallback(rust_nlu, format!("ollama_response_parse_failed: {error}"));
+                }
             }
         }
-        fallback(rust_nlu, "ollama_unavailable".into())
+        fallback(rust_nlu, "ollama_disabled_or_misconfigured".into())
     }
 }
 
