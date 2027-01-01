@@ -1,178 +1,407 @@
 export component MainWindow inherits Window {
     title: "OG";
-    width: 1280px;
-    height: 720px;
-    background: #17116b;
+    preferred-width: 1280px;
+    preferred-height: 720px;
+    min-width: 960px;
+    min-height: 580px;
+    background: #170f69;
 
     in-out property <string> command-text: "";
     in-out property <string> greeting-text: "Hello";
     in-out property <string> status-text: "IDLE";
     in-out property <string> validation-text: "";
     in-out property <string> execution-output: "";
+    in-out property <string> approval-summary: "";
+    in-out property <bool> approval-required: false;
     in-out property <bool> input-enabled: true;
 
     callback submit-command(string);
+    callback approve-pending();
+    callback cancel-pending();
+    callback dismiss-output();
+
+    // Smooth continuous angle clock for subtle drifting leaves & orbital ring pulse
+    property <angle> t: (animation-tick() / 1s) * 57.2958deg;
 
     Rectangle {
         x: 0;
         y: 0;
         width: parent.width;
         height: parent.height;
-        background: #17116b;
+        background: #170f69;
+        clip: true;
 
-        Rectangle {
-            x: parent.width - 150px;
-            y: 52px;
-            width: 8px;
-            height: 8px;
-            background: #62d7ff;
-            border-radius: 4px;
-        }
-        Rectangle {
-            x: parent.width - 280px;
-            y: parent.height - 220px;
-            width: 6px;
-            height: 6px;
-            background: #8a72ff;
-            border-radius: 3px;
-        }
+        // Ambient drifting leaves matching the reference Canva Lottie palette:
+        // #B6F4F4 (pale cyan), #5170FF (cornflower blue), #092082 (midnight blue), #7939F0 (vivid purple)
 
+        // Top-left pale cyan angled leaf (behind top-left rim of 3D hourglass)
         Image {
-            x: 24px;
-            y: 20px;
-            width: 480px;
-            height: 480px;
-            source: @image-url("../assets/abstract-og.svg");
+            x: parent.width * 0.052 + 6px * sin(root.t * 0.55);
+            y: parent.height * 0.016 + 8px * cos(root.t * 0.45);
+            width: parent.width * 0.072;
+            height: self.width * 0.66;
+            source: @image-url("../assets/leaf-cyan.svg");
+            image-fit: contain;
+            transform-rotation: 26deg + 4deg * sin(root.t * 0.5);
+        }
+
+        // Top-center-left overlapping dark midnight blue maple leaf
+        Image {
+            x: parent.width * 0.352 + 7px * cos(root.t * 0.42);
+            y: parent.height * 0.062 + 9px * sin(root.t * 0.38);
+            width: parent.width * 0.062;
+            height: self.width;
+            source: @image-url("../assets/leaf-navy.svg");
+            image-fit: contain;
+            transform-rotation: -14deg + 6deg * sin(root.t * 0.4);
+        }
+
+        // Top-center-left vivid purple maple leaf
+        Image {
+            x: parent.width * 0.392 + 5px * sin(root.t * 0.5 + 1.2rad);
+            y: parent.height * 0.088 + 7px * cos(root.t * 0.44 + 0.6rad);
+            width: parent.width * 0.046;
+            height: self.width;
+            source: @image-url("../assets/leaf-purple.svg");
+            image-fit: contain;
+            transform-rotation: 18deg - 5deg * cos(root.t * 0.48);
+        }
+
+        // Lower-right dark midnight blue maple leaf peeking under chat bubble
+        Image {
+            x: parent.width * 0.745 + 6px * sin(root.t * 0.4 + 2.1rad);
+            y: parent.height * 0.742 + 6px * cos(root.t * 0.35 + 1.4rad);
+            width: parent.width * 0.062;
+            height: self.width;
+            source: @image-url("../assets/leaf-navy.svg");
+            image-fit: contain;
+            transform-rotation: -28deg + 5deg * sin(root.t * 0.36);
+        }
+
+        // Lower-right vivid purple maple leaf peeking below right edge of chat bubble
+        Image {
+            x: parent.width * 0.832 + 5px * cos(root.t * 0.46 + 0.8rad);
+            y: parent.height * 0.752 + 6px * sin(root.t * 0.42 + 1.7rad);
+            width: parent.width * 0.058;
+            height: self.width;
+            source: @image-url("../assets/leaf-purple.svg");
+            image-fit: contain;
+            transform-rotation: 24deg + 5deg * cos(root.t * 0.44);
+        }
+
+        // Right-mid pale cyan angled leaf
+        Image {
+            x: parent.width * 0.865 + 7px * sin(root.t * 0.48 + 0.9rad);
+            y: parent.height * 0.432 + 10px * cos(root.t * 0.39 + 0.4rad);
+            width: parent.width * 0.072;
+            height: self.width * 0.66;
+            source: @image-url("../assets/leaf-cyan.svg");
+            image-fit: contain;
+            transform-rotation: -8deg + 4deg * sin(root.t * 0.42);
+        }
+
+        // Top-left 3D ribbed fluted hourglass sculpture
+        Image {
+            x: parent.width * 0.012;
+            y: parent.height * 0.042 + 3px * sin(root.t * 0.55);
+            width: parent.width * 0.31;
+            height: parent.height * 0.56;
+            source: @image-url("../assets/hourglass-og.png");
             image-fit: contain;
         }
 
+        // Mid-left cornflower blue teardrop petal right of hourglass waist
         Image {
-            x: 48px;
-            y: 55px;
-            width: 170px;
-            height: 90px;
-            source: @image-url("../assets/og-logo.svg");
+            x: parent.width * 0.226 + 5px * cos(root.t * 0.52 + 1.1rad);
+            y: parent.height * 0.415 + 7px * sin(root.t * 0.46 + 0.5rad);
+            width: parent.width * 0.048;
+            height: self.width * 1.32;
+            source: @image-url("../assets/leaf-blue.svg");
+            image-fit: contain;
+            transform-rotation: -12deg + 6deg * sin(root.t * 0.45);
+        }
+
+        // Subtle cornflower blue leaf tucked under hourglass lower edge
+        Image {
+            x: parent.width * 0.145 + 4px * sin(root.t * 0.41 + 2.0rad);
+            y: parent.height * 0.545 + 5px * cos(root.t * 0.38);
+            width: parent.width * 0.036;
+            height: self.width * 1.25;
+            source: @image-url("../assets/leaf-blue.svg");
+            image-fit: contain;
+            transform-rotation: 52deg + 4deg * cos(root.t * 0.36);
+            opacity: 0.85;
+        }
+
+        // Heavy condensed italic electric-blue "OG" wordmark overlapping upper-right hourglass
+        Image {
+            x: parent.width * 0.168;
+            y: parent.height * 0.072;
+            width: parent.width * 0.104;
+            height: parent.height * 0.138;
+            source: @image-url("../assets/og-wordmark.png");
             image-fit: contain;
         }
 
+        // Bottom-left cluster of 3 ruffled risograph-style flowers
         Image {
-            x: 0;
-            y: parent.height - 290px;
-            width: 470px;
-            height: 290px;
-            source: @image-url("../assets/flowers.svg");
+            x: parent.width * 0.184;
+            y: parent.height * 0.892 - self.height;
+            width: parent.width * 0.318;
+            height: self.width * 0.82;
+            source: @image-url("../assets/flowers-cluster.png");
             image-fit: contain;
         }
 
+        // Right-side concentric double white rings + inner tilted square frame + neon "Hello"
         Rectangle {
-            x: parent.width * 0.42;
-            y: 118px;
-            width: parent.width * 0.48;
-            height: 230px;
+            property <length> ring-d: min(parent.width * 0.282, parent.height * 0.50);
+            x: parent.width * 0.674 - self.width / 2;
+            y: parent.height * 0.376 - self.height / 2;
+            width: ring-d;
+            height: ring-d;
+            background: transparent;
 
-            Text {
-                x: 20px;
-                y: 46px;
-                width: parent.width - 40px;
-                horizontal-alignment: center;
-                text: root.greeting-text;
-                color: #73e8ff;
-                font-family: "Segoe Script";
-                font-size: 46px;
-                font-weight: 700;
-            }
-            Text {
-                x: 18px;
-                y: 44px;
-                width: parent.width - 36px;
-                horizontal-alignment: center;
-                text: root.greeting-text;
-                color: #ffffff;
-                font-family: "Segoe Script";
-                font-size: 46px;
-                font-weight: 700;
-            }
-
-            Text {
+            // Outer crisp white ring
+            Rectangle {
                 x: 0;
-                y: 112px;
+                y: 0;
                 width: parent.width;
+                height: parent.height;
+                border-radius: parent.width / 2;
+                border-width: 4.5px;
+                border-color: #ffffff;
+                background: transparent;
+                opacity: 0.94 + 0.06 * sin(root.t * 1.1);
+            }
+
+            // Inner crisp white ring
+            Rectangle {
+                x: parent.width * 0.036;
+                y: parent.height * 0.036;
+                width: parent.width * 0.928;
+                height: parent.height * 0.928;
+                border-radius: self.width / 2;
+                border-width: 3px;
+                border-color: #ffffff;
+                background: transparent;
+                opacity: 0.90 + 0.10 * cos(root.t * 1.1);
+            }
+
+            // Slightly tilted crisp white square frame behind "Hello"
+            Rectangle {
+                property <length> sq: parent.width * 0.52;
+                x: (parent.width - sq) / 2;
+                y: (parent.height - sq) / 2;
+                width: sq;
+                height: sq;
+                border-width: 3.5px;
+                border-color: #ffffff;
+                background: transparent;
+                transform-rotation: 1.5deg + 0.8deg * sin(root.t * 0.65);
+            }
+
+            // Subtle white spark dots echoing the Canva looping frame animation
+            Rectangle {
+                x: parent.width * 0.382;
+                y: parent.height * 0.352;
+                width: 6px;
+                height: 6px;
+                border-radius: 3px;
+                background: #ffffff;
+                opacity: 0.6 + 0.4 * sin(root.t * 2.2);
+            }
+            Rectangle {
+                x: parent.width * 0.405;
+                y: parent.height * 0.376;
+                width: 4.5px;
+                height: 4.5px;
+                border-radius: 2.25px;
+                background: #ffffff;
+                opacity: 0.5 + 0.5 * cos(root.t * 2.4);
+            }
+            Rectangle {
+                x: parent.width * 0.362;
+                y: parent.height * 0.398;
+                width: 3.5px;
+                height: 3.5px;
+                border-radius: 1.75px;
+                background: #ffffff;
+                opacity: 0.4 + 0.5 * sin(root.t * 1.9 + 1.0rad);
+            }
+
+            // Cornflower drifting petal intersecting the lower-left arc of the rings
+            Image {
+                x: parent.width * 0.05 + 4px * sin(root.t * 0.6 + 0.3rad);
+                y: parent.height * 0.68 + 6px * cos(root.t * 0.5);
+                width: parent.width * 0.145;
+                height: self.width * 1.3;
+                source: @image-url("../assets/leaf-blue.svg");
+                image-fit: contain;
+                transform-rotation: -26deg + 6deg * sin(root.t * 0.48);
+                opacity: 0.92;
+            }
+
+            // Neon "Hello" PNG at idle for authentic triple-bloom Canva brush script
+            if root.greeting-text == "Hello" : Image {
+                x: parent.width * -0.11;
+                y: parent.height * 0.255;
+                width: parent.width * 1.22;
+                height: parent.height * 0.50;
+                source: @image-url("../assets/hello-neon.png");
+                image-fit: contain;
+            }
+
+            // Dynamic glowing status greeting while active / processing / completed / failed
+            if root.greeting-text != "Hello" : Rectangle {
+                x: parent.width * -0.14;
+                y: parent.height * 0.26;
+                width: parent.width * 1.28;
+                height: parent.height * 0.48;
+                background: transparent;
+
+                Text {
+                    x: 0;
+                    y: 2px;
+                    width: parent.width;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    text: root.greeting-text;
+                    color: root.status-text == "FAILED" ? #ff94c8 : #4df5f5;
+                    font-family: "Brush Script MT";
+                    font-size: 30px;
+                    wrap: word-wrap;
+                }
+                Text {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    text: root.greeting-text;
+                    color: #f7fefe;
+                    font-family: "Brush Script MT";
+                    font-size: 30px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        // Subtle status pill beneath the ring ONLY when active (keeps idle view 100% pure)
+        if root.status-text != "IDLE" : Rectangle {
+            x: parent.width * 0.674 - self.width / 2;
+            y: parent.height * 0.618 - self.height / 2;
+            width: max(124px, status-label.preferred-width + 28px);
+            height: 24px;
+            border-radius: 12px;
+            background: root.status-text == "FAILED"
+                ? #3a1252d9
+                : root.status-text == "WAITING_FOR_APPROVAL"
+                    ? #263196e0
+                    : #102a6ed9;
+            border-width: 1px;
+            border-color: root.status-text == "FAILED" ? #ff7eb6 : #4df5f5aa;
+
+            status-label := Text {
+                width: parent.width;
+                height: parent.height;
+                vertical-alignment: center;
                 horizontal-alignment: center;
                 text: root.status-text;
-                color: #99dff2;
+                color: root.status-text == "FAILED" ? #ffd3ea : #bafafa;
                 font-family: "Segoe UI";
-                font-size: 13px;
-                letter-spacing: 2px;
-            }
-
-            if root.validation-text != "" : Text {
-                x: 20px;
-                y: 150px;
-                width: parent.width - 40px;
-                horizontal-alignment: center;
-                text: root.validation-text;
-                color: #ffd3ef;
-                font-family: "Segoe UI";
-                font-size: 14px;
-                wrap: word-wrap;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.8px;
             }
         }
 
+        // Aqua-turquoise speech bubble command bar overlapping bottom-right flower cluster
         Rectangle {
-            x: parent.width * 0.36;
-            y: parent.height - 122px;
-            width: parent.width * 0.58;
-            height: 76px;
-            background: #55dde2;
-            border-radius: 38px;
+            x: parent.width * 0.376;
+            y: parent.height * 0.648;
+            width: parent.width * 0.542;
+            height: clamp(parent.height * 0.140, 82px, 114px);
+            background: transparent;
 
+            Image {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                source: @image-url("../assets/chat-bubble.svg");
+                image-fit: fill;
+            }
+
+            // Placeholder shown softly when empty
+            if root.command-text == "" : Text {
+                x: parent.width * 0.088;
+                y: 0;
+                width: parent.width * 0.72;
+                height: parent.height;
+                vertical-alignment: center;
+                text: "Ask OG a command...";
+                font-family: "Segoe UI";
+                font-size: 21px;
+                color: #1f7b9299;
+            }
+
+            // Live command input inside the aqua speech bubble
             TextInput {
-                x: 34px;
-                y: 16px;
-                width: parent.width - 118px;
-                height: 44px;
+                x: parent.width * 0.088;
+                y: 0;
+                width: parent.width * 0.72;
+                height: parent.height;
+                vertical-alignment: center;
                 text <=> root.command-text;
                 enabled: root.input-enabled;
                 font-family: "Segoe UI";
-                font-size: 20px;
-                color: #10275e;
+                font-size: 21px;
+                font-weight: 500;
+                color: #0e1e5c;
+                single-line: true;
                 accepted => {
                     root.submit-command(root.command-text);
                 }
             }
 
-            if root.command-text == "" : Text {
-                x: 34px;
-                y: 22px;
-                width: parent.width - 118px;
-                height: 32px;
-                text: "Enter a command for OG...";
-                font-family: "Segoe UI";
-                font-size: 20px;
-                color: #40799a;
-            }
-
+            // Circular royal-blue up-arrow submit button inside right rounded end
             Rectangle {
-                x: parent.width - 68px;
-                y: 8px;
-                width: 60px;
-                height: 60px;
-                background: root.input-enabled ? #2479e8 : #6f91bf;
-                border-radius: 30px;
+                property <length> btn-d: parent.height * 0.68;
+                x: parent.width - btn-d - parent.height * 0.19;
+                y: (parent.height - btn-d) / 2;
+                width: btn-d;
+                height: btn-d;
+                border-radius: btn-d / 2;
+                background: transparent;
 
-                Text {
+                Image {
                     x: 0;
-                    y: 7px;
+                    y: 0;
                     width: parent.width;
-                    horizontal-alignment: center;
-                    text: "\u{2191}";
-                    color: #ffffff;
-                    font-size: 34px;
-                    font-weight: 700;
+                    height: parent.height;
+                    source: @image-url("../assets/send-arrow.svg");
+                    image-fit: contain;
+                    opacity: !root.input-enabled ? 0.55 : btn-touch.pressed ? 0.82 : btn-touch.has-hover ? 0.94 : 1.0;
                 }
 
-                TouchArea {
+                // Subtle highlight halo on hover
+                if btn-touch.has-hover && root.input-enabled : Rectangle {
+                    x: -2px;
+                    y: -2px;
+                    width: parent.width + 4px;
+                    height: parent.height + 4px;
+                    border-radius: self.width / 2;
+                    border-width: 2px;
+                    border-color: #ffffffbb;
+                    background: transparent;
+                }
+
+                btn-touch := TouchArea {
                     enabled: root.input-enabled;
+                    mouse-cursor: pointer;
                     clicked => {
                         root.submit-command(root.command-text);
                     }
@@ -180,24 +409,145 @@ export component MainWindow inherits Window {
             }
         }
 
-        if root.execution-output != "" : Rectangle {
-            x: parent.width * 0.36;
-            y: parent.height - 180px;
-            width: parent.width * 0.58;
-            height: 42px;
-            background: #201864;
+        // Clean translucent dark-indigo response / validation toast bar below speech bubble
+        if !root.approval-required && (root.execution-output != "" || root.validation-text != "") : Rectangle {
+            x: parent.width * 0.396;
+            y: parent.height * 0.812;
+            width: parent.width * 0.518;
+            height: clamp(parent.height * 0.115, 58px, 108px);
             border-radius: 18px;
+            background: #0e084de8;
+            border-width: 1.5px;
+            border-color: root.status-text == "FAILED" ? #ff7eb6aa : #4df5f599;
+
+            Flickable {
+                x: 18px;
+                y: 8px;
+                width: parent.width - 54px;
+                height: parent.height - 16px;
+                content-height: max(self.height, out-txt.preferred-height);
+
+                out-txt := Text {
+                    width: parent.width;
+                    text: root.execution-output != "" ? root.execution-output : root.validation-text;
+                    color: root.status-text == "FAILED" ? #ffd6ea : #dcffff;
+                    font-family: "Segoe UI";
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+            }
+
+            // Dismiss button
+            Rectangle {
+                x: parent.width - 34px;
+                y: 8px;
+                width: 24px;
+                height: 24px;
+                border-radius: 12px;
+                background: close-touch.has-hover ? #ffffff22 : transparent;
+
+                Text {
+                    width: parent.width;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    text: "\u{00d7}";
+                    color: #9ceeee;
+                    font-size: 18px;
+                }
+
+                close-touch := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => {
+                        root.dismiss-output();
+                    }
+                }
+            }
+        }
+
+        // Explicit Approval Panel when a task plan requires user confirmation
+        if root.approval-required : Rectangle {
+            x: parent.width * 0.396;
+            y: parent.height * 0.804;
+            width: parent.width * 0.518;
+            height: clamp(parent.height * 0.145, 86px, 114px);
+            border-radius: 18px;
+            background: #100b58f2;
+            border-width: 1.5px;
+            border-color: #6ce5e8;
 
             Text {
                 x: 18px;
-                y: 9px;
-                width: parent.width - 36px;
-                height: 24px;
-                text: root.execution-output;
-                color: #d8efff;
+                y: 12px;
+                width: parent.width - 216px;
+                height: parent.height - 24px;
+                vertical-alignment: center;
+                text: root.approval-summary != "" ? root.approval-summary : root.validation-text;
+                color: #e8ffff;
                 font-family: "Segoe UI";
                 font-size: 13px;
+                wrap: word-wrap;
                 overflow: elide;
+            }
+
+            // Cancel button
+            Rectangle {
+                x: parent.width - 188px;
+                y: (parent.height - 38px) / 2;
+                width: 82px;
+                height: 38px;
+                border-radius: 19px;
+                background: cancel-touch.has-hover ? #362e88 : #231c6e;
+                border-width: 1px;
+                border-color: #93a7f566;
+
+                Text {
+                    width: parent.width;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    text: "Cancel";
+                    color: #e5edff;
+                    font-family: "Segoe UI";
+                    font-size: 13px;
+                    font-weight: 600;
+                }
+
+                cancel-touch := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => {
+                        root.cancel-pending();
+                    }
+                }
+            }
+
+            // Approve button
+            Rectangle {
+                x: parent.width - 96px;
+                y: (parent.height - 38px) / 2;
+                width: 82px;
+                height: 38px;
+                border-radius: 19px;
+                background: approve-touch.has-hover ? #2f7aff : #1b66ff;
+
+                Text {
+                    width: parent.width;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    text: "Approve";
+                    color: #ffffff;
+                    font-family: "Segoe UI";
+                    font-size: 13px;
+                    font-weight: 700;
+                }
+
+                approve-touch := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => {
+                        root.approve-pending();
+                    }
+                }
             }
         }
     }
