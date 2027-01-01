@@ -755,3 +755,128 @@
 {"timestamp": "2027-01-01T05:23:17.363118+00:00", "model_version": 1, "token": "Calculator", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
 {"timestamp": "2027-01-01T05:36:15.487829+00:00", "model_version": 1, "token": "show", "context": "show time\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
 {"timestamp": "2027-01-01T05:36:15.490185+00:00", "model_version": 1, "token": "time", "context": "show time\r\n", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:31.729249+00:00", "model_version": 1, "token": "time", "context": "time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.943127+00:00", "model_version": 1, "token": "close", "context": "close chrome", "suggested_label": "Browser", "confidence": 0.245, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.944594+00:00", "model_version": 1, "token": "chrome", "context": "close chrome", "suggested_label": "Browser", "confidence": 0.2762, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.951842+00:00", "model_version": 1, "token": "Create", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.953564+00:00", "model_version": 1, "token": "a", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.954683+00:00", "model_version": 1, "token": "folder", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2648, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.955698+00:00", "model_version": 1, "token": "named", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.956624+00:00", "model_version": 1, "token": "AI", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.957563+00:00", "model_version": 1, "token": "Projects", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.958484+00:00", "model_version": 1, "token": "in", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2637, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.959410+00:00", "model_version": 1, "token": "D:\\Documents", "context": "Create a folder named AI Projects in D:\\Documents", "suggested_label": "FilePath", "confidence": 0.2814, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.975333+00:00", "model_version": 1, "token": "launch", "context": "launch calculator", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.976888+00:00", "model_version": 1, "token": "calculator", "context": "launch calculator", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.982670+00:00", "model_version": 1, "token": "Move", "context": "Move report.pdf to Documents.", "suggested_label": "File", "confidence": 0.2999, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.984940+00:00", "model_version": 1, "token": "report.pdf", "context": "Move report.pdf to Documents.", "suggested_label": "File", "confidence": 0.3483, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.986650+00:00", "model_version": 1, "token": "to", "context": "Move report.pdf to Documents.", "suggested_label": "File", "confidence": 0.2824, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.987696+00:00", "model_version": 1, "token": "Documents", "context": "Move report.pdf to Documents.", "suggested_label": "File", "confidence": 0.2703, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:35.988719+00:00", "model_version": 1, "token": ".", "context": "Move report.pdf to Documents.", "suggested_label": "File", "confidence": 0.2999, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.002391+00:00", "model_version": 1, "token": "Open", "context": "Open Chrome and Firefox.", "suggested_label": "Action", "confidence": 0.3128, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.003564+00:00", "model_version": 1, "token": "Chrome", "context": "Open Chrome and Firefox.", "suggested_label": "Browser", "confidence": 0.2833, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.004612+00:00", "model_version": 1, "token": "and", "context": "Open Chrome and Firefox.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.005665+00:00", "model_version": 1, "token": "Firefox", "context": "Open Chrome and Firefox.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.006768+00:00", "model_version": 1, "token": ".", "context": "Open Chrome and Firefox.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.021185+00:00", "model_version": 1, "token": "open", "context": "open natepad", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.022697+00:00", "model_version": 1, "token": "natepad", "context": "open natepad", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.028897+00:00", "model_version": 1, "token": "Open", "context": "Open Chrome but don't visit YouTube.", "suggested_label": "Action", "confidence": 0.3128, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.030828+00:00", "model_version": 1, "token": "Chrome", "context": "Open Chrome but don't visit YouTube.", "suggested_label": "Browser", "confidence": 0.2833, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.032917+00:00", "model_version": 1, "token": "but", "context": "Open Chrome but don't visit YouTube.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.035788+00:00", "model_version": 1, "token": "don", "context": "Open Chrome but don't visit YouTube.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.038565+00:00", "model_version": 1, "token": "'t visit YouTube.", "context": "Open Chrome but don't visit YouTube.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.057392+00:00", "model_version": 1, "token": "Open", "context": "Open Chrome and visit GitHub.", "suggested_label": "Action", "confidence": 0.3128, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.058531+00:00", "model_version": 1, "token": "Chrome", "context": "Open Chrome and visit GitHub.", "suggested_label": "Browser", "confidence": 0.2833, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.060745+00:00", "model_version": 1, "token": "and", "context": "Open Chrome and visit GitHub.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.063405+00:00", "model_version": 1, "token": "visit", "context": "Open Chrome and visit GitHub.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.065936+00:00", "model_version": 1, "token": "GitHub", "context": "Open Chrome and visit GitHub.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.069300+00:00", "model_version": 1, "token": ".", "context": "Open Chrome and visit GitHub.", "suggested_label": "Browser", "confidence": 0.2532, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.077402+00:00", "model_version": 1, "token": "open", "context": "open report.pdf", "suggested_label": "File", "confidence": 0.2933, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.078869+00:00", "model_version": 1, "token": "report.pdf", "context": "open report.pdf", "suggested_label": "File", "confidence": 0.3754, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.087776+00:00", "model_version": 1, "token": "show", "context": "show running processes", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.089753+00:00", "model_version": 1, "token": "running", "context": "show running processes", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.091570+00:00", "model_version": 1, "token": "processes", "context": "show running processes", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.105544+00:00", "model_version": 1, "token": "check", "context": "check cpu usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.107788+00:00", "model_version": 1, "token": "cpu", "context": "check cpu usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.109522+00:00", "model_version": 1, "token": "usage", "context": "check cpu usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.119110+00:00", "model_version": 1, "token": "show", "context": "show memory usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.120652+00:00", "model_version": 1, "token": "memory", "context": "show memory usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.121696+00:00", "model_version": 1, "token": "usage", "context": "show memory usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.128486+00:00", "model_version": 1, "token": "show", "context": "show disk usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.129851+00:00", "model_version": 1, "token": "disk", "context": "show disk usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.130959+00:00", "model_version": 1, "token": "usage", "context": "show disk usage", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.138505+00:00", "model_version": 1, "token": "time", "context": "time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.142255+00:00", "model_version": 1, "token": "show", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.143478+00:00", "model_version": 1, "token": "time", "context": "show time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.148076+00:00", "model_version": 1, "token": "current", "context": "current time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.150230+00:00", "model_version": 1, "token": "time", "context": "current time", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.155497+00:00", "model_version": 1, "token": "what", "context": "what time is it", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.156525+00:00", "model_version": 1, "token": "time", "context": "what time is it", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.157528+00:00", "model_version": 1, "token": "is", "context": "what time is it", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.158554+00:00", "model_version": 1, "token": "it", "context": "what time is it", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.167477+00:00", "model_version": 1, "token": "show", "context": "show network information", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.169523+00:00", "model_version": 1, "token": "network", "context": "show network information", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.170715+00:00", "model_version": 1, "token": "information", "context": "show network information", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.179787+00:00", "model_version": 1, "token": "Close", "context": "Close it.", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.180993+00:00", "model_version": 1, "token": "it", "context": "Close it.", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:36.182859+00:00", "model_version": 1, "token": ".", "context": "Close it.", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.462770+00:00", "model_version": 1, "token": "Visit", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.464318+00:00", "model_version": 1, "token": "HTTPS://Example.com", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "EmailAddress", "confidence": 0.2642, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.466098+00:00", "model_version": 1, "token": ",", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.467789+00:00", "model_version": 1, "token": "email", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "EmailAddress", "confidence": 0.2519, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.468937+00:00", "model_version": 1, "token": "User@example.com", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "EmailAddress", "confidence": 0.2642, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.469924+00:00", "model_version": 1, "token": ",", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.470894+00:00", "model_version": 1, "token": "open", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2382, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.471855+00:00", "model_version": 1, "token": "D:\\Work\\Report.pdf", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.3, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.472820+00:00", "model_version": 1, "token": "café", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.473772+00:00", "model_version": 1, "token": "D:\\Work\\", "context": "Visit HTTPS://Example.com, email User@example.com, open D:\\Work\\Report.pdf café D:\\Work\\", "suggested_label": "File", "confidence": 0.2542, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.490687+00:00", "model_version": 1, "token": "open", "context": "open natepad", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.491927+00:00", "model_version": 1, "token": "natepad", "context": "open natepad", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.501043+00:00", "model_version": 1, "token": "Open", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:16:43.503656+00:00", "model_version": 1, "token": "Calculator", "context": "Open Calculator", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:20:13.562277+00:00", "model_version": 1, "token": "hello", "context": "hello", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:20:16.871289+00:00", "model_version": 1, "token": "hello", "context": "hello", "suggested_label": "Browser", "confidence": 0.2097, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:20:42.724100+00:00", "model_version": 1, "token": "open", "context": "open calculater", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:20:42.725656+00:00", "model_version": 1, "token": "calculater", "context": "open calculater", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:02.781918+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:02.785692+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:22.068978+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:22.071622+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.081804+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.084228+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.811185+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.815437+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.984825+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:23.988137+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.144013+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.146629+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.325020+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.327292+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.514923+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.517414+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.660622+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.662973+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.836657+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:24.840308+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:25.009200+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:25.011667+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:25.229259+00:00", "model_version": 1, "token": "open", "context": "open Steam", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:22:25.233186+00:00", "model_version": 1, "token": "Steam", "context": "open Steam", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:50:33.003861+00:00", "model_version": 1, "token": "open", "context": "open copilet", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T07:50:33.006731+00:00", "model_version": 1, "token": "copilet", "context": "open copilet", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:05:55.254382+00:00", "model_version": 1, "token": "open", "context": "open copilet", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:05:55.255412+00:00", "model_version": 1, "token": "copilet", "context": "open copilet", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:49.209056+00:00", "model_version": 1, "token": "open", "context": "open word", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:49.209938+00:00", "model_version": 1, "token": "word", "context": "open word", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:50.358328+00:00", "model_version": 1, "token": "open", "context": "open word", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:50.360649+00:00", "model_version": 1, "token": "word", "context": "open word", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.086492+00:00", "model_version": 1, "token": "open", "context": "open word", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.088133+00:00", "model_version": 1, "token": "word", "context": "open word", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.284974+00:00", "model_version": 1, "token": "open", "context": "open word", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.288092+00:00", "model_version": 1, "token": "word", "context": "open word", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.504437+00:00", "model_version": 1, "token": "open", "context": "open word", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:51.506375+00:00", "model_version": 1, "token": "word", "context": "open word", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:57.923625+00:00", "model_version": 1, "token": "open", "context": "open krita", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:07:57.924964+00:00", "model_version": 1, "token": "krita", "context": "open krita", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:11:12.529244+00:00", "model_version": 1, "token": "open", "context": "open word\r\n", "suggested_label": "Action", "confidence": 0.303, "threshold": 0.55}
+{"timestamp": "2027-01-01T08:11:12.531437+00:00", "model_version": 1, "token": "word", "context": "open word\r\n", "suggested_label": "Action", "confidence": 0.2224, "threshold": 0.55}

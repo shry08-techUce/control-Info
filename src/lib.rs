@@ -1,5 +1,6 @@
 pub mod ai;
 pub mod core;
+pub mod gui;
 pub mod memory;
 pub mod nlp;
 pub mod powershell;

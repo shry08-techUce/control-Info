@@ -1,0 +1,204 @@
+export component MainWindow inherits Window {
+    title: "OG";
+    width: 1280px;
+    height: 720px;
+    background: #17116b;
+
+    in-out property <string> command-text: "";
+    in-out property <string> greeting-text: "Hello";
+    in-out property <string> status-text: "IDLE";
+    in-out property <string> validation-text: "";
+    in-out property <string> execution-output: "";
+    in-out property <bool> input-enabled: true;
+
+    callback submit-command(string);
+
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        background: #17116b;
+
+        Rectangle {
+            x: parent.width - 150px;
+            y: 52px;
+            width: 8px;
+            height: 8px;
+            background: #62d7ff;
+            border-radius: 4px;
+        }
+        Rectangle {
+            x: parent.width - 280px;
+            y: parent.height - 220px;
+            width: 6px;
+            height: 6px;
+            background: #8a72ff;
+            border-radius: 3px;
+        }
+
+        Image {
+            x: 24px;
+            y: 20px;
+            width: 480px;
+            height: 480px;
+            source: @image-url("../assets/abstract-og.svg");
+            image-fit: contain;
+        }
+
+        Image {
+            x: 48px;
+            y: 55px;
+            width: 170px;
+            height: 90px;
+            source: @image-url("../assets/og-logo.svg");
+            image-fit: contain;
+        }
+
+        Image {
+            x: 0;
+            y: parent.height - 290px;
+            width: 470px;
+            height: 290px;
+            source: @image-url("../assets/flowers.svg");
+            image-fit: contain;
+        }
+
+        Rectangle {
+            x: parent.width * 0.42;
+            y: 118px;
+            width: parent.width * 0.48;
+            height: 230px;
+
+            Text {
+                x: 20px;
+                y: 46px;
+                width: parent.width - 40px;
+                horizontal-alignment: center;
+                text: root.greeting-text;
+                color: #73e8ff;
+                font-family: "Segoe Script";
+                font-size: 46px;
+                font-weight: 700;
+            }
+            Text {
+                x: 18px;
+                y: 44px;
+                width: parent.width - 36px;
+                horizontal-alignment: center;
+                text: root.greeting-text;
+                color: #ffffff;
+                font-family: "Segoe Script";
+                font-size: 46px;
+                font-weight: 700;
+            }
+
+            Text {
+                x: 0;
+                y: 112px;
+                width: parent.width;
+                horizontal-alignment: center;
+                text: root.status-text;
+                color: #99dff2;
+                font-family: "Segoe UI";
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+
+            if root.validation-text != "" : Text {
+                x: 20px;
+                y: 150px;
+                width: parent.width - 40px;
+                horizontal-alignment: center;
+                text: root.validation-text;
+                color: #ffd3ef;
+                font-family: "Segoe UI";
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+        }
+
+        Rectangle {
+            x: parent.width * 0.36;
+            y: parent.height - 122px;
+            width: parent.width * 0.58;
+            height: 76px;
+            background: #55dde2;
+            border-radius: 38px;
+
+            TextInput {
+                x: 34px;
+                y: 16px;
+                width: parent.width - 118px;
+                height: 44px;
+                text <=> root.command-text;
+                enabled: root.input-enabled;
+                font-family: "Segoe UI";
+                font-size: 20px;
+                color: #10275e;
+                accepted => {
+                    root.submit-command(root.command-text);
+                }
+            }
+
+            if root.command-text == "" : Text {
+                x: 34px;
+                y: 22px;
+                width: parent.width - 118px;
+                height: 32px;
+                text: "Enter a command for OG...";
+                font-family: "Segoe UI";
+                font-size: 20px;
+                color: #40799a;
+            }
+
+            Rectangle {
+                x: parent.width - 68px;
+                y: 8px;
+                width: 60px;
+                height: 60px;
+                background: root.input-enabled ? #2479e8 : #6f91bf;
+                border-radius: 30px;
+
+                Text {
+                    x: 0;
+                    y: 7px;
+                    width: parent.width;
+                    horizontal-alignment: center;
+                    text: "\u{2191}";
+                    color: #ffffff;
+                    font-size: 34px;
+                    font-weight: 700;
+                }
+
+                TouchArea {
+                    enabled: root.input-enabled;
+                    clicked => {
+                        root.submit-command(root.command-text);
+                    }
+                }
+            }
+        }
+
+        if root.execution-output != "" : Rectangle {
+            x: parent.width * 0.36;
+            y: parent.height - 180px;
+            width: parent.width * 0.58;
+            height: 42px;
+            background: #201864;
+            border-radius: 18px;
+
+            Text {
+                x: 18px;
+                y: 9px;
+                width: parent.width - 36px;
+                height: 24px;
+                text: root.execution-output;
+                color: #d8efff;
+                font-family: "Segoe UI";
+                font-size: 13px;
+                overflow: elide;
+            }
+        }
+    }
+}

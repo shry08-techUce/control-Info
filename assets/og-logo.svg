@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="180" viewBox="0 0 340 180">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <text x="170" y="125" text-anchor="middle" font-family="Arial Black,Segoe UI Black,sans-serif" font-size="118" font-weight="900" letter-spacing="-12" fill="#2479ff" stroke="#65dfff" stroke-width="3" filter="url(#glow)">OG</text>
+</svg>
