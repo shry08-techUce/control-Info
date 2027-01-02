@@ -1,10 +1,13 @@
 pub mod ai;
 pub mod core;
 pub mod gui;
+pub mod integrations;
+pub mod intelligence;
 pub mod memory;
 pub mod nlp;
 pub mod powershell;
 pub mod process;
 pub mod security;
+pub mod system;
 pub mod task;
 pub mod token;

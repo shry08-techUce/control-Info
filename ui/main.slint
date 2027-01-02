@@ -14,11 +14,16 @@ export component MainWindow inherits Window {
     in-out property <string> approval-summary: "";
     in-out property <bool> approval-required: false;
     in-out property <bool> input-enabled: true;
+    in-out property <bool> panel-visible: false;
+    in-out property <string> active-panel: "";
+    in-out property <string> panel-text: "";
 
     callback submit-command(string);
     callback approve-pending();
     callback cancel-pending();
     callback dismiss-output();
+    callback toggle-panel(string);
+    callback close-panel();
 
     // Smooth continuous angle clock (1 rad/s) for drifting leaves, radial burst, OG rings & stage geometry
     property <angle> t: (animation-tick() / 1s) * 57.2958deg;
@@ -907,6 +912,117 @@ export component MainWindow inherits Window {
                 height: parent.height * 0.84;
                 source: @image-url("../assets/og-wordmark.png");
                 image-fit: contain;
+            }
+        }
+
+        // ============================================================
+        // Floating secondary-panel launcher and compact panel surface
+        // ============================================================
+        Rectangle {
+            x: parent.width - 330px;
+            y: 18px;
+            width: 310px;
+            height: 38px;
+            background: transparent;
+
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: end;
+                for label in ["Monitor", "Tasks", "Apps", "Security", "Console", "Context"] : Rectangle {
+                    width: max(48px, panel-name.preferred-width + 14px);
+                    height: 32px;
+                    border-radius: 16px;
+                    background: root.active-panel == label ? #2c79ed : #241b78aa;
+                    border-width: 1px;
+                    border-color: #83e8ef66;
+                    panel-name := Text {
+                        width: parent.width;
+                        height: parent.height;
+                        vertical-alignment: center;
+                        horizontal-alignment: center;
+                        text: label;
+                        color: #dffcff;
+                        font-family: "Segoe UI";
+                        font-size: 9.5px;
+                    }
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.toggle-panel(label);
+                        }
+                    }
+                }
+            }
+        }
+
+        if root.panel-visible : Rectangle {
+            x: parent.width - 350px;
+            y: 68px;
+            width: 330px;
+            height: 230px;
+            border-radius: 22px;
+            background: #21166fcc;
+            border-width: 1px;
+            border-color: #64dfe899;
+
+            Rectangle {
+                x: 18px;
+                y: 14px;
+                width: parent.width - 36px;
+                height: 34px;
+                background: transparent;
+
+                Text {
+                    x: 0;
+                    y: 0;
+                    width: parent.width - 38px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    text: root.active-panel;
+                    color: #9ef1f1;
+                    font-family: "Segoe UI";
+                    font-size: 15px;
+                    font-weight: 700;
+                }
+
+                Rectangle {
+                    x: parent.width - 28px;
+                    y: 4px;
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 12px;
+                    background: #102a6e;
+                    Text {
+                        width: parent.width;
+                        height: parent.height;
+                        vertical-alignment: center;
+                        horizontal-alignment: center;
+                        text: "×";
+                        color: #ffffff;
+                    }
+                    TouchArea {
+                        clicked => {
+                            root.close-panel();
+                        }
+                    }
+                }
+            }
+
+            Flickable {
+                x: 18px;
+                y: 54px;
+                width: parent.width - 36px;
+                height: parent.height - 68px;
+                Text {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    text: root.panel-text;
+                    color: #ddfaff;
+                    font-family: "Segoe UI";
+                    font-size: 12.5px;
+                    wrap: word-wrap;
+                }
             }
         }
 

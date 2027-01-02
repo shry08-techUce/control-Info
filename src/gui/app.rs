@@ -1,10 +1,12 @@
 use super::MainWindow;
 use super::bridge::{BridgeResult, CoreBridge};
 use super::state::CoreStatus;
+use crate::integrations::reminders::LocalReminderAdapter;
 use crate::task::OrchestrationStatus;
 use slint::{ComponentHandle, SharedString};
 use std::sync::Arc;
 use std::thread;
+use std::time::Duration;
 
 fn apply_result(window: &MainWindow, result: BridgeResult) {
     let status = if result.approval_required {
@@ -26,6 +28,9 @@ fn apply_result(window: &MainWindow, result: BridgeResult) {
         result.approval_summary.unwrap_or_default(),
     ));
     window.set_input_enabled(true);
+    window.set_panel_visible(false);
+    window.set_active_panel(SharedString::new());
+    window.set_panel_text(SharedString::new());
 
     if result.approval_required {
         window.set_execution_output(SharedString::new());
@@ -57,6 +62,16 @@ pub fn run_native_window() -> Result<(), Box<dyn std::error::Error>> {
     window.set_input_enabled(true);
 
     let bridge = Arc::new(CoreBridge::default());
+    thread::spawn(|| {
+        loop {
+            if let Ok(mut reminders) = LocalReminderAdapter::open(
+                std::path::PathBuf::from("reports").join("og_reminders.json"),
+            ) {
+                let _ = reminders.deliver_due();
+            }
+            thread::sleep(Duration::from_secs(30));
+        }
+    });
     let weak = window.as_weak();
 
     window.on_submit_command({
@@ -143,6 +158,40 @@ pub fn run_native_window() -> Result<(), Box<dyn std::error::Error>> {
                 window.set_approval_summary(SharedString::new());
                 window.set_greeting_text(SharedString::from(CoreStatus::Idle.greeting()));
                 window.set_status_text(SharedString::from(CoreStatus::Idle.label()));
+            }
+        }
+    });
+
+    window.on_toggle_panel({
+        let weak = weak.clone();
+        move |panel| {
+            if let Some(window) = weak.upgrade() {
+                let panel_name = panel.trim();
+                let text = match panel_name {
+                    "Monitor" => "System monitoring is available through the existing task pipeline. Time and process commands return verified execution output.",
+                    "Tasks" => "Task activity uses typed plans, explicit dependencies, security validation, state transitions, and JSONL audit events.",
+                    "Apps" => "Applications are resolved through allowlisted entries and discovered Windows installations. Launches remain approval-scoped where configured.",
+                    "Security" => "Qwen and Python are advisory. Rust validates targets, permissions, approvals, and allowlists before execution.",
+                    "Console" => "Execution output appears here for completed and failed approved operations.",
+                    "Context" => "Working, conversation, task, and persistent-context layers are available. Sensitive history can be cleared from the context store.",
+                    _ => "OG panel",
+                };
+                let already_active = window.get_active_panel().as_str() == panel_name
+                    && window.get_panel_visible();
+                window.set_active_panel(SharedString::from(panel_name));
+                window.set_panel_text(SharedString::from(text));
+                window.set_panel_visible(!already_active);
+            }
+        }
+    });
+
+    window.on_close_panel({
+        let weak = weak.clone();
+        move || {
+            if let Some(window) = weak.upgrade() {
+                window.set_panel_visible(false);
+                window.set_active_panel(SharedString::new());
+                window.set_panel_text(SharedString::new());
             }
         }
     });

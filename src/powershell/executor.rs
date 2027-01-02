@@ -149,6 +149,7 @@ fn write_script_and_close(child: &mut Child, script: &str) -> std::io::Result<()
         .take()
         .ok_or_else(|| std::io::Error::other("Could not access PowerShell input"))?;
     stdin.write_all(script.as_bytes())?;
+    stdin.write_all(b"\n")?;
     drop(stdin);
     Ok(())
 }

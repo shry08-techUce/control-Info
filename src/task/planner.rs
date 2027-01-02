@@ -30,6 +30,11 @@ fn action_to_intent(action: &IntentAction) -> TaskIntent {
         | IntentAction::OpenFile
         | IntentAction::OpenFolder
         | IntentAction::OpenWebsite => TaskIntent::Open,
+        IntentAction::CreateReminder => TaskIntent::Create,
+        IntentAction::ListReminders => TaskIntent::Read,
+        IntentAction::DeleteReminder => TaskIntent::Delete,
+        IntentAction::ListApplications => TaskIntent::Read,
+        IntentAction::LaunchAllApplications => TaskIntent::Launch,
         IntentAction::CloseApplication | IntentAction::CloseTab => TaskIntent::Close,
         IntentAction::LaunchApplication => TaskIntent::Launch,
         IntentAction::CreateFile | IntentAction::CreateFolder => TaskIntent::Create,
@@ -69,6 +74,9 @@ fn argument_value(arguments: &[IntentArgument], name: &str) -> Option<String> {
 fn target(action: &IntentAction, arguments: &[IntentArgument]) -> TaskTarget {
     if let Some(application) = argument_value(arguments, "application") {
         return TaskTarget::Application(application);
+    }
+    if let Some(reminder) = argument_value(arguments, "reminder") {
+        return TaskTarget::Reminder(reminder);
     }
     if let Some(website) = argument_value(arguments, "website") {
         return TaskTarget::Website(website);
@@ -143,9 +151,10 @@ pub fn create_plan(
 
         let destructive = matches!(
             intent.action,
-            IntentAction::DeleteFile | IntentAction::DeleteFolder
+            IntentAction::DeleteFile | IntentAction::DeleteFolder | IntentAction::DeleteReminder
         );
         let confirmation_required = destructive
+            || matches!(intent.action, IntentAction::LaunchAllApplications)
             || matches!(
                 intent.action,
                 IntentAction::CreateFile
@@ -166,6 +175,8 @@ pub fn create_plan(
                 | IntentAction::GetNetworkInformation
                 | IntentAction::GetSystemTime
         ) {
+            PermissionLevel::ReadOnly
+        } else if matches!(intent.action, IntentAction::ListReminders) {
             PermissionLevel::ReadOnly
         } else {
             PermissionLevel::LowRisk
@@ -229,6 +240,7 @@ pub fn create_plan(
 fn target_description(target: &TaskTarget) -> String {
     match target {
         TaskTarget::Application(value) => format!("application {value}"),
+        TaskTarget::Reminder(value) => format!("reminder {value}"),
         TaskTarget::Website(value) => format!("website {value}"),
         TaskTarget::Folder(value) => format!("folder {value}"),
         TaskTarget::File(value) => format!("file {value}"),

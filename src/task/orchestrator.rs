@@ -1,5 +1,12 @@
+use crate::integrations::adapters::BrowserAdapter;
+use crate::integrations::adapters::ReminderAdapter;
+use crate::integrations::browser::ControlledBrowserAdapter;
+use crate::integrations::reminders::{LocalReminderAdapter, parse_due_ms};
 use crate::powershell::execute_approved_task;
 use crate::security::validate_task;
+use crate::system::application_discovery::{
+    bounded_batch, discover_installed, launch as launch_discovered,
+};
 use crate::task::{ExecutionPlan, TaskStatus};
 use serde::{Deserialize, Serialize};
 use std::fs::OpenOptions;
@@ -112,6 +119,158 @@ impl Orchestrator {
                 continue;
             }
 
+            if matches!(
+                task.action.as_str(),
+                "CreateReminder"
+                    | "ListReminders"
+                    | "DeleteReminder"
+                    | "ListApplications"
+                    | "LaunchAllApplications"
+                    | "SearchWeb"
+                    | "NavigateWebsite"
+                    | "OpenWebsite"
+            ) {
+                let _ = task.transition_to(TaskStatus::Validated);
+                let _ = task.transition_to(TaskStatus::Approved);
+                let _ = task.transition_to(TaskStatus::Executing);
+                let audit_dir = self.audit_path.parent().unwrap_or(Path::new("."));
+                let reminder_path = audit_dir.join("og_reminders.json");
+                let reminder_result: Result<(bool, String, Option<String>), String> =
+                    match LocalReminderAdapter::open(&reminder_path) {
+                        Ok(mut adapter) => match task.action.as_str() {
+                            "CreateReminder" => {
+                                let title = task
+                                    .parameters
+                                    .get("reminder")
+                                    .cloned()
+                                    .unwrap_or_else(|| "Reminder".into());
+                                let due_text =
+                                    task.parameters.get("due").cloned().unwrap_or_default();
+                                match parse_due_ms(&due_text) {
+                                    Some(due_ms) => adapter
+                                        .create(&title, due_ms)
+                                        .map(|id| (true, format!("Reminder created: {id}"), None)),
+                                    None => Ok((
+                                        false,
+                                        "Ambiguous or unsupported reminder date and time.".into(),
+                                        None,
+                                    )),
+                                }
+                            }
+                            "ListReminders" => adapter.list().map(|items| {
+                                let message = if items.is_empty() {
+                                    "No reminders saved.".into()
+                                } else {
+                                    items.join("\n")
+                                };
+                                (true, message, None)
+                            }),
+                            "DeleteReminder" => {
+                                let id =
+                                    task.parameters.get("reminder").cloned().unwrap_or_default();
+                                adapter
+                                    .delete(&id)
+                                    .map(|_| (true, format!("Reminder {} deleted.", id), None))
+                            }
+                            "ListApplications" => match discover_installed(100) {
+                                Ok(applications) => {
+                                    let names = applications
+                                        .iter()
+                                        .map(|application| application.display_name.clone())
+                                        .collect::<Vec<_>>();
+                                    Ok((
+                                        true,
+                                        if names.is_empty() {
+                                            "No installed applications were discovered.".into()
+                                        } else {
+                                            names.join("\n")
+                                        },
+                                        None,
+                                    ))
+                                }
+                                Err(error) => Ok((false, error, None)),
+                            },
+                            "LaunchAllApplications" => match discover_installed(100) {
+                                Ok(applications) => {
+                                    let batch = bounded_batch(&applications, 10);
+                                    let mut launched = Vec::new();
+                                    let mut failures = Vec::new();
+                                    for application in batch {
+                                        match launch_discovered(application) {
+                                            Ok(output) => launched.push(output),
+                                            Err(error) => failures.push(format!(
+                                                "{}: {}",
+                                                application.display_name, error
+                                            )),
+                                        }
+                                    }
+                                    let mut message = format!(
+                                        "Launched {} of {} discovered applications.",
+                                        launched.len(),
+                                        batch.len()
+                                    );
+                                    if !failures.is_empty() {
+                                        message.push_str("\nFailures:\n");
+                                        message.push_str(&failures.join("\n"));
+                                    }
+                                    Ok((!launched.is_empty() || batch.is_empty(), message, None))
+                                }
+                                Err(error) => Ok((false, error, None)),
+                            },
+                            "SearchWeb" => {
+                                let query = task
+                                    .parameters
+                                    .get("search_query")
+                                    .cloned()
+                                    .unwrap_or_else(|| {
+                                        task.parameters.values().next().cloned().unwrap_or_default()
+                                    });
+                                ControlledBrowserAdapter::default()
+                                    .search(&query)
+                                    .map(|output| (true, output, None))
+                            }
+                            "NavigateWebsite" | "OpenWebsite" => {
+                                let target = match &task.target {
+                                    crate::task::TaskTarget::Website(url) => url.clone(),
+                                    _ => String::new(),
+                                };
+                                ControlledBrowserAdapter::default()
+                                    .open(&target)
+                                    .map(|output| (true, output, None))
+                            }
+                            _ => Ok((false, "Unsupported reminder operation.".into(), None)),
+                        },
+                        Err(error) => Ok((false, error, None)),
+                    };
+                let (success, message, _captured) =
+                    reminder_result.unwrap_or((false, "Reminder operation failed.".into(), None));
+                let status = if success {
+                    let _ = task.transition_to(TaskStatus::Completed);
+                    completed += 1;
+                    TaskStatus::Completed
+                } else {
+                    let _ = task.transition_to(TaskStatus::Failed);
+                    failed += 1;
+                    TaskStatus::Failed
+                };
+                let result = TaskExecutionResult {
+                    task_id: task.task_id.clone(),
+                    status,
+                    code: if success {
+                        "completed".into()
+                    } else {
+                        "reminder_failed".into()
+                    },
+                    message,
+                    stdout: None,
+                    stderr: None,
+                    timed_out: false,
+                };
+                self.record_event("task_result", &result);
+                results.push(result);
+                continue;
+            }
+
             let _ = task.transition_to(TaskStatus::Validated);
             let _ = task.transition_to(TaskStatus::Approved);
             let _ = task.transition_to(TaskStatus::Executing);
@@ -128,7 +287,27 @@ impl Orchestrator {
                 },
             );
 
-            let execution = execute_approved_task(task, approved);
+            let mut execution = execute_approved_task(task, approved);
+            if execution
+                .execution
+                .as_ref()
+                .is_some_and(|output| output.timed_out)
+            {
+                let retry_allowed = matches!(
+                    task.action.as_str(),
+                    "LaunchApplication"
+                        | "GetSystemTime"
+                        | "GetSystemInformation"
+                        | "GetSystemProcesses"
+                        | "GetCpuUsage"
+                        | "GetMemoryUsage"
+                        | "GetDiskUsage"
+                        | "GetNetworkInformation"
+                );
+                if retry_allowed {
+                    execution = execute_approved_task(task, approved);
+                }
+            }
             let task_result = match execution.execution {
                 Some(output) => {
                     if execution.accepted {

@@ -39,6 +39,7 @@ pub enum TaskIntent {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TaskTarget {
     Application(String),
+    Reminder(String),
     Website(String),
     Folder(String),
     File(String),

@@ -49,6 +49,11 @@ pub enum IntentAction {
     GetDiskUsage,
     GetNetworkInformation,
     GetSystemTime,
+    CreateReminder,
+    ListReminders,
+    DeleteReminder,
+    ListApplications,
+    LaunchAllApplications,
     AskQuestion,
     ExplainTopic,
     SummarizeContent,
@@ -90,6 +95,8 @@ impl IntentAction {
             | Self::GetDiskUsage
             | Self::GetNetworkInformation
             | Self::GetSystemTime => IntentType::System,
+            Self::CreateReminder | Self::ListReminders | Self::DeleteReminder => IntentType::System,
+            Self::ListApplications | Self::LaunchAllApplications => IntentType::Application,
             Self::AskQuestion
             | Self::ExplainTopic
             | Self::SummarizeContent
@@ -131,6 +138,11 @@ impl IntentAction {
             Self::GetDiskUsage => "GetDiskUsage",
             Self::GetNetworkInformation => "GetNetworkInformation",
             Self::GetSystemTime => "GetSystemTime",
+            Self::CreateReminder => "CreateReminder",
+            Self::ListReminders => "ListReminders",
+            Self::DeleteReminder => "DeleteReminder",
+            Self::ListApplications => "ListApplications",
+            Self::LaunchAllApplications => "LaunchAllApplications",
             Self::AskQuestion => "AskQuestion",
             Self::ExplainTopic => "ExplainTopic",
             Self::SummarizeContent => "SummarizeContent",
@@ -309,7 +321,7 @@ pub struct NLUContext {
     pub resolved_entities: Vec<Entity>,
 }
 
-fn action_words() -> [&'static str; 27] {
+fn action_words() -> [&'static str; 29] {
     [
         "open",
         "launch",
@@ -338,6 +350,8 @@ fn action_words() -> [&'static str; 27] {
         "summarize",
         "compare",
         "avoid",
+        "remind",
+        "reminder",
     ]
 }
 
@@ -463,6 +477,21 @@ fn is_negated(clause: &str) -> bool {
 
 fn find_action(text: &str) -> IntentAction {
     let lower = text.to_lowercase();
+    if lower.contains("open all installed") || lower.contains("launch all applications") {
+        return IntentAction::LaunchAllApplications;
+    }
+    if lower.contains("list installed") || lower.contains("show all applications") {
+        return IntentAction::ListApplications;
+    }
+    if lower.contains("remind me") || lower.starts_with("create reminder") {
+        return IntentAction::CreateReminder;
+    }
+    if lower.contains("list reminder") || lower.contains("show reminder") {
+        return IntentAction::ListReminders;
+    }
+    if lower.contains("delete reminder") || lower.contains("remove reminder") {
+        return IntentAction::DeleteReminder;
+    }
     let normalized = lower
         .trim()
         .trim_matches(|character: char| character.is_ascii_punctuation());
@@ -526,6 +555,10 @@ fn find_action(text: &str) -> IntentAction {
         return IntentAction::NavigateWebsite;
     }
     if matches!(first, "search" | "find") {
+        if lower.contains("chrome") || lower.contains("browser") || lower.starts_with("search for")
+        {
+            return IntentAction::SearchWeb;
+        }
         return IntentAction::SearchFile;
     }
     if matches!(first, "refresh") {
@@ -590,6 +623,12 @@ fn refine_open_action(text: &str, action: IntentAction) -> IntentAction {
         || lower.contains("projects")
     {
         IntentAction::OpenFolder
+    } else if lower.starts_with("open ")
+        && !lower.contains('.')
+        && !lower.contains('/')
+        && !lower.contains('\\')
+    {
+        IntentAction::LaunchApplication
     } else {
         IntentAction::OpenFile
     }
@@ -908,7 +947,30 @@ fn detect_intents(
                         .find(|entity| matches!(entity.entity_type, EntityType::Application))
                         .map(|entity| entity.normalized.clone())
                 })
-                .or_else(|| resolve_reference(&clause.text, context));
+                .or_else(|| resolve_reference(&clause.text, context))
+                .or_else(|| {
+                    let words = clause
+                        .text
+                        .split_whitespace()
+                        .map(str::trim)
+                        .filter(|word| !word.is_empty())
+                        .collect::<Vec<_>>();
+                    if words.len() >= 2
+                        && matches!(
+                            words[0].to_ascii_lowercase().as_str(),
+                            "open" | "launch" | "start"
+                        )
+                    {
+                        Some(
+                            words[1..]
+                                .join(" ")
+                                .trim_matches(|ch: char| ch.is_ascii_punctuation())
+                                .to_string(),
+                        )
+                    } else {
+                        None
+                    }
+                });
             arguments.push(argument("application", application));
         }
         IntentAction::OpenWebsite | IntentAction::NavigateWebsite | IntentAction::SearchWeb => {
@@ -950,6 +1012,27 @@ fn detect_intents(
             let location = extract_after(&clause.text, &[" in ", " at "]);
             arguments.push(argument("folder_name", name));
             arguments.push(argument("location", location));
+        }
+        IntentAction::CreateReminder => {
+            let title = extract_after(&clause.text, &["to ", "about ", "remind me"])
+                .or_else(|| Some(clause.text.clone()))
+                .map(|value| value.trim().to_string());
+            arguments.push(argument("reminder", title));
+            arguments.push(argument("due", Some(clause.text.clone())));
+        }
+        IntentAction::ListReminders => {
+            arguments.push(argument("reminder", Some("all".to_string())));
+        }
+        IntentAction::DeleteReminder => {
+            let id = clause
+                .text
+                .split_whitespace()
+                .find(|word| word.starts_with('R'))
+                .map(str::to_string);
+            arguments.push(argument(
+                "reminder",
+                id.or_else(|| Some(clause.text.clone())),
+            ));
         }
         _ => {}
     }

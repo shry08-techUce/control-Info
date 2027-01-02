@@ -66,6 +66,7 @@ fn task_target_text(target: &TaskTarget) -> String {
             value.clone()
         }
         TaskTarget::Application(value)
+        | TaskTarget::Reminder(value)
         | TaskTarget::Website(value)
         | TaskTarget::SystemResource(value) => value.clone(),
         _ => String::new(),

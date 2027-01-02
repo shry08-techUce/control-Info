@@ -8,6 +8,9 @@ pub mod models;
 pub mod permission_checker;
 
 use crate::security::validate_task;
+use crate::system::application_discovery::{
+    launch as launch_discovered, resolve as resolve_discovered,
+};
 use crate::task::Task as OgTask;
 use crate::task::TaskTarget;
 use executor::ExecutionResult;
@@ -36,6 +39,56 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
         TaskTarget::Application(application)
             if matches!(task.intent, crate::task::TaskIntent::Close) =>
         {
+            if application_registry::application_from_id(application).is_none() {
+                let discovered = match resolve_discovered(application) {
+                    Ok(Some(application)) => application,
+                    Ok(None) => {
+                        return ApprovedExecutionResult {
+                            accepted: false,
+                            code: "application_not_installed".into(),
+                            message: format!(
+                                "No installed application named '{application}' was found."
+                            ),
+                            execution: None,
+                        };
+                    }
+                    Err(error) => {
+                        return ApprovedExecutionResult {
+                            accepted: false,
+                            code: "application_discovery_failed".into(),
+                            message: error,
+                            execution: None,
+                        };
+                    }
+                };
+                let process_name = discovered.id.replace('\'', "''").replace('-', "");
+                let script = format!(
+                    "$processes=Get-Process -Name '{}' -ErrorAction SilentlyContinue; if(-not $processes) {{ throw 'Application is not running.' }}; $processes | Stop-Process -Force -ErrorAction Stop; Write-Output ('Closed {}')",
+                    process_name,
+                    discovered.display_name.replace('\'', "''")
+                );
+                return match executor::execute_command_with_timeout(
+                    &script,
+                    Duration::from_secs(30),
+                ) {
+                    output if output.success => ApprovedExecutionResult {
+                        accepted: true,
+                        code: "completed".into(),
+                        message: output.stdout.trim().to_string(),
+                        execution: Some(output),
+                    },
+                    output => ApprovedExecutionResult {
+                        accepted: false,
+                        code: "application_close_failed".into(),
+                        message: if output.stderr.trim().is_empty() {
+                            "Could not close the discovered application.".into()
+                        } else {
+                            output.stderr.clone()
+                        },
+                        execution: Some(output),
+                    },
+                };
+            }
             let application = match application_registry::application_from_id(application) {
                 Some(application) => application,
                 None => {
@@ -50,6 +103,49 @@ pub fn execute_approved_task(task: &OgTask, approved: bool) -> ApprovedExecution
             models::Task::CloseApplication(application)
         }
         TaskTarget::Application(application) => {
+            if application_registry::application_from_id(application).is_none() {
+                let discovered = match resolve_discovered(application) {
+                    Ok(Some(application)) => application,
+                    Ok(None) => {
+                        return ApprovedExecutionResult {
+                            accepted: false,
+                            code: "application_not_installed".into(),
+                            message: format!(
+                                "No installed application named '{application}' was found."
+                            ),
+                            execution: None,
+                        };
+                    }
+                    Err(error) => {
+                        return ApprovedExecutionResult {
+                            accepted: false,
+                            code: "application_discovery_failed".into(),
+                            message: error,
+                            execution: None,
+                        };
+                    }
+                };
+                return match launch_discovered(&discovered) {
+                    Ok(output) => ApprovedExecutionResult {
+                        accepted: true,
+                        code: "completed".into(),
+                        message: output.trim().to_string(),
+                        execution: Some(executor::ExecutionResult {
+                            success: true,
+                            stdout: output,
+                            stderr: String::new(),
+                            timed_out: false,
+                            exit_code: Some(0),
+                        }),
+                    },
+                    Err(error) => ApprovedExecutionResult {
+                        accepted: false,
+                        code: "application_launch_failed".into(),
+                        message: error,
+                        execution: None,
+                    },
+                };
+            }
             let application = match application_registry::application_from_id(application) {
                 Some(application) => application,
                 None => {
@@ -230,7 +326,13 @@ mod tests {
         let task = application_task("malicious.exe");
         let result = execute_approved_task(&task, true);
         assert!(!result.accepted);
-        assert_eq!(result.code, "application_not_allowlisted");
+        assert!(
+            matches!(
+                result.code.as_str(),
+                "application_not_allowlisted" | "application_not_installed"
+            ),
+            "{result:?}"
+        );
         assert!(result.execution.is_none());
     }
 

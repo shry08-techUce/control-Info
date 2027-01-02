@@ -1,0 +1,36 @@
+{
+  "working": {
+    "current_command": "cpu",
+    "current_intent": null,
+    "active_application": null,
+    "pending_operation": null
+  },
+  "conversation": [
+    {
+      "text": "show time",
+      "timestamp_ms": 1798820430264,
+      "intent": "GetSystemTime"
+    },
+    {
+      "text": "cpu",
+      "timestamp_ms": 1798821326417,
+      "intent": null
+    }
+  ],
+  "task": {
+    "task_id": null,
+    "state": null,
+    "completed": [],
+    "failed": [],
+    "pending_approvals": []
+  },
+  "persistent": {
+    "application_aliases": {},
+    "frequently_used_applications": [],
+    "approved_workflows": []
+  },
+  "reminder": {
+    "first_search_result": null,
+    "last_search_query": null
+  }
+}

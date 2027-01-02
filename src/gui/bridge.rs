@@ -1,12 +1,17 @@
+use crate::intelligence::context::ContextStore;
 use crate::nlp::nlu::NLUContext;
 use crate::process::process_input_with_context;
 use crate::task::{ExecutionPlan, OrchestrationStatus, Orchestrator};
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::time::{Duration, Instant};
 
 pub struct CoreBridge {
     context: Mutex<NLUContext>,
+    context_store: Mutex<ContextStore>,
     pending_plan: Mutex<Option<ExecutionPlan>>,
+    pending_since: Mutex<Option<Instant>>,
+    approval_timeout: Duration,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -23,7 +28,13 @@ impl Default for CoreBridge {
     fn default() -> Self {
         Self {
             context: Mutex::new(NLUContext::default()),
+            context_store: Mutex::new(ContextStore::open(
+                PathBuf::from("reports").join("og_context.json"),
+                Duration::from_secs(15 * 60),
+            )),
             pending_plan: Mutex::new(None),
+            pending_since: Mutex::new(None),
+            approval_timeout: Duration::from_secs(5 * 60),
         }
     }
 }
@@ -62,6 +73,9 @@ impl CoreBridge {
 
         context.previous_text = Some(processed.nlu.original_text.clone());
         context.resolved_entities = processed.nlu.entities.clone();
+        if let Ok(mut context_store) = self.context_store.lock() {
+            context_store.update_from_nlu(&processed.nlu);
+        }
 
         if let Some(plan) = processed.plan {
             if plan.requires_approval {
@@ -80,6 +94,10 @@ impl CoreBridge {
                     .lock()
                     .unwrap_or_else(|poisoned| poisoned.into_inner());
                 *pending = Some(plan);
+                *self
+                    .pending_since
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(Instant::now());
                 return BridgeResult {
                     status: OrchestrationStatus::AwaitingApproval,
                     message: "This plan contains an operation that requires explicit approval."
@@ -97,6 +115,10 @@ impl CoreBridge {
                     .lock()
                     .unwrap_or_else(|poisoned| poisoned.into_inner());
                 *pending = None;
+                *self
+                    .pending_since
+                    .lock()
+                    .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
             }
 
             let audit_path = PathBuf::from("reports").join("task_audit.jsonl");
@@ -126,6 +148,30 @@ impl CoreBridge {
     }
 
     pub fn approve_pending(&self) -> BridgeResult {
+        let expired = self
+            .pending_since
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .is_some_and(|started| started.elapsed() >= self.approval_timeout);
+        if expired {
+            let mut pending = self
+                .pending_plan
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            *pending = None;
+            *self
+                .pending_since
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+            return BridgeResult {
+                status: OrchestrationStatus::Failed,
+                message: "Approval expired. Submit the operation again.".into(),
+                stdout: None,
+                stderr: None,
+                approval_required: false,
+                approval_summary: None,
+            };
+        }
         let plan = {
             let mut pending = self
                 .pending_plan
@@ -133,6 +179,10 @@ impl CoreBridge {
                 .unwrap_or_else(|poisoned| poisoned.into_inner());
             pending.take()
         };
+        *self
+            .pending_since
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
 
         let Some(plan) = plan else {
             return BridgeResult {
@@ -167,6 +217,10 @@ impl CoreBridge {
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         let had_pending = pending.take().is_some();
+        *self
+            .pending_since
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
         BridgeResult {
             status: OrchestrationStatus::Cancelled,
             message: if had_pending {
